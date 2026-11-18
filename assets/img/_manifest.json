@@ -1,0 +1,588 @@
+{
+ "barboterapia-vapor": {
+  "src": "ZB-2-scaled.jpg",
+  "w": 1600,
+  "h": 1067,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "barboterapia-ozonio": {
+  "src": "ZB-5-scaled.jpg",
+  "w": 1600,
+  "h": 1067,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "navalha": {
+  "src": "ZB-8-scaled.jpg",
+  "w": 1600,
+  "h": 2400,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "poste": {
+  "src": "ZB-Marco-19-scaled.jpg",
+  "w": 1600,
+  "h": 2400,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "letreiro": {
+  "src": "ZB-Marco-21-scaled-e1774556389211.jpg",
+  "w": 1600,
+  "h": 990,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "cervejas": {
+  "src": "ZB-Marco-24-scaled.jpg",
+  "w": 1600,
+  "h": 1067,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "cervejas-close": {
+  "src": "ZB-Marco-31-scaled.jpg",
+  "w": 1600,
+  "h": 2133,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "cafe-xicara": {
+  "src": "ZB-Marco-37-scaled.jpg",
+  "w": 1600,
+  "h": 2133,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "brownie": {
+  "src": "ZB-Marco-38-scaled-e1774556509289.jpg",
+  "w": 1600,
+  "h": 1240,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "arte": {
+  "src": "ZB-Marco-41-scaled.jpg",
+  "w": 1600,
+  "h": 2400,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "pomadas": {
+  "src": "ZB-Marco-44-scaled.jpg",
+  "w": 1600,
+  "h": 2133,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "oleos": {
+  "src": "ZB-Marco-46-scaled-e1774614770427.jpg",
+  "w": 1600,
+  "h": 1679,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "pomada-laranja": {
+  "src": "ZB-Marco-48-scaled.jpg",
+  "w": 1600,
+  "h": 2133,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "pomadas-close": {
+  "src": "ZB-Marco-50-scaled-e1774556591732.jpg",
+  "w": 1600,
+  "h": 1583,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "fachada": {
+  "src": "ZB-Marco-7-scaled.jpg",
+  "w": 1600,
+  "h": 2400,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "estacionamento-placa": {
+  "src": "ZB-Marco-9-scaled-e1774556456442.jpg",
+  "w": 1600,
+  "h": 1804,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "salao-corredor": {
+  "src": "WhatsApp-Image-2026-02-03-at-15.57.17.jpeg",
+  "w": 1086,
+  "h": 1600,
+  "sizes": [
+   640,
+   1086
+  ]
+ },
+ "salao-cadeiras": {
+  "src": "WhatsApp-Image-2026-03-02-at-11.05.00.jpeg",
+  "w": 1086,
+  "h": 1600,
+  "sizes": [
+   640,
+   1086
+  ]
+ },
+ "salao-luzes": {
+  "src": "Captura-de-tela-2026-03-30-094145.png",
+  "w": 438,
+  "h": 541,
+  "sizes": [
+   438
+  ]
+ },
+ "parede-verde-janela": {
+  "src": "Captura-de-tela-2026-03-30-094201.png",
+  "w": 438,
+  "h": 550,
+  "sizes": [
+   438
+  ]
+ },
+ "vitrine-lista": {
+  "src": "Captura-de-tela-2026-03-30-094909.png",
+  "w": 451,
+  "h": 620,
+  "sizes": [
+   451
+  ]
+ },
+ "salao-cadeira": {
+  "src": "Captura-de-tela-2026-03-30-095021.png",
+  "w": 630,
+  "h": 829,
+  "sizes": [
+   630
+  ]
+ },
+ "salao-cadeiras-2": {
+  "src": "Captura-de-tela-2026-03-30-094307.png",
+  "w": 436,
+  "h": 433,
+  "sizes": [
+   436
+  ]
+ },
+ "produtos-fox": {
+  "src": "Captura-de-tela-2026-03-30-095130.png",
+  "w": 734,
+  "h": 893,
+  "sizes": [
+   640,
+   734
+  ]
+ },
+ "kids-sala": {
+  "src": "WhatsApp-Image-2026-02-03-at-15.54.39.jpeg",
+  "w": 1202,
+  "h": 1600,
+  "sizes": [
+   640,
+   1202
+  ]
+ },
+ "kids-carro": {
+  "src": "WhatsApp-Image-2026-02-03-at-16.00.34.jpeg",
+  "w": 960,
+  "h": 1280,
+  "sizes": [
+   640,
+   960
+  ]
+ },
+ "kids-logo": {
+  "src": "WhatsApp-Image-2026-02-03-at-16.00.35.jpeg",
+  "w": 959,
+  "h": 1280,
+  "sizes": [
+   640,
+   959
+  ]
+ },
+ "kids-aranha": {
+  "src": "5b6568b7-4c66-4bd9-8d4e-43f52c1d2c3d.jpg",
+  "w": 1200,
+  "h": 1600,
+  "sizes": [
+   640,
+   1200
+  ]
+ },
+ "kids-sorriso": {
+  "src": "WhatsApp-Image-2026-02-03-at-16.00.36.jpeg",
+  "w": 720,
+  "h": 1280,
+  "sizes": [
+   640,
+   720
+  ]
+ },
+ "kids-herois": {
+  "src": "AnyConv.com__IMG_3409.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "moto": {
+  "src": "WhatsApp-Image-2026-02-03-at-15.54.392.jpeg",
+  "w": 1200,
+  "h": 1600,
+  "sizes": [
+   640,
+   1200
+  ]
+ },
+ "cafe-maquina": {
+  "src": "WhatsApp-Image-2026-02-03-at-15.54.40.jpeg",
+  "w": 900,
+  "h": 1600,
+  "sizes": [
+   640,
+   900
+  ]
+ },
+ "barboterapia-mascara": {
+  "src": "WhatsApp-Image-2026-02-03-at-15.54.391.jpeg",
+  "w": 1200,
+  "h": 1600,
+  "sizes": [
+   640,
+   1200
+  ]
+ },
+ "corte-parede-verde": {
+  "src": "WhatsApp-Image-2026-02-03-at-15.54.401.jpeg",
+  "w": 1200,
+  "h": 1600,
+  "sizes": [
+   640,
+   1200
+  ]
+ },
+ "corte-nuca": {
+  "src": "AnyConv.com__IMG_3417-1.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "parede-verde": {
+  "src": "AnyConv.com__IMG_3426.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "fachada-dia": {
+  "src": "AnyConv.com__IMG_3446.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "fachada-lateral": {
+  "src": "AnyConv.com__IMG_3456.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "salao-atendimento": {
+  "src": "IMG_3412-1.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "recepcao": {
+  "src": "IMG_3429.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "parede-verde-rua": {
+  "src": "IMG_3450.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "corte-cadeira": {
+  "src": "IMG_4113.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "corte-janela": {
+  "src": "IMG_4122.png",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "prateleira": {
+  "src": "IMG_4135.png",
+  "w": 1600,
+  "h": 2133,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "cliente-oculos": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.45.35_be44cc4f-e1732820262391.jpg",
+  "w": 548,
+  "h": 543,
+  "sizes": [
+   548
+  ]
+ },
+ "cliente-infantil": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.47.58_12bd9fcd-e1732820293676.jpg",
+  "w": 824,
+  "h": 864,
+  "sizes": [
+   640,
+   824
+  ]
+ },
+ "cliente-barba": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.48.00_d7858385.jpg",
+  "w": 1200,
+  "h": 1600,
+  "sizes": [
+   640,
+   1200
+  ]
+ },
+ "cliente-barba-2": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.48.00_7175741f-e1732820177703.jpg",
+  "w": 1200,
+  "h": 1192,
+  "sizes": [
+   640,
+   1200
+  ]
+ },
+ "cliente-sorriso": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.48.01_39c8dcf4.jpg",
+  "w": 900,
+  "h": 1600,
+  "sizes": [
+   640,
+   900
+  ]
+ },
+ "cliente-fade": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.48.01_bb450f2a.jpg",
+  "w": 1600,
+  "h": 1600,
+  "sizes": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "cliente-fade-perfil": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-12.48.01_fed3f734-e1732820238461.jpg",
+  "w": 856,
+  "h": 780,
+  "sizes": [
+   640,
+   856
+  ]
+ },
+ "cliente-careca": {
+  "src": "Imagem-do-WhatsApp-de-2024-11-27-as-15.00.41_6c05eef7-e1732820218751.jpg",
+  "w": 784,
+  "h": 750,
+  "sizes": [
+   640,
+   784
+  ]
+ },
+ "barbeiro-calebe": {
+  "src": "Calebe-Alves-Corte-Adulto.jpeg",
+  "w": 747,
+  "h": 942,
+  "sizes": [
+   640,
+   747
+  ]
+ },
+ "barbeiro-gilli": {
+  "src": "Gilli-Corte-adulto.jpeg",
+  "w": 1024,
+  "h": 942,
+  "sizes": [
+   640,
+   1024
+  ]
+ },
+ "barbeiro-guilherme": {
+  "src": "Guilherme-Corte-Adulto.jpeg",
+  "w": 864,
+  "h": 1089,
+  "sizes": [
+   640,
+   864
+  ]
+ },
+ "barbeiro-kaique": {
+  "src": "Kaique-Corte-Adulto.jpeg",
+  "w": 747,
+  "h": 942,
+  "sizes": [
+   640,
+   747
+  ]
+ },
+ "barbeiro-miguel": {
+  "src": "Miguel-Rangel-Corte-Adulto.jpeg",
+  "w": 747,
+  "h": 942,
+  "sizes": [
+   640,
+   747
+  ]
+ },
+ "barbeiro-pierre": {
+  "src": "Pierre-Corte-Adulto.jpeg",
+  "w": 747,
+  "h": 942,
+  "sizes": [
+   640,
+   747
+  ]
+ },
+ "barbeiro-marinho": {
+  "src": "Thiago-Marinho-Corte-Adulto.jpeg",
+  "w": 828,
+  "h": 904,
+  "sizes": [
+   640,
+   828
+  ]
+ },
+ "thayan-moraes": {
+  "src": "WhatsApp-Image-2026-02-19-at-12.43.452.jpeg",
+  "w": 747,
+  "h": 942,
+  "sizes": [
+   640,
+   747
+  ]
+ },
+ "avatar-alan": {
+  "src": "alan-freire.png",
+  "w": 105,
+  "h": 105,
+  "sizes": [
+   105
+  ]
+ },
+ "avatar-glauber": {
+  "src": "glauber-costa.png",
+  "w": 105,
+  "h": 105,
+  "sizes": [
+   105
+  ]
+ },
+ "avatar-victor": {
+  "src": "victor-hugo.png",
+  "w": 105,
+  "h": 105,
+  "sizes": [
+   105
+  ]
+ }
+}

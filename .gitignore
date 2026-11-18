@@ -1,0 +1,10 @@
+# ambiente local
+.claude/
+.DS_Store
+Thumbs.db
+
+# rascunhos e rodadas de decisão do Impeccable (as pastas de execução já se ignoram)
+.impeccable/sketches/
+.impeccable/decision-payload.json
+.impeccable/brief-home.md
+.impeccable/review/
