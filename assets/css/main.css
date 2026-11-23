@@ -26,6 +26,7 @@
   --folha-fundo: #223a1b;
   --broto: #a8d873;
   --kids: #fecc16;
+  --whatsapp: #25d366;
   --fechado: #f0a491;
 
   /* tipo */
@@ -182,18 +183,18 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .topo.is-solido { background: rgba(14, 14, 14, .94); box-shadow: 0 1px 0 var(--linha); }
 @supports (backdrop-filter: blur(1px)) { .topo.is-solido { background: rgba(14, 14, 14, .82); backdrop-filter: blur(14px) saturate(1.2); } }
 .topo__in { height: 100%; display: flex; align-items: center; gap: var(--s-5); padding-inline: var(--margem); max-width: 1680px; margin-inline: auto; }
-.topo__logo img { width: auto; height: 1.75rem; }
+.topo__logo img { width: auto; height: 2.25rem; }
 .topo__nav { display: none; }
 .topo__acoes { margin-left: auto; display: flex; align-items: center; gap: var(--s-3); }
 .topo__wa, .topo__menu { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid rgba(255,255,255,.28); background: transparent; cursor: pointer; transition: border-color var(--rapido) ease; }
 .topo__wa svg, .topo__menu svg { width: 1.25rem; height: 1.25rem; }
-.topo__wa { display: none; }
+.topo__wa { display: none; color: var(--whatsapp); }
 .topo .selo { display: none; }
 @media (hover: hover) and (pointer: fine) { .topo__wa:hover, .topo__menu:hover { border-color: #fff; } }
 
 @media (min-width: 600px) { .topo .selo { display: inline-flex; } }
 @media (min-width: 1100px) {
-  .topo__logo img { height: 2rem; }
+  .topo__logo img { height: 2.75rem; }
   .topo__nav { display: flex; gap: clamp(1.25rem, 2vw, 2.25rem); margin-left: var(--s-6); }
   .topo__nav a { position: relative; font-size: var(--t-mini); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding-block: .75rem; }
   .topo__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .45rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--ease-out); }
@@ -635,7 +636,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .barra__agendar::before, .barra__agendar::after { content: ""; width: .42em; height: .42em; border-radius: 50%; background: currentColor; flex: none; }
 .barra__agendar:active, .barra__wa:active { transform: scale(.97); }
 .barra__wa { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; background: #000; border: 2px solid #fff; transition: transform 140ms var(--ease-out); }
-.barra__wa svg { width: 1.4rem; height: 1.4rem; }
+.barra__wa svg { width: 1.4rem; height: 1.4rem; color: var(--whatsapp); }
 @media (min-width: 900px) { .barra { display: none; } }
 
 /* ============ movimento ============ */
