@@ -574,5 +574,22 @@
   "sizes": [
    105
   ]
+ },
+ "fachada-cabo-frio": {
+  "src": "foto enviada pelo usu\u00e1rio no chat (fachada de Cabo Frio)",
+  "w": 726,
+  "h": 982,
+  "sizes": [
+   640,
+   726
+  ]
+ },
+ "fachada-family": {
+  "src": "foto enviada pelo usu\u00e1rio no chat (fachada Zero Baixa Family)",
+  "w": 542,
+  "h": 520,
+  "sizes": [
+   542
+  ]
  }
 }

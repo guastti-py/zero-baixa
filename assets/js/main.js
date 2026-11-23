@@ -276,6 +276,41 @@
     if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
   });
 
+  /* ---------- vídeo do projeto Kids: toca mudo só na tela, com pausa e som ---------- */
+  const video = $('[data-video]');
+  if (video) {
+    const bPlay = $('[data-video-play]');
+    const bSom = $('[data-video-som]');
+    let pausadoPeloUsuario = reduz; // com movimento reduzido, só toca quando pedirem
+    const icone = (b, id) => $('use', b).setAttribute('href', id);
+    const sync = () => {
+      const tocando = !video.paused;
+      bPlay.setAttribute('aria-label', tocando ? 'Pausar vídeo' : 'Reproduzir vídeo');
+      icone(bPlay, tocando ? '#i-pause' : '#i-play');
+      bSom.setAttribute('aria-label', video.muted ? 'Ligar o som' : 'Desligar o som');
+      icone(bSom, video.muted ? '#i-mudo' : '#i-som');
+    };
+    const tocar = () => { video.preload = 'auto'; video.play().catch(() => {}); };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    video.addEventListener('volumechange', sync);
+    bPlay.addEventListener('click', () => {
+      if (video.paused) { pausadoPeloUsuario = false; tocar(); }
+      else { pausadoPeloUsuario = true; video.pause(); }
+    });
+    bSom.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) { pausadoPeloUsuario = false; tocar(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!pausadoPeloUsuario) tocar(); }
+        else if (!video.paused) video.pause();
+      }, { threshold: 0.35 }).observe(video);
+    }
+    sync();
+  }
+
   /* ---------- mapas só quando pedidos ---------- */
   $$('[data-mapa]').forEach((box) => {
     $('button', box).addEventListener('click', () => {
