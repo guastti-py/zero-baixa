@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/modo-family.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -73,17 +74,19 @@
 
 <header class="topo" data-topo>
   <div class="topo__in">
-    <a class="topo__logo" href="#inicio" aria-label="Zero Baixa — início"><img src="assets/img/logo-selo.png" width="697" height="146" alt="Zero Baixa"></a>
+    <a class="topo__logo" href="#inicio" aria-label="Zero Baixa — início"><img src="assets/img/logo-selo.png" width="697" height="146" alt="Zero Baixa"><img class="topo__logo-family" src="assets/img/logo-family-700.webp" width="1377" height="1142" alt="" aria-hidden="true"></a>
     <nav class="topo__nav" aria-label="Principal">
-      <a href="#unidades">Unidades</a>
+      <a href="#unidades" data-so-barbearia>Unidades</a>
       <a href="#servicos">Serviços</a>
       <a href="#equipe">Equipe</a>
-      <a href="#galeria">A casa</a>
-      <a href="#club">Club ZB</a>
+      <a href="#family-nova" data-so-family hidden>Nova casa</a>
+      <a href="#galeria" data-so-barbearia>A casa</a>
+      <a href="#club" data-so-barbearia>Club ZB</a>
       <a href="#contato">Contato</a>
     </nav>
     <div class="topo__acoes">
       <a class="topo__wa" href="https://wa.me/5522999513146?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="WhatsApp: (22) 99951-3146"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <button class="topo__modo" type="button" data-modo-trocar aria-label="Ver a Zero Baixa Family">Family</button>
       <a class="selo selo--claro selo--sm" href="#unidades" data-agendar>Agendar</a>
       <button class="topo__menu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" data-menu-abrir><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -94,12 +97,13 @@
   <div class="menu__in">
     <button class="menu__fechar" type="button" aria-label="Fechar menu" data-menu-fechar><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     <nav aria-label="Menu" class="menu__nav">
-      <a href="#unidades">Unidades</a>
+      <a href="#unidades" data-so-barbearia>Unidades</a>
       <a href="#servicos">Serviços</a>
       <a href="#equipe">Equipe</a>
-      <a href="#galeria">A casa</a>
-      <a href="#cortes">Cortes</a>
-      <a href="#club">Club ZB</a>
+      <a href="#family-nova" data-so-family hidden>Nova casa</a>
+      <a href="#galeria" data-so-barbearia>A casa</a>
+      <a href="#cortes" data-so-barbearia>Cortes</a>
+      <a href="#club" data-so-barbearia>Club ZB</a>
       <a href="#contato">Contato</a>
     </nav>
     <div class="menu__pe">
@@ -111,27 +115,53 @@
 
 <main id="conteudo">
 
-<!-- 1 · HERO -->
-<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+<!-- 1 · HERO (capa dinâmica: Barbearia ⇄ Family) -->
+<section class="hero hero--duo" id="inicio" aria-labelledby="hero-titulo" data-hero-duo data-cena="barbearia">
   <div class="hero__ripado" aria-hidden="true"></div>
+  <div class="hero__amarelo" aria-hidden="true"></div>
   <figure class="hero__foto">
-    <img src="assets/img/corte-parede-verde-1200.webp" srcset="assets/img/corte-parede-verde-640.webp 640w, assets/img/corte-parede-verde-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw" width="1200" height="1600" alt="Barbeiro da Zero Baixa finalizando um corte em frente à parede verde da casa" class="hero__img" fetchpriority="high" decoding="async">
+    <img src="assets/img/corte-parede-verde-1200.webp" srcset="assets/img/corte-parede-verde-640.webp 640w, assets/img/corte-parede-verde-1200.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw" width="1200" height="1600" alt="Barbeiro da Zero Baixa finalizando um corte em frente à parede verde da casa" class="hero__img hero__img--barbearia" fetchpriority="high" decoding="async">
+    <img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="" aria-hidden="true" class="hero__img hero__img--family hero__img--fundo" loading="lazy" decoding="async">
+    <img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="Fachada da Zero Baixa Family: letreiro amarelo Zero Baixa com o selo Family e as palavras Games, Kids Lúdico e Acolhimento, número 350" class="hero__img hero__img--family hero__img--fachada" loading="lazy" decoding="async">
   </figure>
   <div class="hero__texto">
-    <h1 class="caixa caixa--hero" id="hero-titulo">
-      <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">melhores</span></span>
-      <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
-    </h1>
-    <p class="hero__sub">Barbearia · Bem-estar · Resenha · Café.<br>Desde 2016 em Cabo Frio e Araruama.</p>
+    <div class="cenas" role="tablist" aria-label="Escolha a casa">
+      <button class="cenas__btn" type="button" role="tab" id="cena-tab-barbearia" aria-controls="cena-barbearia" aria-selected="true" data-cena-btn="barbearia">Barbearia</button>
+      <button class="cenas__btn" type="button" role="tab" id="cena-tab-family" aria-controls="cena-family" aria-selected="false" tabindex="-1" data-cena-btn="family">Family</button>
+    </div>
+    <div class="cena-pilha">
+      <div class="cena cena--barbearia" id="cena-barbearia" role="tabpanel" aria-labelledby="cena-tab-barbearia" data-cena-painel="barbearia">
+        <h1 class="caixa caixa--hero" id="hero-titulo">
+          <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">melhores</span></span>
+          <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
+        </h1>
+        <p class="hero__sub">Barbearia · Bem-estar · Resenha · Café.<br>Desde 2016 em Cabo Frio e Araruama.</p>
+      </div>
+      <div class="cena cena--family" id="cena-family" role="tabpanel" aria-labelledby="cena-tab-family" aria-hidden="true" data-cena-painel="family">
+        <img class="cena__logo" src="assets/img/logo-family-700.webp" width="1377" height="1142" alt="Zero Baixa Family" loading="lazy" decoding="async">
+        <p class="caixa">
+          <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">pequenos</span></span>
+          <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
+        </p>
+        <p class="hero__sub">Carrinho, games e heróis na parede.<br>Corte com o Homem-Aranha: R$ 90 · 45 min.</p>
+        <a class="cena__link" href="#family-nova" data-ir-family>Conhecer a Family <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
   </div>
   <div class="hero__agenda" aria-label="Agendar por unidade">
-    <a class="placa" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener" data-unidade-link="cabo-frio">
+    <a class="placa placa--family" href="https://sites.appbarber.com.br/zerobaixafamily-ejgn" target="_blank" rel="noopener" data-so-family hidden>
+      <span class="placa__nome">Family</span>
+      <span class="placa__onde">RJ-106, 350 · Vila Capri · Araruama</span>
+      <span class="placa__horas">Seg a sex 8h – 19h · sáb 8h – 17h</span>
+      <span class="placa__cta">Agendar <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="placa" data-so-barbearia href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener" data-unidade-link="cabo-frio">
       <span class="placa__nome">Cabo Frio</span>
       <span class="placa__onde">Grand Maison · Jardim Flamboyant</span>
       <span class="status" data-status="cabo-frio">Horário de hoje</span>
       <span class="placa__cta">Agendar <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
-    <a class="placa" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener" data-unidade-link="araruama">
+    <a class="placa" data-so-barbearia href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener" data-unidade-link="araruama">
       <span class="placa__nome">Araruama</span>
       <span class="placa__onde">Av. John Kennedy · Centro</span>
       <span class="status" data-status="araruama">Horário de hoje</span>
@@ -141,7 +171,7 @@
 </section>
 
 <!-- 2 · UNIDADES -->
-<section class="unidades" id="unidades" aria-labelledby="unidades-titulo">
+<section class="unidades" id="unidades" data-so-barbearia aria-labelledby="unidades-titulo">
   <div class="sec-cab">
     <h2 class="caixa" id="unidades-titulo"><span class="caixa__p">Duas</span> <span class="caixa__p">casas</span></h2>
     <p class="sec-cab__lead">Escolha a sua. Sua escolha fica salva: horários, equipe e agendamento se ajustam.</p>
@@ -186,8 +216,78 @@
   </div>
 </section>
 
+<!-- 2b · NOVA CASA FAMILY (só no modo Family) -->
+<section class="fnova" id="family-nova" aria-labelledby="fnova-titulo" data-so-family hidden>
+  <div class="fnova__texto">
+    <span class="fnova__tag">Em obra</span>
+    <h2 class="caixa" id="fnova-titulo"><span class="caixa__linha"><span class="caixa__p">Nova</span> <span class="caixa__p">casa</span></span> <span class="caixa__linha"><span class="caixa__p">Family</span></span></h2>
+    <p>Um espaço só para os pequenos, com cadeiras de carrinho esportivo, games e acolhimento.</p>
+    <a class="link-seta fnova__link" href="https://www.instagram.com/zerobaixaoficial/" target="_blank" rel="noopener">Acompanhe a obra no Instagram <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="fnova__midias">
+    <figure class="fnova__item">
+      <div class="fnova__tela">
+        <video data-fvideo data-inicio="22" muted playsinline preload="none" width="720" height="1280" poster="assets/video/family-obra-poster.webp" aria-label="Vídeo da nova casa Zero Baixa Family por dentro: cadeiras infantis em forma de carro esportivo branco, teto preto e branco em curvas e espelhos coloridos">
+          <source src="assets/video/family-obra.mp4#t=22" type="video/mp4">
+        </video>
+        <div class="kids__ctrl">
+          <button type="button" data-fvideo-play aria-label="Reproduzir vídeo"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button type="button" data-fvideo-som aria-label="Ligar o som"><svg aria-hidden="true"><use href="#i-mudo"/></svg></button>
+        </div>
+      </div>
+      <figcaption><span>Por dentro</span> As cadeiras de carrinho no salão</figcaption>
+    </figure>
+    <figure class="fnova__item">
+      <div class="fnova__tela">
+        <video data-fvideo muted loop playsinline preload="none" width="720" height="1280" poster="assets/video/family-espaco-poster.webp" aria-label="Animação 3D do projeto da nova casa Zero Baixa Family: recepção com o logo Family, teto preto e branco em curvas e balcão iluminado">
+          <source src="assets/video/family-espaco.mp4" type="video/mp4">
+        </video>
+        <div class="kids__ctrl">
+          <button type="button" data-fvideo-play aria-label="Reproduzir vídeo"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button type="button" data-fvideo-som aria-label="Ligar o som"><svg aria-hidden="true"><use href="#i-mudo"/></svg></button>
+        </div>
+      </div>
+      <figcaption><span>Projeto</span> A nova casa em animação 3D</figcaption>
+    </figure>
+    <figure class="fnova__item">
+      <div class="fnova__tela"><img src="assets/img/family-carros-1200.webp" srcset="assets/img/family-carros-640.webp 640w, assets/img/family-carros-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 50vw" width="1200" height="2133" alt="Cadeiras infantis em forma de carro esportivo branco instaladas na nova casa Zero Baixa Family, sob o teto preto e branco em curvas" loading="lazy" decoding="async"></div>
+      <figcaption><span>Obra</span> As cadeiras de carrinho já chegaram</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2c · CUIDADO PARA TODA A FAMÍLIA (só no modo Family) -->
+<section class="fcuidado" id="family-cuidado" aria-labelledby="fcuidado-titulo" data-so-family hidden>
+  <div class="fcuidado__faixas" aria-hidden="true" data-faixas><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+  <figure class="fcuidado__video">
+    <div class="fcuidado__tela">
+      <video data-fcuidado-video playsinline preload="none" width="720" height="1280" poster="assets/video/family-conceito-poster.webp" aria-label="Vídeo de apresentação do Zero Baixa Family: uma psicóloga fala sobre o corte de cabelo infantil e o consultório de psicologia, com imagens do salão colorido e da sala de atendimento">
+        <source src="assets/video/family-conceito.mp4" type="video/mp4">
+      </video>
+      <button class="fcuidado__play" type="button" data-fcuidado-play aria-label="Assistir ao vídeo com som"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Assistir · 38 s</span></button>
+    </div>
+  </figure>
+  <div class="fcuidado__texto">
+    <span class="fcuidado__tag">Novo conceito</span>
+    <h2 class="caixa" id="fcuidado-titulo"><span class="caixa__linha"><span class="caixa__p">Cuidado</span> <span class="caixa__p">para</span></span> <span class="caixa__linha"><span class="caixa__p">toda</span> <span class="caixa__p">a</span> <span class="caixa__p">família</span></span></h2>
+    <p class="fcuidado__lead">O Zero Baixa Family une bem-estar e conveniência num único lugar.</p>
+    <ul class="fcuidado__servicos">
+      <li>
+        <h3>Corte de cabelo infantil</h3>
+        <p>Ambiente dinâmico, lúdico e seguro, com profissionais pacientes e preparados para atender cada criança com o respeito e o tempo que ela merece.</p>
+      </li>
+      <li>
+        <h3>Consultório de psicologia</h3>
+        <p>Atendimento clínico com a psicóloga <a href="https://www.instagram.com/psicyntiabarreto/" target="_blank" rel="noopener">@psicyntiabarreto</a>: suporte emocional, desenvolvimento e orientação familiar.</p>
+      </li>
+    </ul>
+    <p class="fcuidado__fecho">Para renovar o visual, fazer o acompanhamento psicológico da criança ou os dois: o espaço foi pensado para a tranquilidade dos pais e o conforto dos filhos.</p>
+    <a class="selo" href="https://sites.appbarber.com.br/zerobaixafamily-ejgn" target="_blank" rel="noopener">Agendar corte na Family</a>
+  </div>
+</section>
+
 <!-- 3 · MANIFESTO -->
-<section class="manifesto" id="manifesto" aria-labelledby="manifesto-titulo">
+<section class="manifesto" id="manifesto" data-so-barbearia aria-labelledby="manifesto-titulo">
   <div class="manifesto__parede" aria-hidden="true"><img src="assets/img/parede-verde-1280.webp" srcset="assets/img/parede-verde-640.webp 640w, assets/img/parede-verde-1280.webp 1280w, assets/img/parede-verde-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Parede verde" class="manifesto__bg" loading="lazy" decoding="async"></div>
   <h2 class="caixa caixa--parede" id="manifesto-titulo">
     <span class="caixa__linha"><span class="caixa__p">Você</span></span>
@@ -207,7 +307,7 @@
 </section>
 
 <!-- 4 · DIFERENCIAIS -->
-<section class="quatro" id="casa" aria-labelledby="quatro-titulo">
+<section class="quatro" id="casa" data-so-barbearia aria-labelledby="quatro-titulo">
   <h2 class="visually-hidden" id="quatro-titulo">O que tem na Zero Baixa</h2>
   <div class="quatro__fotos" aria-hidden="true">
     <figure data-quatro-foto="0" class="ativo"><img src="assets/img/salao-atendimento-1280.webp" srcset="assets/img/salao-atendimento-640.webp 640w, assets/img/salao-atendimento-1280.webp 1280w, assets/img/salao-atendimento-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1200" alt="Cadeiras de barbeiro" loading="lazy" decoding="async"></figure>
@@ -239,51 +339,31 @@
   </ol>
 </section>
 
-<section class="kids" aria-labelledby="kids-titulo">
-  <div class="kids__texto">
-    <img class="kids__logo" src="assets/img/logo-family-700.webp" srcset="assets/img/logo-family-700.webp 700w, assets/img/logo-family-1377.webp 1377w" sizes="(min-width: 900px) 24rem, 80vw" width="1377" height="1142" alt="Zero Baixa Family" loading="lazy" decoding="async">
-    <h2 class="caixa kids__titulo" id="kids-titulo"><span class="caixa__p">Espaço</span> <span class="caixa__p">Kids</span></h2>
-    <p>Carrinho, heróis na parede e o corte com o Homem-Aranha: ele fica do lado da cadeira e o medo vai embora.</p>
-    <p class="kids__preco"><span>Corte com o Homem-Aranha</span> <strong>R$ 90</strong> <span>45 min</span></p>
-  </div>
-  <div class="kids__fotos">
-    <figure class="revela kids__f1"><img src="assets/img/kids-aranha-1200.webp" srcset="assets/img/kids-aranha-640.webp 640w, assets/img/kids-aranha-1200.webp 1200w" sizes="(min-width: 900px) 20vw, 45vw" width="1200" height="1600" alt="Criança fantasiada de Homem-Aranha no colo do Homem-Aranha em frente à parede verde" loading="lazy" decoding="async"></figure>
-    <figure class="revela kids__f2"><img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="Fachada amarela da Zero Baixa Family, com o letreiro Zero Baixa, o selo Family e as palavras Games, Kids Lúdico e Acolhimento" loading="lazy" decoding="async"></figure>
-    <figure class="kids__video">
-      <div class="kids__tela">
-        <video data-video muted loop playsinline preload="none" width="540" height="960" poster="assets/video/espaco-kids-poster.webp" aria-label="Animação 3D do projeto do novo Espaço Kids: recepção, espelhos coloridos, parede de arco-íris e área de brincar">
-          <source src="assets/video/espaco-kids.mp4" type="video/mp4">
-        </video>
-        <div class="kids__ctrl">
-          <button type="button" data-video-play aria-label="Reproduzir vídeo"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
-          <button type="button" data-video-som aria-label="Ligar o som"><svg aria-hidden="true"><use href="#i-mudo"/></svg></button>
-        </div>
-      </div>
-      <figcaption><span>Projeto</span> Novo Espaço Kids, em animação 3D</figcaption>
-    </figure>
-  </div>
-</section>
 
 <!-- 5 · GALERIA -->
-<section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
+<section class="galeria" id="galeria" data-so-barbearia aria-labelledby="galeria-titulo">
   <div class="sec-cab">
     <h2 class="caixa" id="galeria-titulo"><span class="caixa__p">A</span> <span class="caixa__p">casa</span></h2>
     <p class="sec-cab__lead">Ripado preto, parede viva, café na máquina e cerveja gelada. É assim nas duas casas.</p>
   </div>
-  <ul class="mosaico" data-galeria>
-    <li class="m-a"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/letreiro-1280.webp" srcset="assets/img/letreiro-640.webp 640w, assets/img/letreiro-1280.webp 1280w, assets/img/letreiro-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="990" alt="Selo Zero Baixa iluminado no ripado preto da fachada contra o céu azul" loading="lazy" decoding="async"></button></li>
-    <li class="m-b"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/poste-1280.webp" srcset="assets/img/poste-640.webp 640w, assets/img/poste-1280.webp 1280w, assets/img/poste-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="2400" alt="Poste de barbeiro vermelho, azul e branco na fachada" loading="lazy" decoding="async"></button></li>
-    <li class="m-c"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/navalha-1280.webp" srcset="assets/img/navalha-640.webp 640w, assets/img/navalha-1280.webp 1280w, assets/img/navalha-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="2400" alt="Barbeiro de luvas pretas acertando a barba com navalha e toalha" loading="lazy" decoding="async"></button></li>
-    <li class="m-d"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/barboterapia-vapor-1280.webp" srcset="assets/img/barboterapia-vapor-640.webp 640w, assets/img/barboterapia-vapor-1280.webp 1280w, assets/img/barboterapia-vapor-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1067" alt="Vapor de ozônio saindo do aparelho durante a barboterapia" loading="lazy" decoding="async"></button></li>
-    <li class="m-e"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/arte-1280.webp" srcset="assets/img/arte-640.webp 640w, assets/img/arte-1280.webp 1280w, assets/img/arte-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="2400" alt="Quadro de macaco com chapéu e cigarro iluminado por lâmpada de filamento" loading="lazy" decoding="async"></button></li>
-    <li class="m-f"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/pomadas-close-1280.webp" srcset="assets/img/pomadas-close-640.webp 640w, assets/img/pomadas-close-1280.webp 1280w, assets/img/pomadas-close-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1583" alt="Potes laranja de pomada Fox for Men na prateleira" loading="lazy" decoding="async"></button></li>
-    <li class="m-g"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/recepcao-1280.webp" srcset="assets/img/recepcao-640.webp 640w, assets/img/recepcao-1280.webp 1280w, assets/img/recepcao-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" width="1600" height="1200" alt="Balcão da recepção com a palavra Recepção em letras pretas" loading="lazy" decoding="async"></button></li>
-    <li class="m-h"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/corte-nuca-1280.webp" srcset="assets/img/corte-nuca-640.webp 640w, assets/img/corte-nuca-1280.webp 1280w, assets/img/corte-nuca-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" width="1600" height="1200" alt="Barbeiro acertando a nuca de um cliente com a máquina" loading="lazy" decoding="async"></button></li>
-    <li class="m-i"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/brownie-1280.webp" srcset="assets/img/brownie-640.webp 640w, assets/img/brownie-1280.webp 1280w, assets/img/brownie-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 50vw" width="1600" height="1240" alt="Brownies embalados Gourmelt num cesto de arame" loading="lazy" decoding="async"></button></li>
-    <li class="m-j"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/moto-1200.webp" srcset="assets/img/moto-640.webp 640w, assets/img/moto-1200.webp 1200w" sizes="(min-width: 900px) 24vw, 50vw" width="1200" height="1600" alt="Moto estacionada em frente à fachada da Zero Baixa" loading="lazy" decoding="async"></button></li>
-    <li class="m-k"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/fachada-lateral-1280.webp" srcset="assets/img/fachada-lateral-640.webp 640w, assets/img/fachada-lateral-1280.webp 1280w, assets/img/fachada-lateral-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1200" alt="Lateral da fachada preta da Zero Baixa com o estacionamento em frente" loading="lazy" decoding="async"></button></li>
-    <li class="m-l"><button type="button" class="mosaico__item revela" data-lb><img src="assets/img/oleos-1280.webp" srcset="assets/img/oleos-640.webp 640w, assets/img/oleos-1280.webp 1280w, assets/img/oleos-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1679" alt="Frascos de óleo para barba Fox na vitrine" loading="lazy" decoding="async"></button></li>
-  </ul>
+  <div class="esteira" data-esteira>
+    <ul class="esteira__linha" data-esteira-linha>
+      <li><button type="button" class="esteira__item" style="--ar:1600/990" data-lb><img src="assets/img/letreiro-1280.webp" srcset="assets/img/letreiro-640.webp 640w, assets/img/letreiro-1280.webp 1280w, assets/img/letreiro-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="990" alt="Selo Zero Baixa iluminado no ripado preto da fachada contra o céu azul" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1067" data-lb><img src="assets/img/barboterapia-vapor-1280.webp" srcset="assets/img/barboterapia-vapor-640.webp 640w, assets/img/barboterapia-vapor-1280.webp 1280w, assets/img/barboterapia-vapor-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1067" alt="Vapor de ozônio saindo do aparelho durante a barboterapia" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/2400" data-lb><img src="assets/img/navalha-1280.webp" srcset="assets/img/navalha-640.webp 640w, assets/img/navalha-1280.webp 1280w, assets/img/navalha-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="2400" alt="Barbeiro de luvas pretas acertando a barba com navalha e toalha" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/2400" data-lb><img src="assets/img/poste-1280.webp" srcset="assets/img/poste-640.webp 640w, assets/img/poste-1280.webp 1280w, assets/img/poste-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="2400" alt="Poste de barbeiro vermelho, azul e branco na fachada" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/2400" data-lb><img src="assets/img/arte-1280.webp" srcset="assets/img/arte-640.webp 640w, assets/img/arte-1280.webp 1280w, assets/img/arte-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="2400" alt="Quadro de macaco com chapéu e cigarro iluminado por lâmpada de filamento" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1583" data-lb><img src="assets/img/pomadas-close-1280.webp" srcset="assets/img/pomadas-close-640.webp 640w, assets/img/pomadas-close-1280.webp 1280w, assets/img/pomadas-close-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1583" alt="Potes laranja de pomada Fox for Men na prateleira" loading="lazy" decoding="async"></button></li>
+    </ul>
+    <ul class="esteira__linha esteira__linha--volta" data-esteira-linha>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1200" data-lb><img src="assets/img/recepcao-1280.webp" srcset="assets/img/recepcao-640.webp 640w, assets/img/recepcao-1280.webp 1280w, assets/img/recepcao-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1200" alt="Balcão da recepção com a palavra Recepção em letras pretas" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1200" data-lb><img src="assets/img/corte-nuca-1280.webp" srcset="assets/img/corte-nuca-640.webp 640w, assets/img/corte-nuca-1280.webp 1280w, assets/img/corte-nuca-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1200" alt="Barbeiro acertando a nuca de um cliente com a máquina" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1240" data-lb><img src="assets/img/brownie-1280.webp" srcset="assets/img/brownie-640.webp 640w, assets/img/brownie-1280.webp 1280w, assets/img/brownie-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1240" alt="Brownies embalados Gourmelt num cesto de arame" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1200/1600" data-lb><img src="assets/img/moto-1200.webp" srcset="assets/img/moto-640.webp 640w, assets/img/moto-1200.webp 1200w" sizes="(min-width: 900px) 24vw, 50vw" width="1200" height="1600" alt="Moto estacionada em frente à fachada da Zero Baixa" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1200" data-lb><img src="assets/img/fachada-lateral-1280.webp" srcset="assets/img/fachada-lateral-640.webp 640w, assets/img/fachada-lateral-1280.webp 1280w, assets/img/fachada-lateral-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1200" alt="Lateral da fachada preta da Zero Baixa com o estacionamento em frente" loading="lazy" decoding="async"></button></li>
+      <li><button type="button" class="esteira__item" style="--ar:1600/1679" data-lb><img src="assets/img/oleos-1280.webp" srcset="assets/img/oleos-640.webp 640w, assets/img/oleos-1280.webp 1280w, assets/img/oleos-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 50vw" width="1600" height="1679" alt="Frascos de óleo para barba Fox na vitrine" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 6 · EQUIPE -->
@@ -292,7 +372,7 @@
     <h2 class="caixa" id="equipe-titulo"><span class="caixa__p">Os</span> <span class="caixa__p">brabos</span></h2>
     <p class="sec-cab__lead">Escolha seu barbeiro dentro do agendamento da unidade.</p>
   </div>
-  <ul class="time" data-time>
+  <ul class="time" id="time-lista" data-time>
     <li class="pessoa" data-unidade="araruama"><img src="assets/img/barbeiro-pierre-747.webp" srcset="assets/img/barbeiro-pierre-640.webp 640w, assets/img/barbeiro-pierre-747.webp 747w" sizes="(min-width: 1200px) 18vw, (min-width: 600px) 30vw, 70vw" width="747" height="942" alt="Pierre, barbeiro, de camisa preta" loading="lazy" decoding="async"><h3>Pierre</h3><span class="pessoa__casa">Araruama</span><a class="pessoa__link" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener">Agendar com Pierre</a></li>
     <li class="pessoa" data-unidade="araruama"><img src="assets/img/barbeiro-gilli-1024.webp" srcset="assets/img/barbeiro-gilli-640.webp 640w, assets/img/barbeiro-gilli-1024.webp 1024w" sizes="(min-width: 1200px) 18vw, (min-width: 600px) 30vw, 70vw" width="1024" height="942" alt="Gilli, barbeiro, de braços cruzados em retrato preto e branco" loading="lazy" decoding="async"><h3>Gilli</h3><span class="pessoa__casa">Araruama</span><a class="pessoa__link" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener">Agendar com Gilli</a></li>
     <li class="pessoa" data-unidade="cabo-frio"><img src="assets/img/barbeiro-kaique-747.webp" srcset="assets/img/barbeiro-kaique-640.webp 640w, assets/img/barbeiro-kaique-747.webp 747w" sizes="(min-width: 1200px) 18vw, (min-width: 600px) 30vw, 70vw" width="747" height="942" alt="Kaique, barbeiro, sorrindo de braços cruzados" loading="lazy" decoding="async"><h3>Kaique</h3><span class="pessoa__casa">Cabo Frio</span><a class="pessoa__link" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener">Agendar com Kaique</a></li>
@@ -302,6 +382,11 @@
     <li class="pessoa" data-unidade="araruama"><img src="assets/img/barbeiro-marinho-828.webp" srcset="assets/img/barbeiro-marinho-640.webp 640w, assets/img/barbeiro-marinho-828.webp 828w" sizes="(min-width: 1200px) 18vw, (min-width: 600px) 30vw, 70vw" width="828" height="904" alt="Thiago Marinho, barbeiro, sorrindo de braços cruzados" loading="lazy" decoding="async"><h3>Thiago Marinho</h3><span class="pessoa__casa">Araruama</span><a class="pessoa__link" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener">Agendar com Thiago</a></li>
     <li class="pessoa" data-unidade="araruama"><img src="assets/img/thayan-moraes-747.webp" srcset="assets/img/thayan-moraes-640.webp 640w, assets/img/thayan-moraes-747.webp 747w" sizes="(min-width: 1200px) 18vw, (min-width: 600px) 30vw, 70vw" width="747" height="942" alt="Thayan Moraes, fundador e barbeiro, de camiseta preta" loading="lazy" decoding="async"><h3>Thayan Moraes</h3><span class="pessoa__casa">Araruama · fundador</span><a class="pessoa__link" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener">Agendar com Thayan</a></li>
   </ul>
+  <div class="time__ctrl" data-time-ctrl>
+    <button class="time__seta" type="button" data-time-ant aria-label="Barbeiro anterior" aria-controls="time-lista"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="time__seta" type="button" data-time-prox aria-label="Próximo barbeiro" aria-controls="time-lista"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    <span class="time__cont" data-time-cont aria-hidden="true"></span>
+  </div>
   <p class="time__mais">Também no time: <strong>Caian</strong>, <strong>Felipe</strong> e <strong>Juan</strong> em Cabo Frio; <strong>Lucas</strong> e <strong>Vinícius</strong> em Araruama.</p>
 </section>
 
@@ -311,58 +396,64 @@
     <h2 class="caixa" id="servicos-titulo"><span class="caixa__p">Serviços</span></h2>
     <p class="sec-cab__lead">Preços a partir de, pela tabela do AppBarber. O valor exato da sua unidade e do dia aparece no agendamento.</p>
   </div>
-  <div class="cardapio">
-    <div class="grupo">
-      <h3 class="grupo__nome">Cabelo</h3>
-      <ul>
-        <li><span class="s-nome">Corte de cabelo</span><span class="s-tempo">45 min</span><span class="s-preco"><small>a partir de</small> R$ 50</span></li>
-        <li><span class="s-nome">Cabelo + sobrancelha</span><span class="s-tempo">30–45 min</span><span class="s-preco"><small>a partir de</small> R$ 60</span></li>
-        <li><span class="s-nome">Máquina, um pente</span><span class="s-tempo">15 min</span><span class="s-preco"><small>a partir de</small> R$ 30</span></li>
-        <li><span class="s-nome">Corte longo <em>Araruama</em></span><span class="s-tempo">30 min</span><span class="s-preco">R$ 80</span></li>
-        <li><span class="s-nome">Pezinho</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 15</span></li>
-        <li><span class="s-nome">Selagem<span class="s-desc">Alinha os fios e reduz volume e frizz, sem química permanente.</span></span><span class="s-tempo">30 min</span><span class="s-preco"><small>a partir de</small> R$ 60</span></li>
-        <li><span class="s-nome">Corte + selagem</span><span class="s-tempo">60 min</span><span class="s-preco">R$ 110</span></li>
-        <li><span class="s-nome">Hidratação</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 45</span></li>
-        <li><span class="s-nome">Luzes <em>Araruama</em></span><span class="s-tempo">75 min</span><span class="s-preco">R$ 180</span></li>
-        <li><span class="s-nome">Platinado<span class="s-desc">Para fios de até 3 cm.</span></span><span class="s-tempo">60 min</span><span class="s-preco"><small>a partir de</small> R$ 250</span></li>
-        <li><span class="s-nome">Visagismo <em>Cabo Frio</em></span><span class="s-tempo">120 min</span><span class="s-preco">R$ 350</span></li>
+  <div class="acordeao" data-acordeao>
+    <details class="cat" name="servicos" data-so-barbearia>
+      <summary><span class="cat__nome">Cabelo</span><span class="cat__qt">11 serviços</span><span class="cat__de"><small>a partir de</small> R$ 15</span></summary>
+      <ul class="cat__lista">
+          <li><span class="s-nome">Corte de cabelo</span><span class="s-tempo">45 min</span><span class="s-preco"><small>a partir de</small> R$ 50</span></li>
+          <li><span class="s-nome">Cabelo + sobrancelha</span><span class="s-tempo">30–45 min</span><span class="s-preco"><small>a partir de</small> R$ 60</span></li>
+          <li><span class="s-nome">Máquina, um pente</span><span class="s-tempo">15 min</span><span class="s-preco"><small>a partir de</small> R$ 30</span></li>
+          <li><span class="s-nome">Corte longo <em class="tag">Araruama</em></span><span class="s-tempo">30 min</span><span class="s-preco">R$ 80</span></li>
+          <li><span class="s-nome">Pezinho</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 15</span></li>
+          <li><span class="s-nome">Selagem</span><span class="s-tempo">30 min</span><span class="s-preco"><small>a partir de</small> R$ 60</span></li>
+          <li><span class="s-nome">Corte + selagem</span><span class="s-tempo">60 min</span><span class="s-preco">R$ 110</span></li>
+          <li><span class="s-nome">Hidratação</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 45</span></li>
+          <li><span class="s-nome">Luzes <em class="tag">Araruama</em></span><span class="s-tempo">75 min</span><span class="s-preco">R$ 180</span></li>
+          <li><span class="s-nome">Platinado</span><span class="s-tempo">60 min</span><span class="s-preco"><small>a partir de</small> R$ 250</span></li>
+          <li><span class="s-nome">Visagismo <em class="tag">Cabo Frio</em></span><span class="s-tempo">120 min</span><span class="s-preco">R$ 350</span></li>
       </ul>
-    </div>
-    <div class="grupo">
-      <h3 class="grupo__nome">Barba</h3>
-      <ul>
-        <li><span class="s-nome">Barba<span class="s-desc">Esfoliação antes da lâmina e acabamento na navalha, com toalha quente.</span></span><span class="s-tempo">30 min</span><span class="s-preco"><small>a partir de</small> R$ 40</span></li>
-        <li><span class="s-nome">Barboterapia com ozônio <em>Cabo Frio</em><span class="s-desc">Vapor quente abre os poros; o ozônio limpa e acalma a pele.</span></span><span class="s-tempo">45 min</span><span class="s-preco">R$ 45</span></li>
-        <li><span class="s-nome">Barba express <em>Araruama</em></span><span class="s-tempo">15 min</span><span class="s-preco">R$ 35</span></li>
-        <li><span class="s-nome">Barba + pezinho <em>Araruama</em></span><span class="s-tempo">45 min</span><span class="s-preco">R$ 60</span></li>
-        <li><span class="s-nome">Pigmentação da barba</span><span class="s-tempo">15 min</span><span class="s-preco"><small>a partir de</small> R$ 35</span></li>
+    </details>
+    <details class="cat" name="servicos" data-so-barbearia>
+      <summary><span class="cat__nome">Barba</span><span class="cat__qt">5 serviços</span><span class="cat__de"><small>a partir de</small> R$ 35</span></summary>
+      <ul class="cat__lista">
+          <li><span class="s-nome">Barba</span><span class="s-tempo">30 min</span><span class="s-preco"><small>a partir de</small> R$ 40</span></li>
+          <li><span class="s-nome">Barboterapia com ozônio <em class="tag">Cabo Frio</em></span><span class="s-tempo">45 min</span><span class="s-preco">R$ 45</span></li>
+          <li><span class="s-nome">Barba express <em class="tag">Araruama</em></span><span class="s-tempo">15 min</span><span class="s-preco">R$ 35</span></li>
+          <li><span class="s-nome">Barba + pezinho <em class="tag">Araruama</em></span><span class="s-tempo">45 min</span><span class="s-preco">R$ 60</span></li>
+          <li><span class="s-nome">Pigmentação da barba</span><span class="s-tempo">15 min</span><span class="s-preco"><small>a partir de</small> R$ 35</span></li>
       </ul>
-      <h3 class="grupo__nome">Combos</h3>
-      <ul>
-        <li><span class="s-nome">Cabelo + barba</span><span class="s-tempo">60 min</span><span class="s-preco"><small>a partir de</small> R$ 80</span></li>
-        <li><span class="s-nome">Cabelo + barboterapia <em>Cabo Frio</em></span><span class="s-tempo">75 min</span><span class="s-preco">R$ 95</span></li>
-        <li><span class="s-nome">Combo Ouro<span class="s-desc">Corte, barboterapia, limpeza de pele e cera no nariz e na orelha. O mais pedido.</span></span><span class="s-tempo">75 min</span><span class="s-preco"><small>a partir de</small> R$ 130</span></li>
-        <li><span class="s-nome">Corte + barba + selagem <em>Araruama</em></span><span class="s-tempo">75 min</span><span class="s-preco"><small>a partir de</small> R$ 130</span></li>
+    </details>
+    <details class="cat" name="servicos" data-so-barbearia>
+      <summary><span class="cat__nome">Combos</span><span class="cat__qt">4 serviços</span><span class="cat__de"><small>a partir de</small> R$ 80</span></summary>
+      <ul class="cat__lista">
+          <li><span class="s-nome">Cabelo + barba</span><span class="s-tempo">60 min</span><span class="s-preco"><small>a partir de</small> R$ 80</span></li>
+          <li><span class="s-nome">Cabelo + barboterapia <em class="tag">Cabo Frio</em></span><span class="s-tempo">75 min</span><span class="s-preco">R$ 95</span></li>
+          <li><span class="s-nome">Combo Ouro</span><span class="s-tempo">75 min</span><span class="s-preco"><small>a partir de</small> R$ 130</span></li>
+          <li><span class="s-nome">Corte + barba + selagem <em class="tag">Araruama</em></span><span class="s-tempo">75 min</span><span class="s-preco"><small>a partir de</small> R$ 130</span></li>
       </ul>
-    </div>
-    <div class="grupo">
-      <h3 class="grupo__nome">Cuidados</h3>
-      <ul>
-        <li><span class="s-nome">Limpeza de pele</span><span class="s-tempo">30 min</span><span class="s-preco"><small>a partir de</small> R$ 25</span></li>
-        <li><span class="s-nome">Sobrancelha</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 15</span></li>
-        <li><span class="s-nome">Cera no nariz ou orelha</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 25</span></li>
+    </details>
+    <details class="cat" name="servicos" data-so-barbearia>
+      <summary><span class="cat__nome">Cuidados</span><span class="cat__qt">3 serviços</span><span class="cat__de"><small>a partir de</small> R$ 15</span></summary>
+      <ul class="cat__lista">
+          <li><span class="s-nome">Limpeza de pele</span><span class="s-tempo">30 min</span><span class="s-preco"><small>a partir de</small> R$ 25</span></li>
+          <li><span class="s-nome">Sobrancelha</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 15</span></li>
+          <li><span class="s-nome">Cera no nariz ou orelha</span><span class="s-tempo">15 min</span><span class="s-preco">R$ 25</span></li>
       </ul>
-      <h3 class="grupo__nome">Kids</h3>
-      <ul>
-        <li><span class="s-nome">Corte infantil</span><span class="s-tempo">30–45 min</span><span class="s-preco"><small>a partir de</small> R$ 60</span></li>
-        <li><span class="s-nome">Corte com o Homem-Aranha</span><span class="s-tempo">45 min</span><span class="s-preco">R$ 90</span></li>
+    </details>
+    <details class="cat" name="servicos" data-cat-kids>
+      <summary><span class="cat__nome">Kids</span><span class="cat__qt">2 serviços</span><span class="cat__de"><small>a partir de</small> R$ 60</span></summary>
+      <ul class="cat__lista">
+          <li><span class="s-nome">Corte infantil</span><span class="s-tempo">30–45 min</span><span class="s-preco"><small>a partir de</small> R$ 60</span></li>
+          <li><span class="s-nome">Corte com o Homem-Aranha</span><span class="s-tempo">45 min</span><span class="s-preco">R$ 90</span></li>
       </ul>
-      <h3 class="grupo__nome">Só em Araruama</h3>
-      <ul>
-        <li><span class="s-nome">Lavagem automotiva<span class="s-desc">Da ducha express à lavagem completa com cera e sanitizante, enquanto você corta.</span></span><span class="s-tempo">15–75 min</span><span class="s-preco"><small>a partir de</small> R$ 35</span></li>
-        <li><span class="s-nome">Delivery Zero Baixa</span><span class="s-tempo">120 min</span><span class="s-preco"><small>a partir de</small> R$ 85</span></li>
+    </details>
+    <details class="cat" name="servicos" data-so-barbearia>
+      <summary><span class="cat__nome">Só em Araruama</span><span class="cat__qt">2 serviços</span><span class="cat__de"><small>a partir de</small> R$ 35</span></summary>
+      <ul class="cat__lista">
+          <li><span class="s-nome">Lavagem automotiva</span><span class="s-tempo">15–75 min</span><span class="s-preco"><small>a partir de</small> R$ 35</span></li>
+          <li><span class="s-nome">Delivery Zero Baixa</span><span class="s-tempo">120 min</span><span class="s-preco"><small>a partir de</small> R$ 85</span></li>
       </ul>
-    </div>
+    </details>
   </div>
   <p class="servicos__nota">Em Araruama, de segunda a quarta os valores de corte, barba e combos são menores (exceto com Thayan e Lucas). Tabela consultada no AppBarber em novembro de 2026.</p>
   <div class="servicos__acao">
@@ -371,7 +462,7 @@
 </section>
 
 <!-- 8 · CORTES -->
-<section class="cortes" id="cortes" aria-labelledby="cortes-titulo">
+<section class="cortes" id="cortes" data-so-barbearia aria-labelledby="cortes-titulo">
   <div class="sec-cab">
     <h2 class="caixa" id="cortes-titulo"><span class="caixa__p">Saiu</span> <span class="caixa__p">da</span> <span class="caixa__p">cadeira</span></h2>
     <p class="sec-cab__lead">Clientes reais, logo depois do corte.</p>
@@ -390,26 +481,33 @@
 
 <!-- 9 · DEPOIMENTOS -->
 <section class="vozes" id="depoimentos" aria-labelledby="vozes-titulo">
-  <div class="vozes__nota">
-    <h2 id="vozes-titulo" class="visually-hidden">Avaliações</h2>
-    <p class="vozes__num">4,9</p>
-    <p class="vozes__estrelas" aria-label="4,9 de 5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></p>
-    <p class="vozes__base">de 5, em mais de 400 avaliações</p>
+  <h2 id="vozes-titulo" class="visually-hidden">Avaliações</h2>
+  <div class="vozes__topo">
+    <div class="vozes__resumo">
+      <p class="vozes__num">4,9</p>
+      <div class="vozes__nota">
+        <p class="vozes__estrelas" aria-label="4,9 de 5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></p>
+        <p class="vozes__base">de 5, em mais de 400 avaliações no Google</p>
+      </div>
+    </div>
     <div class="vozes__links">
       <a class="link-seta" href="https://share.google/lKlYiDUo6ZxXaNB2J" target="_blank" rel="noopener">Avaliar Cabo Frio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="link-seta" href="https://share.google/2EMRgV0L6ZbeYkirf" target="_blank" rel="noopener">Avaliar Araruama <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
   <div class="vozes__lista">
-    <blockquote class="voz voz--1">
+    <blockquote class="voz">
+      <div class="voz__cab"><span class="voz__estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="voz__casa">Cabo Frio</span></div>
       <p>Ambiente limpo e organizado, profissionais educados e capacitados. A praticidade do aplicativo próprio para marcar o horário do atendimento também é um diferencial.</p>
       <footer><img src="assets/img/avatar-glauber-105.webp" width="105" height="105" alt="" loading="lazy"><span><cite>Glauber Costa</cite>Cliente Cabo Frio</span></footer>
     </blockquote>
-    <blockquote class="voz voz--2">
+    <blockquote class="voz">
+      <div class="voz__cab"><span class="voz__estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="voz__casa">Araruama</span></div>
       <p>Atendimento, profissionalismo, atenção, clima excelente. Sou um cliente chato com barulho, ar condicionado, etc, e até isso foi e é respeitado.</p>
       <footer><img src="assets/img/avatar-victor-105.webp" width="105" height="105" alt="" loading="lazy"><span><cite>Victor Hugo</cite>Cliente Araruama</span></footer>
     </blockquote>
-    <blockquote class="voz voz--3">
+    <blockquote class="voz">
+      <div class="voz__cab"><span class="voz__estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="voz__casa">Cabo Frio</span></div>
       <p>Profissionais preparados para te ajudar a sugerir o tipo de corte e barba que valoriza o rosto de acordo com o que você deseja que a sua aparência transmita. Indico para todos.</p>
       <footer><img src="assets/img/avatar-alan-105.webp" width="105" height="105" alt="" loading="lazy"><span><cite>Alan Freire</cite>Cliente Cabo Frio</span></footer>
     </blockquote>
@@ -417,7 +515,7 @@
 </section>
 
 <!-- 10 · CLUB ZB + APP -->
-<section class="club" id="club" aria-labelledby="club-titulo">
+<section class="club" id="club" data-so-barbearia aria-labelledby="club-titulo">
   <div class="club__in">
     <div class="club__cab">
       <h2 class="caixa caixa--verde" id="club-titulo"><span class="caixa__p">Club</span> <span class="caixa__p">ZB</span></h2>
@@ -432,17 +530,6 @@
     <div class="club__acoes">
       <a class="selo selo--claro" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener">Assinar o Club ZB</a>
     </div>
-    <div class="app">
-      <figure class="app__foto revela"><img src="assets/img/estacionamento-placa-1280.webp" srcset="assets/img/estacionamento-placa-640.webp 640w, assets/img/estacionamento-placa-1280.webp 1280w, assets/img/estacionamento-placa-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 80vw" width="1600" height="1804" alt="Placa preta e branca: estacionamento exclusivo para clientes agendados no aplicativo Zero Baixa" loading="lazy" decoding="async"></figure>
-      <div class="app__texto">
-        <h3>Agende pelo app</h3>
-        <p>No app AppBarber você escolhe a unidade, o barbeiro e o horário, acompanha seus agendamentos e assina o Club.</p>
-        <div class="app__lojas">
-          <a class="selo selo--sm" href="https://apps.apple.com/br/app/appbarber-cliente/id6450795073" target="_blank" rel="noopener">App Store</a>
-          <a class="selo selo--sm" href="https://play.google.com/store/apps/details?id=br.com.starapp.appbarbercli" target="_blank" rel="noopener">Google Play</a>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -450,7 +537,8 @@
 <section class="contato" id="contato" aria-labelledby="contato-titulo">
   <div class="sec-cab sec-cab--claro">
     <h2 class="caixa" id="contato-titulo"><span class="caixa__p">Chama</span> <span class="caixa__p">no</span> <span class="caixa__p">zap</span></h2>
-    <p class="sec-cab__lead">Um número para as duas casas. Respondemos dúvidas, remarcações e horários.</p>
+    <p class="sec-cab__lead" data-so-barbearia>Um número para as duas casas. Respondemos dúvidas, remarcações e horários.</p>
+    <p class="sec-cab__lead" data-so-family hidden>Respondemos dúvidas, remarcações e horários.</p>
   </div>
   <div class="contato__canais">
     <a class="canal" href="https://wa.me/5522999513146?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp<strong>(22) 99951-3146</strong></span></a>
@@ -458,7 +546,7 @@
     <a class="canal" href="https://www.instagram.com/zerobaixaoficial/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram<strong>@zerobaixaoficial</strong></span></a>
   </div>
   <div class="locais">
-    <article class="local" data-casa="cabo-frio">
+    <article class="local" data-casa="cabo-frio" data-so-barbearia>
       <h3>Cabo Frio</h3>
       <p class="local__end">Av. Júlia Kubitschek, 200 · loja 02 · Centro Comercial Grand Maison · Jardim Flamboyant · Cabo Frio – RJ · 28905-000</p>
       <table class="horas" data-horas="cabo-frio">
@@ -481,7 +569,7 @@
         <a class="link-seta" href="https://maps.app.goo.gl/ZGscXavzZJGXPV4k9" target="_blank" rel="noopener">Abrir no Maps <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
-    <article class="local" data-casa="araruama">
+    <article class="local" data-casa="araruama" data-so-barbearia>
       <h3>Araruama</h3>
       <p class="local__end">Av. John Kennedy, 183 · Centro · Araruama – RJ</p>
       <table class="horas" data-horas="araruama">
@@ -504,6 +592,29 @@
         <a class="link-seta" href="https://maps.app.goo.gl/r8Z42Y3YLRyDfS539" target="_blank" rel="noopener">Abrir no Maps <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
+    <article class="local local--family" data-so-family hidden>
+      <h3>Zero Baixa Family</h3>
+      <p class="local__end">RJ-106, 350 · Vila Capri · Araruama – RJ · 28981-630</p>
+      <table class="horas">
+        <caption class="visually-hidden">Horário da Zero Baixa Family</caption>
+        <tbody>
+          <tr data-dia="1"><th scope="row">Segunda</th><td>8h – 19h</td></tr>
+          <tr data-dia="2"><th scope="row">Terça</th><td>8h – 19h</td></tr>
+          <tr data-dia="3"><th scope="row">Quarta</th><td>8h – 19h</td></tr>
+          <tr data-dia="4"><th scope="row">Quinta</th><td>8h – 19h</td></tr>
+          <tr data-dia="5"><th scope="row">Sexta</th><td>8h – 19h</td></tr>
+          <tr data-dia="6"><th scope="row">Sábado</th><td>8h – 17h</td></tr>
+          <tr data-dia="0"><th scope="row">Domingo</th><td>Fechado</td></tr>
+        </tbody>
+      </table>
+      <div class="mapa" data-mapa="https://www.google.com/maps?q=-22.8713315,-42.3244468&z=16&output=embed" data-titulo="Mapa da Zero Baixa Family">
+        <button type="button" class="mapa__btn"><svg aria-hidden="true"><use href="#i-pin"/></svg>Carregar mapa</button>
+      </div>
+      <div class="local__acoes">
+        <a class="selo" href="https://sites.appbarber.com.br/zerobaixafamily-ejgn" target="_blank" rel="noopener">Agendar</a>
+        <a class="link-seta" href="https://www.google.com/maps/place/BARBEARIA+ZERO+BAIXA+FAMILY+-+Vila+Capri/@-22.8713315,-42.3244468,17z/data=!3m1!4b1!4m6!3m5!1s0x97694810ab5bef:0x66cf4314f7b211d9!8m2!3d-22.8713315!4d-42.3244468!16s%2Fg%2F11p2564q5x" target="_blank" rel="noopener">Abrir no Maps <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
   </div>
   <p class="contato__pag">Aceitamos dinheiro, débito, crédito e Pix (Araruama).</p>
 </section>
@@ -513,9 +624,10 @@
 <!-- 12 · RODAPÉ -->
 <footer class="rodape">
   <div class="rodape__in">
-    <img class="rodape__logo" src="assets/img/logo-circulo.webp" width="500" height="500" alt="Zero Baixa — Barba, cabelo, bem-estar" loading="lazy">
+    <img class="rodape__logo" src="assets/img/logo-circulo.webp" width="500" height="500" alt="Zero Baixa — Barba, cabelo, bem-estar" loading="lazy" data-so-barbearia>
+    <img class="rodape__logo rodape__logo--family" src="assets/img/logo-family-700.webp" width="1377" height="1142" alt="Zero Baixa Family" loading="lazy" data-so-family hidden>
     <nav class="rodape__nav" aria-label="Rodapé">
-      <a href="#unidades">Unidades</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#galeria">A casa</a><a href="#club">Club ZB</a><a href="#contato">Contato</a>
+      <a href="#unidades" data-so-barbearia>Unidades</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#family-nova" data-so-family hidden>Nova casa</a><a href="#galeria" data-so-barbearia>A casa</a><a href="#club" data-so-barbearia>Club ZB</a><a href="#contato">Contato</a>
     </nav>
     <div class="rodape__redes">
       <a href="https://www.instagram.com/zerobaixaoficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
@@ -523,8 +635,9 @@
       <a href="https://wa.me/5522999513146?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
     </div>
     <div class="rodape__casas">
-      <p><strong>Cabo Frio</strong>Av. Júlia Kubitschek, 200 · loja 02 · Grand Maison<br>Seg a sáb · 9h às 19h</p>
-      <p><strong>Araruama</strong>Av. John Kennedy, 183 · Centro<br>Seg a sex até 19h ou 20h · sáb 8h às 18h</p>
+      <p data-so-family hidden><strong>Zero Baixa Family</strong>RJ-106, 350 · Vila Capri · Araruama<br>Seg a sex 8h às 19h · sáb 8h às 17h</p>
+      <p data-so-barbearia><strong>Cabo Frio</strong>Av. Júlia Kubitschek, 200 · loja 02 · Grand Maison<br>Seg a sáb · 9h às 19h</p>
+      <p data-so-barbearia><strong>Araruama</strong>Av. John Kennedy, 183 · Centro<br>Seg a sex até 19h ou 20h · sáb 8h às 18h</p>
       <p><strong>Contato</strong><a href="https://wa.me/5522999513146?text=Oi!%20Vim%20pelo%20site." target="_blank" rel="noopener">(22) 99951-3146</a><br><a href="mailto:contato@zerobaixa.com.br">contato@zerobaixa.com.br</a></p>
     </div>
     <p class="rodape__legal">© 2026 Zero Baixa Barbearia · Cabo Frio e Araruama, RJ</p>
@@ -544,5 +657,6 @@
 </dialog>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/modo-family.js" defer></script>
 </body>
 </html>

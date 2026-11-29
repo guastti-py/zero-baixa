@@ -276,6 +276,33 @@
     if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
   });
 
+  /* ---------- esteira da galeria: duplica cada fileira para o laço não ter fim ---------- */
+  const esteira = $('[data-esteira]');
+  if (esteira) {
+    $$('[data-esteira-linha]', esteira).forEach((ul) => {
+      const originais = [...ul.children];
+      // metade da fileira precisa cobrir a tela mais larga: em telas grandes as fotos se repetem mais vezes
+      const largura = ul.scrollWidth || 1;
+      const k = Math.max(1, Math.ceil(Math.max(screen.width, innerWidth) / largura));
+      for (let n = 1; n < 2 * k; n++) {
+        originais.forEach((li) => {
+          const copia = li.cloneNode(true);
+          copia.setAttribute('aria-hidden', 'true');
+          const b = $('button', copia);
+          b.removeAttribute('data-lb');
+          b.tabIndex = -1;
+          b.addEventListener('click', () => $('button', li).click()); // abre a mesma foto no lightbox
+          ul.append(copia);
+        });
+      }
+      ul.style.animationDuration = `${70 * k}s`; // mesma velocidade, com mais fotos
+    });
+    // fora da tela, a esteira para (não gasta bateria à toa)
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => esteira.classList.toggle('parada', !e.isIntersecting)).observe(esteira);
+    }
+  }
+
   /* ---------- vídeo do projeto Kids: toca mudo só na tela, com pausa e som ---------- */
   const video = $('[data-video]');
   if (video) {
@@ -311,15 +338,167 @@
     sync();
   }
 
-  /* ---------- mapas só quando pedidos ---------- */
+  /* ---------- equipe no celular: fotos passam sozinhas, com setas ---------- */
+  const time = $('[data-time]');
+  const ctrl = $('[data-time-ctrl]');
+  if (time && ctrl) {
+    const celular = matchMedia('(max-width: 899px)');
+    const cont = $('[data-time-cont]', ctrl);
+    const PASSO = 3500;
+    // a ordem na tela muda com a unidade escolhida (quem é da outra casa vai para o fim)
+    const fotos = () => $$('.pessoa', time).sort((a, b) => a.offsetLeft - b.offsetLeft);
+    const recuo = () => parseFloat(getComputedStyle(time).scrollPaddingLeft) || 0;
+    const atual = () => {
+      const l = time.scrollLeft + recuo();
+      const fs = fotos();
+      let melhor = 0;
+      fs.forEach((f, i) => { if (Math.abs(f.offsetLeft - l) < Math.abs(fs[melhor].offsetLeft - l)) melhor = i; });
+      // no fim da faixa a última foto pode não chegar ao início
+      if (time.scrollLeft + time.clientWidth >= time.scrollWidth - 4) melhor = fs.length - 1;
+      return melhor;
+    };
+    const contar = () => { cont.textContent = `${atual() + 1} / ${fotos().length}`; };
+    let anim = 0;
+    // rolagem própria: a rolagem suave do navegador briga com o scroll-snap
+    const rolarPara = (alvo) => {
+      cancelAnimationFrame(anim);
+      const de = time.scrollLeft;
+      const para = Math.max(0, Math.min(alvo, time.scrollWidth - time.clientWidth));
+      if (reduz || de === para) { time.scrollLeft = para; contar(); return; }
+      const t0 = performance.now(), dur = 560;
+      time.style.scrollSnapType = 'none';
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        time.scrollLeft = de + (para - de) * (1 - Math.pow(1 - k, 3));
+        if (k < 1) anim = requestAnimationFrame(passo);
+        else { time.style.scrollSnapType = ''; contar(); }
+      };
+      anim = requestAnimationFrame(passo);
+    };
+    const ir = (n) => {
+      const fs = fotos();
+      const f = fs[(n + fs.length) % fs.length];
+      rolarPara(f.offsetLeft - recuo());
+    };
+    $('[data-time-prox]', ctrl).addEventListener('click', () => { ir(atual() + 1); adiar(); });
+    $('[data-time-ant]', ctrl).addEventListener('click', () => { ir(atual() - 1); adiar(); });
+    let rolagemT;
+    time.addEventListener('scroll', () => { clearTimeout(rolagemT); rolagemT = setTimeout(contar, 120); }, { passive: true });
+
+    // troca automática: para quando a pessoa mexe e volta depois de um tempo; só com a faixa na tela
+    let timer = 0, visivel = false, mexeu = 0;
+    const parar = () => { clearInterval(timer); timer = 0; };
+    const ligar = () => {
+      parar();
+      if (reduz || !celular.matches || !visivel || document.hidden) return;
+      timer = setInterval(() => ir(atual() + 1), PASSO);
+    };
+    const adiar = () => { parar(); clearTimeout(mexeu); mexeu = setTimeout(ligar, 6000); };
+    time.addEventListener('pointerdown', adiar, { passive: true });
+    time.addEventListener('touchstart', adiar, { passive: true });
+    time.addEventListener('focusin', adiar);
+    document.addEventListener('visibilitychange', ligar);
+    celular.addEventListener('change', ligar);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visivel = e.isIntersecting; ligar(); }, { threshold: 0.5 }).observe(time);
+    }
+    contar();
+  }
+
+  /* ---------- mapas já carregados (o navegador só baixa quando o mapa chega perto da tela) ---------- */
   $$('[data-mapa]').forEach((box) => {
-    $('button', box).addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = box.dataset.mapa;
-      f.title = box.dataset.titulo;
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      box.replaceChildren(f);
-    }, { once: true });
+    const f = document.createElement('iframe');
+    f.src = box.dataset.mapa;
+    f.title = box.dataset.titulo;
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.replaceChildren(f);
   });
+
+  /* ---------- serviços: uma categoria aberta por vez (para navegadores sem <details name>) ---------- */
+  const cats = $$('[data-acordeao] details');
+  cats.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) cats.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+})();
+
+/* Capa dinâmica: alterna Barbearia ⇄ Zero Baixa Family.
+   Troca sozinha a cada DUR ms; pausa com o mouse em cima, com foco dentro ou com a aba escondida;
+   um clique do visitante encerra a troca automática. Sem troca automática com movimento reduzido. */
+(() => {
+  const hero = document.querySelector('[data-hero-duo]');
+  if (!hero) return;
+  const DUR = 7000;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tabs = [...hero.querySelectorAll('[data-cena-btn]')];
+  const cenas = [...hero.querySelectorAll('[data-cena-painel]')];
+  const ordem = tabs.map((t) => t.dataset.cenaBtn);
+  hero.style.setProperty('--cena-dur', `${DUR}ms`);
+
+  const reinstalar = (painel) => {
+    const caixa = painel.querySelector('.caixa');
+    if (!caixa || reduz) return;
+    caixa.classList.remove('is-in');
+    void caixa.offsetWidth; // reinicia a instalação das caixas
+    caixa.classList.add('is-in');
+  };
+
+  const mostrar = (nome, foco = false) => {
+    hero.dataset.cena = nome;
+    document.body.classList.toggle('cena-family', nome === 'family');
+    tabs.forEach((t) => {
+      const sel = t.dataset.cenaBtn === nome;
+      t.setAttribute('aria-selected', sel);
+      t.tabIndex = sel ? 0 : -1;
+      if (sel && foco) t.focus();
+    });
+    cenas.forEach((c) => {
+      const ativa = c.dataset.cenaPainel === nome;
+      c.setAttribute('aria-hidden', !ativa);
+      c.inert = !ativa;
+      if (ativa) reinstalar(c);
+    });
+  };
+
+  const parar = () => hero.classList.remove('is-auto', 'is-pausado');
+
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => { parar(); if (hero.dataset.cena !== t.dataset.cenaBtn) mostrar(t.dataset.cenaBtn); });
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      parar();
+      const i = ordem.indexOf(hero.dataset.cena);
+      mostrar(ordem[(i + (e.key === 'ArrowRight' ? 1 : ordem.length - 1)) % ordem.length], true);
+    });
+    // fim da barra de tempo = próxima cena
+    t.addEventListener('animationend', (e) => {
+      if (e.animationName !== 'cena-tempo' || !hero.classList.contains('is-auto')) return;
+      const i = ordem.indexOf(hero.dataset.cena);
+      mostrar(ordem[(i + 1) % ordem.length]);
+    });
+  });
+
+  // pré-carrega a foto da Family depois que a página assenta
+  addEventListener('load', () => { const f = hero.querySelector('.hero__img--family'); if (f) f.loading = 'eager'; });
+
+  mostrar('barbearia');
+  if (reduz) return;
+  hero.classList.add('is-auto');
+
+  const pausas = new Set();
+  const pausa = (motivo, sim) => {
+    sim ? pausas.add(motivo) : pausas.delete(motivo);
+    hero.classList.toggle('is-pausado', pausas.size > 0);
+  };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hero.querySelector('.hero__texto').addEventListener('pointerenter', () => pausa('mouse', true));
+    hero.querySelector('.hero__texto').addEventListener('pointerleave', () => pausa('mouse', false));
+  }
+  hero.addEventListener('focusin', () => pausa('foco', true));
+  hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) pausa('foco', false); });
+  document.addEventListener('visibilitychange', () => pausa('aba', document.hidden));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => pausa('fora', !e.isIntersecting), { threshold: 0.25 }).observe(hero);
+  }
 })();

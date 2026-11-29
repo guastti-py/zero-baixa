@@ -1,0 +1,173 @@
+/* Modo Family: escolher "Family" (na capa ou no topo) troca o site inteiro.
+   A escolha fica salva e vai na URL (?modo=family), para dar para mandar o link direto da Family.
+   A troca automática da capa só mostra as duas casas; quem muda o site é o clique. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const CHAVE = 'zb-modo';
+  const AGENDA_FAMILY = 'https://sites.appbarber.com.br/zerobaixafamily-ejgn';
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body;
+  const botaoTopo = $('[data-modo-trocar]');
+  const meta = $('meta[name="theme-color"]');
+
+
+  const aplicar = (modo) => {
+    const fam = modo === 'family';
+    body.dataset.modo = modo;
+    $$('[data-so-family]').forEach((el) => { el.hidden = !fam; });
+    $$('[data-so-barbearia]').forEach((el) => { el.hidden = fam; });
+    if (botaoTopo) {
+      botaoTopo.textContent = fam ? 'Barbearia' : 'Family';
+      botaoTopo.setAttribute('aria-label', fam ? 'Ver a Zero Baixa Barbearia' : 'Ver a Zero Baixa Family');
+    }
+    // rótulos "Agendar em <unidade>" viram "Agendar na Family" (e voltam depois)
+    $$('a[data-agendar]').forEach((a) => {
+      const alvo = $('[data-agendar-texto]', a) || (a.closest('.topo') ? null : a);
+      if (!alvo) return;
+      if (fam) { if (!('textoBarb' in alvo.dataset)) alvo.dataset.textoBarb = alvo.textContent; alvo.textContent = 'Agendar na Family'; }
+      else if ('textoBarb' in alvo.dataset) { alvo.textContent = alvo.dataset.textoBarb; delete alvo.dataset.textoBarb; }
+    });
+    // serviços: na Family só existe a categoria Kids, então ela já vem aberta
+    const kids = $('[data-cat-kids]');
+    if (kids) kids.open = fam;
+    if (meta) meta.content = fam ? '#fecc16' : '#0e0e0e';
+    document.title = fam ? 'Zero Baixa Family — Vila Capri, Araruama' : 'Zero Baixa Barbearia — Cabo Frio e Araruama';
+    // a capa acompanha (o clique na aba também encerra a troca automática)
+    const aba = $(`[data-cena-btn="${modo}"]`);
+    if (aba && aba.getAttribute('aria-selected') !== 'true') aba.click();
+  };
+
+  const guardar = (modo) => {
+    try { localStorage.setItem(CHAVE, modo); } catch { /* ok */ }
+    try {
+      const u = new URL(location.href);
+      if (modo === 'family') u.searchParams.set('modo', 'family'); else u.searchParams.delete('modo');
+      history.replaceState(null, '', u);
+    } catch { /* página embutida sem histórico: a troca funciona igual */ }
+  };
+
+  const trocar = (modo, suave) => {
+    if (body.dataset.modo === modo) return;
+    guardar(modo);
+    // pelo topo, no meio da página: o site troca e volta para a capa (as seções mudam de lugar)
+    const fazer = () => { aplicar(modo); if (suave) scrollTo({ top: 0, behavior: 'instant' }); };
+    if (suave && !reduz && document.startViewTransition) document.startViewTransition(fazer);
+    else fazer();
+  };
+
+  // clique nas abas da capa = escolher o modo do site
+  $$('[data-cena-btn]').forEach((t) => t.addEventListener('click', (e) => {
+    if (e.isTrusted) trocar(t.dataset.cenaBtn, false);
+  }));
+  $$('[data-cena-btn]').forEach((t) => t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') requestAnimationFrame(() => trocar($('[data-hero-duo]').dataset.cena, false));
+  }));
+  botaoTopo?.addEventListener('click', () => {
+    const novo = body.dataset.modo === 'family' ? 'barbearia' : 'family';
+    trocar(novo, scrollY > innerHeight * 0.5);
+  });
+
+  // "Conhecer a Family" na capa: troca o site para a Family e desce até a nova casa
+  $$('[data-ir-family]').forEach((a) => a.addEventListener('click', (e) => {
+    if (body.dataset.modo === 'family') return;
+    e.preventDefault();
+    trocar('family', false);
+    const alvo = $(a.getAttribute('href'));
+    requestAnimationFrame(() => alvo?.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' }));
+  }));
+
+  // na Family todo "Agendar" vai para o AppBarber da Family (RJ-106, Vila Capri)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-agendar]');
+    if (!a || body.dataset.modo !== 'family') return;
+    e.preventDefault();
+    window.open(AGENDA_FAMILY, '_blank', 'noopener');
+  });
+
+  // modo inicial: URL > escolha salva > barbearia
+  const q = new URLSearchParams(location.search).get('modo');
+  let inicial = 'barbearia';
+  if (q === 'family' || q === 'barbearia') inicial = q;
+  else { try { if (localStorage.getItem(CHAVE) === 'family') inicial = 'family'; } catch { /* ok */ } }
+  body.dataset.modo = 'barbearia';
+  if (inicial === 'family') {
+    // quem já chega na Family não vê a capa da barbearia virando: aplica sem transição
+    document.documentElement.classList.add('sem-transicao');
+    const foto = $('.hero__img--family');
+    if (foto) { foto.loading = 'eager'; foto.fetchPriority = 'high'; }
+    aplicar('family');
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('sem-transicao')));
+  }
+
+  /* vídeos da nova casa: tocam mudos quando aparecem, com pausa e som.
+     data-inicio="22" começa (e recomeça o laço) no segundo 22. */
+  const videos = $$('[data-fvideo]');
+  videos.forEach((video) => {
+    const tela = video.closest('.fnova__tela');
+    const bPlay = $('[data-fvideo-play]', tela);
+    const bSom = $('[data-fvideo-som]', tela);
+    const inicio = Number(video.dataset.inicio) || 0;
+    let pausadoPeloUsuario = reduz;
+    if (inicio) {
+      const irInicio = () => { if (video.currentTime < inicio - 0.5) video.currentTime = inicio; };
+      video.addEventListener('loadedmetadata', irInicio);
+      video.addEventListener('play', irInicio);
+      video.addEventListener('ended', () => { video.currentTime = inicio; video.play().catch(() => {}); });
+    }
+    const icone = (b, id) => $('use', b).setAttribute('href', id);
+    const sync = () => {
+      const tocando = !video.paused;
+      bPlay.setAttribute('aria-label', tocando ? 'Pausar vídeo' : 'Reproduzir vídeo');
+      icone(bPlay, tocando ? '#i-pause' : '#i-play');
+      bSom.setAttribute('aria-label', video.muted ? 'Ligar o som' : 'Desligar o som');
+      icone(bSom, video.muted ? '#i-mudo' : '#i-som');
+    };
+    const tocar = () => { video.preload = 'auto'; video.play().catch(() => {}); };
+    ['play', 'pause', 'volumechange'].forEach((ev) => video.addEventListener(ev, sync));
+    bPlay.addEventListener('click', () => {
+      if (video.paused) { pausadoPeloUsuario = false; tocar(); } else { pausadoPeloUsuario = true; video.pause(); }
+    });
+    bSom.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) videos.forEach((o) => { if (o !== video) o.muted = true; }); // um som por vez
+      if (!video.muted && video.paused) { pausadoPeloUsuario = false; tocar(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!pausadoPeloUsuario) tocar(); } else if (!video.paused) video.pause();
+      }, { threshold: 0.35 }).observe(video);
+    }
+    sync();
+  });
+
+  /* faixas coloridas da seção Cuidado: sobem quando a seção aparece e descem quando ela sai da tela,
+     então toda vez que a pessoa volta, elas sobem de novo */
+  const faixas = $('[data-faixas]');
+  if (faixas) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        faixas.classList.toggle('is-in', e.isIntersecting);
+      }, { threshold: 0.25 }).observe(faixas);
+    } else faixas.classList.add('is-in');
+  }
+
+  /* vídeo de apresentação: é uma fala, então só toca quando pedem, já com som e com os controles do navegador */
+  const fala = $('[data-fcuidado-video]');
+  const bFala = $('[data-fcuidado-play]');
+  if (fala && bFala) {
+    bFala.addEventListener('click', () => {
+      videos.forEach((o) => { o.muted = true; }); // os outros vídeos seguem, mas mudos
+      fala.preload = 'auto';
+      fala.controls = true;
+      fala.muted = false;
+      bFala.hidden = true;
+      fala.play().catch(() => {});
+      fala.focus();
+    });
+    fala.addEventListener('ended', () => { fala.controls = false; fala.currentTime = 0; bFala.hidden = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !fala.paused) fala.pause(); }, { threshold: 0.2 }).observe(fala);
+    }
+  }
+})();

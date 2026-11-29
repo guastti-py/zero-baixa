@@ -1,0 +1,183 @@
+/* ============ modo Family: o site inteiro vira a Zero Baixa Family ============
+   Carregado pelo index.html, depois de main.css.
+   Ativo com body[data-modo="family"]: ripado amarelo da fachada, caixas pretas com letra amarela. */
+
+[data-so-family][hidden], [data-so-barbearia][hidden] { display: none !important; }
+
+/* ---- troca de modo no topo ---- */
+.topo__modo {
+  display: inline-flex; align-items: center; gap: .5em;
+  min-height: 2.75rem; padding: .45em 1em;
+  border: 2px solid var(--kids); border-radius: var(--pill);
+  background: var(--kids); color: #111;
+  font-weight: 760; font-stretch: 80%; font-size: var(--t-mini); letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 140ms var(--ease-out);
+}
+.topo__modo::before { content: ""; width: .42em; height: .42em; border-radius: 50%; background: currentColor; }
+.topo__modo:active { transform: scale(.97); }
+.topo__logo { position: relative; display: block; }
+.topo__logo-family { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: auto; height: 3.6rem !important; opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
+.topo__logo img:first-child { transition: opacity 300ms ease; }
+
+/* ---- seção Nova casa Family ---- */
+.fnova { background: #111; color: #fff; padding: var(--sec) var(--margem); display: grid; gap: var(--s-7); overflow: hidden; }
+.fnova__texto { display: grid; gap: var(--s-5); align-content: start; justify-items: start; max-width: 36rem; }
+.fnova__tag { padding: .5em 1em; border-radius: var(--pill); background: var(--kids); color: #111; font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.fnova .caixa__p { background: var(--kids); color: #111; }
+.fnova__texto p { font-size: var(--t-media); line-height: 1.45; color: #e9e6da; max-width: 34ch; }
+.fnova__link { color: var(--kids); }
+/* no celular as três mídias rolam para o lado; no computador ficam lado a lado */
+.fnova__midias { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--s-3); align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); scroll-padding-inline: var(--margem); }
+.fnova__midias::-webkit-scrollbar { display: none; }
+.fnova__midias > * { scroll-snap-align: start; }
+.fnova__item { display: grid; gap: var(--s-2); }
+.fnova__tela { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 4px; background: #222; }
+.fnova__tela video, .fnova__tela img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fnova__item figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .35em .55em; font-size: var(--t-mini); font-weight: 650; line-height: 1.35; color: #e9e6da; }
+.fnova__item figcaption span { padding: .15em .6em; border-radius: var(--pill); background: var(--kids); color: #111; font-size: .6875rem; font-weight: 760; letter-spacing: .07em; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .fnova { grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(2rem, 6vw, 7rem); padding-inline: max(var(--margem), calc((100vw - var(--max)) / 2)); }
+  .fnova__midias { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); overflow: visible; margin-inline: 0; padding-inline: 0; }
+}
+
+/* ============ cuidado para toda a família (vídeo de apresentação, com som) ============ */
+.fcuidado { position: relative; isolation: isolate; overflow: hidden; background: #fff6dc; color: #111; padding: var(--sec) var(--margem); display: grid; gap: var(--s-7); }
+.fcuidado > :not(.fcuidado__faixas) { position: relative; z-index: 1; }
+/* faixas nas cores dos espelhos do salão: sobem do chão, uma depois da outra, quando a seção aparece */
+.fcuidado__faixas { position: absolute; inset: 0; z-index: 0; display: flex; gap: 2.5%; padding-inline: 1.25%; pointer-events: none; }
+.fcuidado__faixas i { flex: 1; background: var(--cor); transform-origin: 50% 100%; border-radius: 0 0 0 0; }
+.fcuidado__faixas i:nth-child(5n+1) { --cor: #bfe3a6; }
+.fcuidado__faixas i:nth-child(5n+2) { --cor: #ffd29a; }
+.fcuidado__faixas i:nth-child(5n+3) { --cor: #a9dcf7; }
+.fcuidado__faixas i:nth-child(5n+4) { --cor: #ffe58a; }
+.fcuidado__faixas i:nth-child(5n+5) { --cor: #f8b9b0; }
+.js .fcuidado__faixas i { transform: scaleY(0); transition: transform 1100ms cubic-bezier(.22, 1.2, .36, 1) calc(var(--i) * 90ms); }
+.js .fcuidado__faixas.is-in i { transform: scaleY(1); }
+/* saindo: descem mais rápido, para estarem prontas para subir de novo quando a pessoa voltar */
+.js .fcuidado__faixas:not(.is-in) i { transition: transform 550ms cubic-bezier(.55, 0, .75, .2) calc(var(--i) * 40ms); }
+@media (max-width: 699px) { .fcuidado__faixas i:nth-child(n+7) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .js .fcuidado__faixas i { transform: none; transition: none; } }
+.fcuidado__video { justify-self: center; width: min(72%, 22rem); }
+.fcuidado__tela { position: relative; aspect-ratio: 9 / 16; border-radius: 6px; overflow: hidden; background: #111; box-shadow: 0 0 0 3px #111; }
+.fcuidado__tela video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fcuidado__play {
+  position: absolute; inset: auto var(--s-4) var(--s-4) var(--s-4); display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 3.25rem; padding: .8em 1.4em; border: 2px solid #fff; border-radius: var(--pill); background: #111; color: #fff;
+  font: inherit; font-weight: 760; font-stretch: 80%; font-size: var(--t-peq); letter-spacing: .07em; text-transform: uppercase; cursor: pointer;
+  transition: background-color var(--rapido) var(--ease-out), color var(--rapido) var(--ease-out), scale var(--rapido) var(--ease-out);
+}
+.fcuidado__play[hidden] { display: none; }
+.fcuidado__play svg { width: 1.1rem; height: 1.1rem; }
+.fcuidado__play:active { scale: .97; }
+@media (hover: hover) { .fcuidado__play:hover { background: var(--kids); color: #111; border-color: #111; } }
+.fcuidado__play:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+.fcuidado__texto { display: grid; gap: var(--s-5); align-content: start; justify-items: start; max-width: 40rem; }
+.fcuidado__tag { padding: .5em 1em; border-radius: var(--pill); background: #111; color: var(--kids); font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.fcuidado__lead { font-size: var(--t-media); line-height: 1.45; font-weight: 600; max-width: 34ch; }
+.fcuidado__servicos { list-style: none; display: grid; gap: var(--s-4); width: 100%; }
+.fcuidado__servicos li { display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--raio); background: #111; color: #f3f3ef; }
+.fcuidado__servicos h3 { font-weight: 800; font-stretch: 80%; font-size: var(--t-media); text-transform: uppercase; letter-spacing: .02em; color: var(--kids); }
+.fcuidado__servicos p { font-size: var(--t-peq); line-height: 1.5; color: #e9e6da; }
+.fcuidado__servicos a { color: var(--kids); font-weight: 700; text-underline-offset: .2em; }
+.fcuidado__fecho { font-size: var(--t-base); line-height: 1.5; max-width: 52ch; }
+.fcuidado .selo { border-color: #111; }
+@media (min-width: 700px) { .fcuidado__servicos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) {
+  .fcuidado { grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; gap: clamp(2.5rem, 6vw, 7rem); padding-inline: max(var(--margem), calc((100vw - var(--max)) / 2)); }
+  .fcuidado__video { width: 100%; }
+}
+
+/* ============ o tema ============ */
+body[data-modo="family"] {
+  --ripado: #fecc16;
+  --ripado-claro: #f4c10c;
+  --ripado-fenda: #e3b300;
+  --tinta: #111;
+  --tinta-2: #3a3422;
+  --linha: rgba(0, 0, 0, .16);
+  --cimento: #fff8dc;
+  --cimento-claro: #fff1bd;
+  --grafite-2: #4a4330;
+  scrollbar-color: #111 var(--kids);
+}
+body[data-modo="family"] ::selection { background: #111; color: var(--kids); }
+
+/* ripado amarelo, como a fachada da Family */
+body[data-modo="family"] .equipe,
+body[data-modo="family"] .rodape,
+body[data-modo="family"] .unidades {
+  background-color: var(--kids);
+  background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 19px, rgba(0,0,0,.07) 19px 22px, rgba(255,255,255,.12) 22px 23px);
+}
+body[data-modo="family"] .unidades::before,
+body[data-modo="family"] .unidades::after { display: none; }
+body[data-modo="family"] .unidades .casa__foto { box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+
+/* letra-caixa: caixa preta, letra amarela */
+body[data-modo="family"] .caixa__p { color: var(--kids); }
+body[data-modo="family"] .fnova .caixa__p { color: #111; }
+
+/* topo */
+body[data-modo="family"] .topo.is-solido { background: rgba(254, 204, 22, .94); box-shadow: 0 1px 0 rgba(0,0,0,.14); }
+@supports (backdrop-filter: blur(1px)) { body[data-modo="family"] .topo.is-solido { background: rgba(254, 204, 22, .86); } }
+body[data-modo="family"] .topo__nav a { color: #111; }
+body[data-modo="family"] .topo__menu { border-color: rgba(0,0,0,.4); color: #111; }
+body[data-modo="family"] .topo__wa { border-color: #000; background: #000; }
+body[data-modo="family"] .topo__logo img:first-child { opacity: 0; }
+body[data-modo="family"] .topo__logo-family { opacity: 1; }
+body[data-modo="family"] .topo__modo { background: #000; border-color: #000; color: #fff; }
+
+/* menu do celular */
+body[data-modo="family"] .menu__fechar { border-color: rgba(0,0,0,.4); }
+
+/* troca de unidade */
+body[data-modo="family"] .troca { border-color: #111; }
+body[data-modo="family"] .troca::before { background: #111; }
+body[data-modo="family"] .troca button { color: #111; }
+body[data-modo="family"] .troca button[aria-checked="true"] { color: var(--kids); }
+
+/* placas da capa continuam pretas: texto de apoio claro */
+.placa__horas { grid-column: 1 / -1; margin-top: .3rem; font-size: var(--t-peq); color: var(--broto); }
+body[data-modo="family"] .placa__onde { color: #b4b5af; }
+@media (hover: hover) and (pointer: fine) {
+  body[data-modo="family"] .placa:hover .placa__onde { color: var(--grafite-2); }
+  .placa:hover .placa__horas { color: var(--folha); }
+}
+/* contato: uma casa só, numa coluna */
+body[data-modo="family"] .locais { grid-template-columns: minmax(0, 46rem); }
+
+/* estrelas da nota geral: o verde some no amarelo */
+body[data-modo="family"] .vozes__estrelas { color: #111; }
+
+/* status aberto/fechado fora das placas pretas */
+body[data-modo="family"] .status[data-estado="aberto"] { color: #1d5a17; }
+body[data-modo="family"] .status[data-estado="fechado"] { color: #8f2a14; }
+body[data-modo="family"] .placa .status[data-estado="aberto"] { color: var(--broto); }
+body[data-modo="family"] .placa .status[data-estado="fechado"] { color: var(--fechado); }
+
+body[data-modo="family"] .persiana i { background: var(--kids); }
+
+/* serviços: só a categoria Kids (as outras têm data-so-barbearia), já aberta */
+body[data-modo="family"] .servicos__nota { display: none; }
+
+/* rodapé e barra do celular */
+body[data-modo="family"] .rodape__redes a { border-color: rgba(0,0,0,.3); }
+body[data-modo="family"] .rodape__casas a { text-decoration-color: rgba(0,0,0,.35); }
+body[data-modo="family"] .barra { background: linear-gradient(to top, rgba(254,204,22,.97) 60%, rgba(254,204,22,0)); }
+body[data-modo="family"] .barra__agendar { background: #111; color: var(--kids); }
+
+/* hero: com o modo fixado, o topo já é escuro pelo tema */
+body[data-modo="family"] .hero__foto::after { background: linear-gradient(to top, rgba(254,204,22,.92), rgba(254,204,22,0)); }
+
+/* capa Family: a fachada inteira, sobre uma cópia desfocada dela mesma que preenche o quadro */
+.hero--duo .hero__img--fundo { object-fit: cover; filter: blur(22px) saturate(1.15) brightness(.9); transform: scale(1.15); }
+.hero--duo .hero__img--fachada { object-fit: contain; object-position: 50% 50%; }
+
+.sem-transicao .hero--duo *, .sem-transicao .hero--duo *::after, .sem-transicao .topo * { transition: none !important; }
+
+/* troca suave do site inteiro (navegadores com View Transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
