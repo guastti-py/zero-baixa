@@ -138,7 +138,7 @@
       e.preventDefault();
     });
   }
-  // agendar numa placa também registra a preferência
+  // agendar numa casa também registra a preferência
   $$('[data-unidade-link]').forEach((a) => a.addEventListener('click', () => aplicarUnidade(a.dataset.unidadeLink)));
   if (unidade) aplicarUnidade(unidade, { salvar: false });
 
@@ -189,7 +189,7 @@
     new IntersectionObserver(([e]) => {
       topo.classList.toggle('is-solido', !e.isIntersecting);
     }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 }).observe($('.hero__texto'));
-    new IntersectionObserver(([e]) => barra.classList.toggle('is-visivel', !e.isIntersecting), { threshold: 0 }).observe($('.hero__agenda'));
+    new IntersectionObserver(([e]) => barra.classList.toggle('is-visivel', !e.isIntersecting), { threshold: 0 }).observe($('.hero__texto')); // barra de agendar aparece depois da capa
 
     const links = $$('.topo__nav a');
     const alvo = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));

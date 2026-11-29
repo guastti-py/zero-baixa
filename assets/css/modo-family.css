@@ -130,13 +130,6 @@ body[data-modo="family"] .topo__modo { background: #000; border-color: #000; col
 /* menu do celular */
 body[data-modo="family"] .menu__fechar { border-color: rgba(0,0,0,.4); }
 
-/* placas da capa continuam pretas: texto de apoio claro */
-.placa__horas { grid-column: 1 / -1; margin-top: .3rem; font-size: var(--t-peq); color: var(--broto); }
-body[data-modo="family"] .placa__onde { color: #b4b5af; }
-@media (hover: hover) and (pointer: fine) {
-  body[data-modo="family"] .placa:hover .placa__onde { color: var(--grafite-2); }
-  .placa:hover .placa__horas { color: var(--folha); }
-}
 /* contato: uma casa só, numa coluna */
 body[data-modo="family"] .locais { grid-template-columns: minmax(0, 46rem); }
 
@@ -146,8 +139,6 @@ body[data-modo="family"] .vozes__estrelas { color: #111; }
 /* status aberto/fechado fora das placas pretas */
 body[data-modo="family"] .status[data-estado="aberto"] { color: #1d5a17; }
 body[data-modo="family"] .status[data-estado="fechado"] { color: #8f2a14; }
-body[data-modo="family"] .placa .status[data-estado="aberto"] { color: var(--broto); }
-body[data-modo="family"] .placa .status[data-estado="fechado"] { color: var(--fechado); }
 
 body[data-modo="family"] .persiana i { background: var(--kids); }
 
