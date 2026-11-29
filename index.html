@@ -15,8 +15,8 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261129d">
-<link rel="stylesheet" href="assets/css/modo-family.css?v=20261129d">
+<link rel="stylesheet" href="assets/css/main.css?v=20261129e">
+<link rel="stylesheet" href="assets/css/modo-family.css?v=20261129e">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -154,8 +154,13 @@
   <div class="sec-cab">
     <h2 class="caixa" id="unidades-titulo"><span class="caixa__p">Duas</span> <span class="caixa__p">casas</span></h2>
   </div>
+  <div data-casas>
+  <div class="equipe__topo"><div class="equipe__abas" role="tablist" aria-label="Escolha a casa">
+    <button class="equipe__aba" id="aba-casa-araruama" type="button" role="tab" aria-selected="true" aria-controls="casa-araruama" data-casas-aba="araruama">Araruama</button>
+    <button class="equipe__aba" id="aba-casa-cabo-frio" type="button" role="tab" aria-selected="false" aria-controls="casa-cabo-frio" data-casas-aba="cabo-frio" tabindex="-1">Cabo Frio</button>
+  </div></div>
   <div class="fichas">
-    <article class="ficha" data-casa="araruama">
+    <article class="ficha" id="casa-araruama" role="tabpanel" aria-labelledby="aba-casa-araruama" data-casa="araruama" data-casas-painel="araruama">
       <figure class="ficha__foto"><img src="assets/img/fachada-640.webp" width="640" height="960" alt="Fachada preta da Zero Baixa Araruama com o selo do logo, poste de barbeiro e a placa Novo de Novo" loading="lazy" decoding="async"></figure>
       <div><h3 class="ficha__nome">Araruama</h3><p class="ficha__end">Av. John Kennedy, 183 · Centro · Araruama</p></div>
       <ul class="ficha__dados">
@@ -168,7 +173,7 @@
         <a class="link-seta" href="https://maps.app.goo.gl/r8Z42Y3YLRyDfS539" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
-    <article class="ficha" data-casa="cabo-frio">
+    <article class="ficha" id="casa-cabo-frio" role="tabpanel" aria-labelledby="aba-casa-cabo-frio" data-casa="cabo-frio" data-casas-painel="cabo-frio" hidden>
       <figure class="ficha__foto"><img src="assets/img/fachada-cabo-frio-640.webp" width="640" height="866" alt="Fachada da Zero Baixa Cabo Frio: selo do logo no ripado preto, porta de vidro e a lista Barbearia, Bem-estar, Resenha e Café" loading="lazy" decoding="async"></figure>
       <div><h3 class="ficha__nome">Cabo Frio</h3><p class="ficha__end">Grand Maison · Av. Júlia Kubitschek, 200, loja 02 · Jardim Flamboyant</p></div>
       <ul class="ficha__dados">
@@ -181,6 +186,7 @@
         <a class="link-seta" href="https://maps.app.goo.gl/ZGscXavzZJGXPV4k9" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
+  </div>
   </div>
 </section>
 
@@ -627,7 +633,7 @@
   <button type="button" class="lb__btn lb__fechar" aria-label="Fechar" data-lb-fechar><svg aria-hidden="true"><use href="#i-close"/></svg></button>
 </dialog>
 
-<script src="assets/js/main.js?v=20261129d" defer></script>
-<script src="assets/js/modo-family.js?v=20261129d" defer></script>
+<script src="assets/js/main.js?v=20261129e" defer></script>
+<script src="assets/js/modo-family.js?v=20261129e" defer></script>
 </body>
 </html>

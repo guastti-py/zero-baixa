@@ -113,6 +113,7 @@
     $$('[data-casa]').forEach((c) => c.classList.toggle('is-sua', c.dataset.casa === chave));
     $$('[data-unidade-link]').forEach((a) => a.classList.toggle('is-sua', a.dataset.unidadeLink === chave));
     abrirEquipe(chave); // a equipe abre na aba da casa escolhida
+    abrirCasa(chave); // e "Duas casas" também
     // todo "Agendar" genérico passa a ir direto para a unidade
     $$('[data-agendar]').forEach((a) => {
       a.href = u.agendar;
@@ -362,6 +363,29 @@
       e.preventDefault();
       const i = abasEquipe.indexOf(b);
       abrirEquipe(abasEquipe[(i + (e.key === 'ArrowRight' ? 1 : abasEquipe.length - 1)) % abasEquipe.length].dataset.equipeAba, true);
+    });
+  });
+
+  /* ---------- duas casas: uma aba por casa, igual à equipe ---------- */
+  function abrirCasa(k, focar = false) {
+    const caixa = $('[data-casas]');
+    if (!caixa) return;
+    $$('[data-casas-aba]', caixa).forEach((b) => {
+      const sel = b.dataset.casasAba === k;
+      b.setAttribute('aria-selected', String(sel));
+      b.tabIndex = sel ? 0 : -1;
+      if (sel && focar) b.focus();
+    });
+    $$('[data-casas-painel]', caixa).forEach((p) => { p.hidden = p.dataset.casasPainel !== k; });
+  }
+  const abasCasas = $$('[data-casas-aba]');
+  abasCasas.forEach((b) => {
+    b.addEventListener('click', () => abrirCasa(b.dataset.casasAba));
+    b.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const i = abasCasas.indexOf(b);
+      abrirCasa(abasCasas[(i + (e.key === 'ArrowRight' ? 1 : abasCasas.length - 1)) % abasCasas.length].dataset.casasAba, true);
     });
   });
 
