@@ -295,7 +295,7 @@
           ul.append(copia);
         });
       }
-      ul.style.animationDuration = `${70 * k}s`; // mesma velocidade, com mais fotos
+      ul.style.animationDuration = `${40 * k}s`; // mesma velocidade, com mais fotos
     });
     // fora da tela, a esteira para (não gasta bateria à toa)
     if ('IntersectionObserver' in window) {

@@ -102,7 +102,6 @@
       <a href="#equipe">Equipe</a>
       <a href="#family-nova" data-so-family hidden>Nova casa</a>
       <a href="#galeria" data-so-barbearia>A casa</a>
-      <a href="#cortes" data-so-barbearia>Cortes</a>
       <a href="#club" data-so-barbearia>Club ZB</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -174,43 +173,32 @@
 <section class="unidades" id="unidades" data-so-barbearia aria-labelledby="unidades-titulo">
   <div class="sec-cab">
     <h2 class="caixa" id="unidades-titulo"><span class="caixa__p">Duas</span> <span class="caixa__p">casas</span></h2>
-    <p class="sec-cab__lead">Escolha a sua. Sua escolha fica salva: horários, equipe e agendamento se ajustam.</p>
   </div>
-  <div class="troca" role="radiogroup" aria-label="Sua unidade" data-troca>
-    <button type="button" role="radio" aria-checked="false" data-escolher="cabo-frio">Cabo Frio</button>
-    <button type="button" role="radio" aria-checked="false" data-escolher="araruama">Araruama</button>
-  </div>
-  <div class="casas">
-    <article class="casa" data-casa="cabo-frio">
-      <figure class="casa__foto revela"><img src="assets/img/fachada-cabo-frio-726.webp" srcset="assets/img/fachada-cabo-frio-640.webp 640w, assets/img/fachada-cabo-frio-726.webp 726w" sizes="(min-width: 900px) 45vw, 100vw" width="726" height="982" alt="Fachada da Zero Baixa Cabo Frio: selo do logo no ripado preto, porta de vidro e a lista Barbearia, Bem-estar, Resenha e Café" class="casa__img--cf" loading="lazy" decoding="async"></figure>
-      <div class="casa__info">
-        <h3 class="casa__nome">Cabo Frio</h3>
-        <p class="casa__end">Centro Comercial Grand Maison<br>Av. Júlia Kubitschek, 200 · loja 02<br>Jardim Flamboyant · 28905-000</p>
-        <ul class="casa__fatos">
-          <li><svg aria-hidden="true"><use href="#i-car"/></svg>Estacionamento no prédio</li>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Seg a sáb · 9h às 19h</li>
-        </ul>
-        <span class="status" data-status="cabo-frio">Horário de hoje</span>
-        <div class="casa__acoes">
-          <a class="selo" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener">Agendar em Cabo Frio</a>
-          <a class="link-seta" href="https://maps.app.goo.gl/ZGscXavzZJGXPV4k9" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+  <div class="fichas">
+    <article class="ficha" data-casa="araruama">
+      <figure class="ficha__foto"><img src="assets/img/fachada-640.webp" width="640" height="960" alt="Fachada preta da Zero Baixa Araruama com o selo do logo, poste de barbeiro e a placa Novo de Novo" loading="lazy" decoding="async"></figure>
+      <div><h3 class="ficha__nome">Araruama</h3><p class="ficha__end">Av. John Kennedy, 183 · Centro · Araruama</p></div>
+      <ul class="ficha__dados">
+        <li><span class="status" data-status="araruama">Horário de hoje</span></li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Seg a sex até 19h ou 20h · sáb 8h às 18h</li>
+        <li><svg aria-hidden="true"><use href="#i-car"/></svg>Estacionamento e lavagem automotiva</li>
+      </ul>
+      <div class="ficha__acoes">
+        <a class="selo" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener" data-unidade-link="araruama" aria-label="Agendar em Araruama">Agendar</a>
+        <a class="link-seta" href="https://maps.app.goo.gl/r8Z42Y3YLRyDfS539" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
-    <article class="casa" data-casa="araruama">
-      <figure class="casa__foto revela"><img src="assets/img/fachada-1280.webp" srcset="assets/img/fachada-640.webp 640w, assets/img/fachada-1280.webp 1280w, assets/img/fachada-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="2400" alt="Fachada preta da Zero Baixa com o selo do logo, poste de barbeiro e a placa Novo de Novo" loading="lazy" decoding="async"></figure>
-      <div class="casa__info">
-        <h3 class="casa__nome">Araruama</h3>
-        <p class="casa__end">Av. John Kennedy, 183<br>Centro · Araruama</p>
-        <ul class="casa__fatos">
-          <li><svg aria-hidden="true"><use href="#i-car"/></svg>Estacionamento e lavagem automotiva</li>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Seg a sex até 19h ou 20h · sáb 8h às 18h</li>
-        </ul>
-        <span class="status" data-status="araruama">Horário de hoje</span>
-        <div class="casa__acoes">
-          <a class="selo" href="https://sites.appbarber.com.br/httpsappbarbercombrdownlo" target="_blank" rel="noopener">Agendar em Araruama</a>
-          <a class="link-seta" href="https://maps.app.goo.gl/r8Z42Y3YLRyDfS539" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+    <article class="ficha" data-casa="cabo-frio">
+      <figure class="ficha__foto"><img src="assets/img/fachada-cabo-frio-640.webp" width="640" height="866" alt="Fachada da Zero Baixa Cabo Frio: selo do logo no ripado preto, porta de vidro e a lista Barbearia, Bem-estar, Resenha e Café" loading="lazy" decoding="async"></figure>
+      <div><h3 class="ficha__nome">Cabo Frio</h3><p class="ficha__end">Grand Maison · Av. Júlia Kubitschek, 200, loja 02 · Jardim Flamboyant</p></div>
+      <ul class="ficha__dados">
+        <li><span class="status" data-status="cabo-frio">Horário de hoje</span></li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Seg a sáb · 9h às 19h</li>
+        <li><svg aria-hidden="true"><use href="#i-car"/></svg>Estacionamento no prédio</li>
+      </ul>
+      <div class="ficha__acoes">
+        <a class="selo" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener" data-unidade-link="cabo-frio" aria-label="Agendar em Cabo Frio">Agendar</a>
+        <a class="link-seta" href="https://maps.app.goo.gl/ZGscXavzZJGXPV4k9" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
   </div>
@@ -390,7 +378,26 @@
   <p class="time__mais">Também no time: <strong>Caian</strong>, <strong>Felipe</strong> e <strong>Juan</strong> em Cabo Frio; <strong>Lucas</strong> e <strong>Vinícius</strong> em Araruama.</p>
 </section>
 
-<!-- 7 · SERVIÇOS -->
+<!-- 7 · CLUB ZB -->
+<section class="club" id="club" data-so-barbearia aria-labelledby="club-titulo">
+  <div class="club__in">
+    <div class="club__cab">
+      <h2 class="caixa caixa--verde" id="club-titulo"><span class="caixa__p">Club</span> <span class="caixa__p">ZB</span></h2>
+      <p>Assinatura mensal no AppBarber: você vem toda semana e paga um valor fixo por mês.</p>
+    </div>
+    <ul class="planos">
+      <li><h3>Barba toda semana</h3><p class="planos__preco"><span>R$</span> 110<small>/mês</small></p></li>
+      <li><h3>Cabelo toda semana</h3><p class="planos__preco"><span>R$</span> 140<small>/mês</small></p></li>
+      <li class="planos__destaque"><h3>Cabelo e barba toda semana</h3><p class="planos__preco"><span>R$</span> 225<small>/mês</small></p></li>
+    </ul>
+    <p class="club__nota">Valores de Cabo Frio; assine na aba Assinaturas do agendamento. Em Araruama o Club atende de segunda a sexta; consulte o valor no app.</p>
+    <div class="club__acoes">
+      <a class="selo selo--claro" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener">Assinar o Club ZB</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · SERVIÇOS -->
 <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
   <div class="sec-cab sec-cab--claro">
     <h2 class="caixa" id="servicos-titulo"><span class="caixa__p">Serviços</span></h2>
@@ -461,24 +468,6 @@
   </div>
 </section>
 
-<!-- 8 · CORTES -->
-<section class="cortes" id="cortes" data-so-barbearia aria-labelledby="cortes-titulo">
-  <div class="sec-cab">
-    <h2 class="caixa" id="cortes-titulo"><span class="caixa__p">Saiu</span> <span class="caixa__p">da</span> <span class="caixa__p">cadeira</span></h2>
-    <p class="sec-cab__lead">Clientes reais, logo depois do corte.</p>
-  </div>
-  <div class="cortes__faixa" data-faixa tabindex="0" role="region" aria-label="Fotos de cortes de clientes; role para o lado">
-    <figure><img src="assets/img/cliente-fade-1280.webp" srcset="assets/img/cliente-fade-640.webp 640w, assets/img/cliente-fade-1280.webp 1280w, assets/img/cliente-fade-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 78vw" width="1600" height="1600" alt="Cliente de perfil com degradê baixo e barba alinhada" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/cliente-barba-1200.webp" srcset="assets/img/cliente-barba-640.webp 640w, assets/img/cliente-barba-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 64vw" width="1200" height="1600" alt="Cliente de barba longa e grisalha, sorrindo de perfil" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/cliente-sorriso-900.webp" srcset="assets/img/cliente-sorriso-640.webp 640w, assets/img/cliente-sorriso-900.webp 900w" sizes="(min-width: 900px) 20vw, 60vw" width="900" height="1600" alt="Cliente sorrindo com cabelo curto e barba rente" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/cliente-fade-perfil-856.webp" srcset="assets/img/cliente-fade-perfil-640.webp 640w, assets/img/cliente-fade-perfil-856.webp 856w" sizes="(min-width: 900px) 28vw, 78vw" width="856" height="780" alt="Cliente olhando para cima com degradê e topete" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/cliente-careca-784.webp" srcset="assets/img/cliente-careca-640.webp 640w, assets/img/cliente-careca-784.webp 784w" sizes="(min-width: 900px) 26vw, 74vw" width="784" height="750" alt="Cliente de cabeça raspada e barba desenhada, de perfil" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/cliente-infantil-824.webp" srcset="assets/img/cliente-infantil-640.webp 640w, assets/img/cliente-infantil-824.webp 824w" sizes="(min-width: 900px) 24vw, 70vw" width="824" height="864" alt="Menino de perfil com degradê e risquinho" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/cliente-oculos-548.webp" width="548" height="543" alt="Cliente de óculos escuros, cabelo penteado para trás e bigode" loading="lazy" decoding="async"></figure>
-  </div>
-  <p class="cortes__alta"><span>Os mais pedidos:</span> Skin fade · High fade · Buzzcut · Short textured · High fade + quiff · Medium length · Short hair</p>
-</section>
-
 <!-- 9 · DEPOIMENTOS -->
 <section class="vozes" id="depoimentos" aria-labelledby="vozes-titulo">
   <h2 id="vozes-titulo" class="visually-hidden">Avaliações</h2>
@@ -511,25 +500,6 @@
       <p>Profissionais preparados para te ajudar a sugerir o tipo de corte e barba que valoriza o rosto de acordo com o que você deseja que a sua aparência transmita. Indico para todos.</p>
       <footer><img src="assets/img/avatar-alan-105.webp" width="105" height="105" alt="" loading="lazy"><span><cite>Alan Freire</cite>Cliente Cabo Frio</span></footer>
     </blockquote>
-  </div>
-</section>
-
-<!-- 10 · CLUB ZB + APP -->
-<section class="club" id="club" data-so-barbearia aria-labelledby="club-titulo">
-  <div class="club__in">
-    <div class="club__cab">
-      <h2 class="caixa caixa--verde" id="club-titulo"><span class="caixa__p">Club</span> <span class="caixa__p">ZB</span></h2>
-      <p>Assinatura mensal no AppBarber: você vem toda semana e paga um valor fixo por mês.</p>
-    </div>
-    <ul class="planos">
-      <li><h3>Barba toda semana</h3><p class="planos__preco"><span>R$</span> 110<small>/mês</small></p></li>
-      <li><h3>Cabelo toda semana</h3><p class="planos__preco"><span>R$</span> 140<small>/mês</small></p></li>
-      <li class="planos__destaque"><h3>Cabelo e barba toda semana</h3><p class="planos__preco"><span>R$</span> 225<small>/mês</small></p></li>
-    </ul>
-    <p class="club__nota">Valores de Cabo Frio; assine na aba Assinaturas do agendamento. Em Araruama o Club atende de segunda a sexta; consulte o valor no app.</p>
-    <div class="club__acoes">
-      <a class="selo selo--claro" href="https://sites.appbarber.com.br/zerobaixacabofr-vfg3" target="_blank" rel="noopener">Assinar o Club ZB</a>
-    </div>
   </div>
 </section>
 

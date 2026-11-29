@@ -112,7 +112,6 @@ body[data-modo="family"] .unidades {
 }
 body[data-modo="family"] .unidades::before,
 body[data-modo="family"] .unidades::after { display: none; }
-body[data-modo="family"] .unidades .casa__foto { box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
 
 /* letra-caixa: caixa preta, letra amarela */
 body[data-modo="family"] .caixa__p { color: var(--kids); }
@@ -130,12 +129,6 @@ body[data-modo="family"] .topo__modo { background: #000; border-color: #000; col
 
 /* menu do celular */
 body[data-modo="family"] .menu__fechar { border-color: rgba(0,0,0,.4); }
-
-/* troca de unidade */
-body[data-modo="family"] .troca { border-color: #111; }
-body[data-modo="family"] .troca::before { background: #111; }
-body[data-modo="family"] .troca button { color: #111; }
-body[data-modo="family"] .troca button[aria-checked="true"] { color: var(--kids); }
 
 /* placas da capa continuam pretas: texto de apoio claro */
 .placa__horas { grid-column: 1 / -1; margin-top: .3rem; font-size: var(--t-peq); color: var(--broto); }
