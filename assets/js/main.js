@@ -348,7 +348,11 @@
       b.tabIndex = sel ? 0 : -1;
       if (sel && focar) b.focus();
     });
-    $$('[data-equipe-painel]', caixa).forEach((p) => { p.hidden = p.dataset.equipePainel !== k; });
+    $$('[data-equipe-painel]', caixa).forEach((p) => {
+      const era = p.hidden;
+      p.hidden = p.dataset.equipePainel !== k;
+      if (era && !p.hidden) { const t = $('[data-time]', p); if (t) t.scrollLeft = 0; } // a faixa recomeça do primeiro
+    });
   }
   const abasEquipe = $$('[data-equipe-aba]');
   abasEquipe.forEach((b) => {
@@ -360,6 +364,74 @@
       abrirEquipe(abasEquipe[(i + (e.key === 'ArrowRight' ? 1 : abasEquipe.length - 1)) % abasEquipe.length].dataset.equipeAba, true);
     });
   });
+
+  /* ---------- equipe no celular: em cada aba, as fotos passam sozinhas, com setas ---------- */
+  const montarFaixa = (time) => {
+    const ctrl = time.nextElementSibling;
+    if (!ctrl || !ctrl.matches('[data-time-ctrl]')) return;
+    const celular = matchMedia('(max-width: 899px)');
+    const cont = $('[data-time-cont]', ctrl);
+    const PASSO = 3500;
+    // fotos na ordem em que aparecem na faixa
+    const fotos = () => $$('.pessoa', time).sort((a, b) => a.offsetLeft - b.offsetLeft);
+    const recuo = () => parseFloat(getComputedStyle(time).scrollPaddingLeft) || 0;
+    const atual = () => {
+      const l = time.scrollLeft + recuo();
+      const fs = fotos();
+      let melhor = 0;
+      fs.forEach((f, i) => { if (Math.abs(f.offsetLeft - l) < Math.abs(fs[melhor].offsetLeft - l)) melhor = i; });
+      // no fim da faixa a última foto pode não chegar ao início
+      if (time.scrollLeft + time.clientWidth >= time.scrollWidth - 4) melhor = fs.length - 1;
+      return melhor;
+    };
+    const contar = () => { cont.textContent = `${atual() + 1} / ${fotos().length}`; };
+    let anim = 0;
+    // rolagem própria: a rolagem suave do navegador briga com o scroll-snap
+    const rolarPara = (alvo) => {
+      cancelAnimationFrame(anim);
+      const de = time.scrollLeft;
+      const para = Math.max(0, Math.min(alvo, time.scrollWidth - time.clientWidth));
+      if (reduz || de === para) { time.scrollLeft = para; contar(); return; }
+      const t0 = performance.now(), dur = 560;
+      time.style.scrollSnapType = 'none';
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        time.scrollLeft = de + (para - de) * (1 - Math.pow(1 - k, 3));
+        if (k < 1) anim = requestAnimationFrame(passo);
+        else { time.style.scrollSnapType = ''; contar(); }
+      };
+      anim = requestAnimationFrame(passo);
+    };
+    const ir = (n) => {
+      const fs = fotos();
+      const f = fs[(n + fs.length) % fs.length];
+      rolarPara(f.offsetLeft - recuo());
+    };
+    $('[data-time-prox]', ctrl).addEventListener('click', () => { ir(atual() + 1); adiar(); });
+    $('[data-time-ant]', ctrl).addEventListener('click', () => { ir(atual() - 1); adiar(); });
+    let rolagemT;
+    time.addEventListener('scroll', () => { clearTimeout(rolagemT); rolagemT = setTimeout(contar, 120); }, { passive: true });
+
+    // troca automática: para quando a pessoa mexe e volta depois de um tempo; só com a faixa na tela
+    let timer = 0, visivel = false, mexeu = 0;
+    const parar = () => { clearInterval(timer); timer = 0; };
+    const ligar = () => {
+      parar();
+      if (reduz || !celular.matches || !visivel || document.hidden) return;
+      timer = setInterval(() => ir(atual() + 1), PASSO);
+    };
+    const adiar = () => { parar(); clearTimeout(mexeu); mexeu = setTimeout(ligar, 6000); };
+    time.addEventListener('pointerdown', adiar, { passive: true });
+    time.addEventListener('touchstart', adiar, { passive: true });
+    time.addEventListener('focusin', adiar);
+    document.addEventListener('visibilitychange', ligar);
+    celular.addEventListener('change', ligar);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) contar(); ligar(); }, { threshold: 0.5 }).observe(time);
+    }
+    contar();
+  };
+  $$('[data-time]').forEach(montarFaixa);
 
   /* ---------- mapas já carregados (o navegador só baixa quando o mapa chega perto da tela) ---------- */
   $$('[data-mapa]').forEach((box) => {
