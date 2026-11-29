@@ -471,7 +471,7 @@
   const cats = $$('[data-acordeao] details');
   const DUR_CAT = reduz ? 0 : 420;
   const EASE_CAT = 'cubic-bezier(.22, 1, .36, 1)';
-  const corpoCat = (d) => $('.cat__lista', d);
+  const corpoCat = (d) => $('.cat__lista, .ficha__info', d);
   // o "name" do HTML fecha as outras na hora; com JS, quem fecha (devagar) é o código abaixo
   cats.forEach((d) => d.removeAttribute('name'));
   const animarCat = (d, abrindo) => {
@@ -498,6 +498,11 @@
     const abrir = !d.open || d.dataset.anim === 'fechando';
     if (abrir) cats.forEach((o) => { if (o !== d && o.open && o.dataset.anim !== 'fechando') animarCat(o, false); });
     animarCat(d, abrir);
+  }));
+  // "Mais informações" das casas abre e fecha com o mesmo movimento
+  $$('.ficha__mais').forEach((d) => $('summary', d).addEventListener('click', (e) => {
+    e.preventDefault();
+    animarCat(d, !d.open || d.dataset.anim === 'fechando');
   }));
 })();
 

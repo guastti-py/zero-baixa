@@ -247,9 +247,9 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 @media (prefers-reduced-motion: reduce) { .ficha { animation: none; } }
 /* celular: menos respiro entre o texto da capa e "Duas casas" */
 @media (max-width: 899px) {
-  .hero { padding-bottom: var(--s-5); }
-  .unidades { padding-top: var(--s-6); }
-  .unidades .sec-cab { margin-bottom: var(--s-6); }
+  .hero { padding-bottom: var(--s-4); }
+  .unidades { padding-top: var(--s-5); }
+  .unidades .sec-cab { margin-bottom: var(--s-5); }
 }
 .ficha__foto { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--ripado-claro); }
 .ficha__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 600ms var(--ease-out); }
@@ -260,6 +260,28 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .ficha__dados li { display: flex; gap: .6em; align-items: flex-start; color: var(--tinta-2); }
 .ficha__dados svg { width: 1.1em; height: 1.1em; margin-top: .15em; color: var(--broto); flex: none; }
 .ficha__acoes { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; }
+/* mais informações: horários da semana e mapa, abrindo dentro da ficha */
+.ficha__mais { grid-column: 1 / -1; border-top: 1px solid #2b2b2b; }
+.ficha__mais > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 3.25rem; padding-top: var(--s-3); cursor: pointer; list-style: none;
+  font-weight: 800; font-stretch: 80%; font-size: var(--t-peq); letter-spacing: .06em; text-transform: uppercase;
+}
+.ficha__mais > summary::-webkit-details-marker { display: none; }
+.ficha__mais > summary::after { content: "+"; width: 1.25rem; text-align: center; font-size: 1.75rem; font-weight: 500; line-height: 1; transition: rotate var(--rapido) var(--ease-out); }
+.ficha__mais[open] > summary::after { rotate: 45deg; }
+.ficha__mais > summary:focus-visible { outline: 2px solid var(--broto); outline-offset: 4px; }
+.ficha__info { display: grid; gap: var(--s-5); padding-top: var(--s-3); padding-bottom: var(--s-2); }
+.ficha__rotulo { margin-bottom: var(--s-2); font-size: var(--t-mini); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.ficha__endc { margin-top: var(--s-4); color: var(--tinta-2); font-size: var(--t-peq); line-height: 1.45; }
+.ficha .horas th, .ficha .horas td { border-bottom-color: #2b2b2b; }
+.ficha .horas tr.hoje th, .ficha .horas tr.hoje td { background: var(--tinta); color: #000; border-bottom-color: var(--tinta); }
+.ficha .horas tr.hoje th::after { color: #555; }
+.ficha .mapa { background: var(--ripado-claro); }
+.ficha .mapa__btn { border-color: var(--tinta); color: var(--tinta); }
+@media (min-width: 900px) {
+  .ficha__info { grid-template-columns: 1fr 1.2fr; gap: var(--s-8); align-items: start; }
+}
 @media (min-width: 900px) {
   .ficha { grid-template-columns: 13rem 1.1fr 1fr auto; align-items: center; gap: var(--s-6); padding-block: var(--s-5); }
   .ficha__foto { aspect-ratio: 4 / 3; }
@@ -683,7 +705,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 @media (max-width: 899px) {
   .cena__logo { display: none; } /* o selo amarelo FAMILY na capa já identifica a casa */
   .cena--family .hero__sub { margin-top: var(--s-3); }
-  .cena--family .cena__link { margin-top: var(--s-2); }
+  .cena--family .cena__link { display: none; } /* o botão FAMILY do topo já leva lá; assim o texto da Family não deixa vão depois da capa */
 }
 .cena--family .caixa__p { color: var(--kids); }
 .cena--family .hero__sub { color: #1b1b1b; }
