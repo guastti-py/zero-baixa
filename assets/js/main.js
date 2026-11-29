@@ -295,7 +295,7 @@
           ul.append(copia);
         });
       }
-      ul.style.animationDuration = `${40 * k}s`; // mesma velocidade, com mais fotos
+      ul.style.animationDuration = `${25 * k}s`; // mesma velocidade, com mais fotos
     });
     // fora da tela, a esteira para (não gasta bateria à toa)
     if ('IntersectionObserver' in window) {
@@ -415,10 +415,37 @@
     box.replaceChildren(f);
   });
 
-  /* ---------- serviços: uma categoria aberta por vez (para navegadores sem <details name>) ---------- */
+  /* ---------- serviços: uma categoria aberta por vez, abrindo e fechando suave ---------- */
   const cats = $$('[data-acordeao] details');
-  cats.forEach((d) => d.addEventListener('toggle', () => {
-    if (d.open) cats.forEach((o) => { if (o !== d) o.open = false; });
+  const DUR_CAT = reduz ? 0 : 420;
+  const EASE_CAT = 'cubic-bezier(.22, 1, .36, 1)';
+  const corpoCat = (d) => $('.cat__lista', d);
+  // o "name" do HTML fecha as outras na hora; com JS, quem fecha (devagar) é o código abaixo
+  cats.forEach((d) => d.removeAttribute('name'));
+  const animarCat = (d, abrindo) => {
+    const el = corpoCat(d);
+    if (d._anim) d._anim.cancel();
+    if (!DUR_CAT || !el) { d.open = abrindo; return; }
+    if (abrindo) d.open = true;
+    const pb = getComputedStyle(el).paddingBottom;
+    const h = `${el.offsetHeight}px`;
+    const fechado = { height: '0px', paddingBottom: '0px', opacity: 0 };
+    const aberto = { height: h, paddingBottom: pb, opacity: 1 };
+    el.style.overflow = 'hidden';
+    d.dataset.anim = abrindo ? 'abrindo' : 'fechando';
+    d._anim = el.animate(abrindo ? [fechado, aberto] : [aberto, fechado], { duration: abrindo ? DUR_CAT : DUR_CAT * 0.75, easing: EASE_CAT });
+    d._anim.onfinish = () => {
+      if (!abrindo) d.open = false;
+      el.style.overflow = '';
+      d.dataset.anim = '';
+      d._anim = null;
+    };
+  };
+  cats.forEach((d) => $('summary', d)?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const abrir = !d.open || d.dataset.anim === 'fechando';
+    if (abrir) cats.forEach((o) => { if (o !== d && o.open && o.dataset.anim !== 'fechando') animarCat(o, false); });
+    animarCat(d, abrir);
   }));
 })();
 

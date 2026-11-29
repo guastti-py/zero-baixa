@@ -86,7 +86,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .skip:focus { top: .75rem; }
 
 /* ============ texturas ============ */
-.hero__ripado, .equipe, .rodape {
+.hero__ripado, .unidades, .equipe, .rodape {
   background-color: var(--ripado);
   background-image: repeating-linear-gradient(90deg, var(--ripado-claro) 0 19px, var(--ripado-fenda) 19px 22px, #1d1d1d 22px 23px);
 }
@@ -268,32 +268,9 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 
 /* ============ 2 · unidades ============ */
-/* salão à noite: ripado quase invisível, filetes de LED verticais e luz dos pendentes */
-.unidades {
-  position: relative; isolation: isolate; overflow: hidden;
-  padding-block: var(--sec);
-  background-color: #070707;
-  background-image:
-    radial-gradient(ellipse 55% 38% at 28% 0%, rgba(255, 236, 214, .085), rgba(255, 236, 214, .03) 45%, transparent 75%),
-    radial-gradient(ellipse 40% 30% at 82% 46%, rgba(168, 216, 115, .035), transparent 70%),
-    linear-gradient(to bottom, #0b0b0b 0%, #070707 38%, #060606 72%, #0a0a0a 100%);
-}
-.unidades::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  --led-a: 1.8%; --led-b: 50.6%; --led-c: 98.2%;
-  background-image:
-    linear-gradient(90deg, transparent calc(var(--led-a) - 12px), rgba(255,255,255,.04) calc(var(--led-a) - 3px), rgba(255,255,255,.42) var(--led-a), rgba(255,255,255,.04) calc(var(--led-a) + 3px), transparent calc(var(--led-a) + 12px)),
-    linear-gradient(90deg, transparent calc(var(--led-b) - 12px), rgba(255,255,255,.035) calc(var(--led-b) - 3px), rgba(255,255,255,.32) var(--led-b), rgba(255,255,255,.035) calc(var(--led-b) + 3px), transparent calc(var(--led-b) + 12px)),
-    linear-gradient(90deg, transparent calc(var(--led-c) - 12px), rgba(255,255,255,.03) calc(var(--led-c) - 3px), rgba(255,255,255,.26) var(--led-c), rgba(255,255,255,.03) calc(var(--led-c) + 3px), transparent calc(var(--led-c) + 12px)),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 22px);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.35) 55%, transparent 92%);
-          mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.35) 55%, transparent 92%);
-}
-.unidades::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-@media (max-width: 599px) { .unidades::before { --led-b: -10%; } }
+/* o mesmo ripado preto da capa (a textura vem do bloco "texturas") */
+.unidades { position: relative; padding-block: var(--sec); }
+
 /* uma ficha por casa: foto pequena, nome, endereço, horário e botões numa linha só */
 .fichas { max-width: var(--max); margin-inline: auto; padding-inline: var(--margem); border-top: 1px solid #2b2b2b; }
 .ficha { display: grid; gap: var(--s-4); padding-block: var(--s-6); border-bottom: 1px solid #2b2b2b; }
@@ -393,7 +370,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .galeria { padding-block: var(--sec); }
 /* esteira: duas fileiras passando devagar em sentidos opostos (as cópias para o laço vêm do main.js) */
 .esteira { overflow: hidden; display: grid; gap: var(--s-3); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.esteira__linha { list-style: none; display: flex; width: max-content; animation: esteira 40s linear infinite; }
+.esteira__linha { list-style: none; display: flex; width: max-content; animation: esteira 25s linear infinite; }
 .esteira__linha > li { flex: none; margin-right: var(--s-3); } /* margem, não gap: o laço de -50% fecha sem salto */
 .esteira__linha--volta { animation-direction: reverse; }
 .esteira:hover .esteira__linha, .esteira:focus-within .esteira__linha, .esteira.parada .esteira__linha { animation-play-state: paused; }
