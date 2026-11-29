@@ -174,3 +174,8 @@ body[data-modo="family"] .hero__foto::after { background: linear-gradient(to top
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* equipe: abas pretas sobre o ripado amarelo */
+body[data-modo="family"] .equipe__abas { border-color: #111; }
+body[data-modo="family"] .equipe__aba { color: #111; }
+body[data-modo="family"] .equipe__aba[aria-selected="true"] { background: #111; color: var(--kids); }

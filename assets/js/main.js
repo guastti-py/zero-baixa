@@ -112,7 +112,7 @@
     }
     $$('[data-casa]').forEach((c) => c.classList.toggle('is-sua', c.dataset.casa === chave));
     $$('[data-unidade-link]').forEach((a) => a.classList.toggle('is-sua', a.dataset.unidadeLink === chave));
-    $$('.pessoa').forEach((p) => p.classList.toggle('is-fora', p.dataset.unidade !== chave));
+    abrirEquipe(chave); // a equipe abre na aba da casa escolhida
     // todo "Agendar" genérico passa a ir direto para a unidade
     $$('[data-agendar]').forEach((a) => {
       a.href = u.agendar;
@@ -338,72 +338,28 @@
     sync();
   }
 
-  /* ---------- equipe no celular: fotos passam sozinhas, com setas ---------- */
-  const time = $('[data-time]');
-  const ctrl = $('[data-time-ctrl]');
-  if (time && ctrl) {
-    const celular = matchMedia('(max-width: 899px)');
-    const cont = $('[data-time-cont]', ctrl);
-    const PASSO = 3500;
-    // a ordem na tela muda com a unidade escolhida (quem é da outra casa vai para o fim)
-    const fotos = () => $$('.pessoa', time).sort((a, b) => a.offsetLeft - b.offsetLeft);
-    const recuo = () => parseFloat(getComputedStyle(time).scrollPaddingLeft) || 0;
-    const atual = () => {
-      const l = time.scrollLeft + recuo();
-      const fs = fotos();
-      let melhor = 0;
-      fs.forEach((f, i) => { if (Math.abs(f.offsetLeft - l) < Math.abs(fs[melhor].offsetLeft - l)) melhor = i; });
-      // no fim da faixa a última foto pode não chegar ao início
-      if (time.scrollLeft + time.clientWidth >= time.scrollWidth - 4) melhor = fs.length - 1;
-      return melhor;
-    };
-    const contar = () => { cont.textContent = `${atual() + 1} / ${fotos().length}`; };
-    let anim = 0;
-    // rolagem própria: a rolagem suave do navegador briga com o scroll-snap
-    const rolarPara = (alvo) => {
-      cancelAnimationFrame(anim);
-      const de = time.scrollLeft;
-      const para = Math.max(0, Math.min(alvo, time.scrollWidth - time.clientWidth));
-      if (reduz || de === para) { time.scrollLeft = para; contar(); return; }
-      const t0 = performance.now(), dur = 560;
-      time.style.scrollSnapType = 'none';
-      const passo = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
-        time.scrollLeft = de + (para - de) * (1 - Math.pow(1 - k, 3));
-        if (k < 1) anim = requestAnimationFrame(passo);
-        else { time.style.scrollSnapType = ''; contar(); }
-      };
-      anim = requestAnimationFrame(passo);
-    };
-    const ir = (n) => {
-      const fs = fotos();
-      const f = fs[(n + fs.length) % fs.length];
-      rolarPara(f.offsetLeft - recuo());
-    };
-    $('[data-time-prox]', ctrl).addEventListener('click', () => { ir(atual() + 1); adiar(); });
-    $('[data-time-ant]', ctrl).addEventListener('click', () => { ir(atual() - 1); adiar(); });
-    let rolagemT;
-    time.addEventListener('scroll', () => { clearTimeout(rolagemT); rolagemT = setTimeout(contar, 120); }, { passive: true });
-
-    // troca automática: para quando a pessoa mexe e volta depois de um tempo; só com a faixa na tela
-    let timer = 0, visivel = false, mexeu = 0;
-    const parar = () => { clearInterval(timer); timer = 0; };
-    const ligar = () => {
-      parar();
-      if (reduz || !celular.matches || !visivel || document.hidden) return;
-      timer = setInterval(() => ir(atual() + 1), PASSO);
-    };
-    const adiar = () => { parar(); clearTimeout(mexeu); mexeu = setTimeout(ligar, 6000); };
-    time.addEventListener('pointerdown', adiar, { passive: true });
-    time.addEventListener('touchstart', adiar, { passive: true });
-    time.addEventListener('focusin', adiar);
-    document.addEventListener('visibilitychange', ligar);
-    celular.addEventListener('change', ligar);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { visivel = e.isIntersecting; ligar(); }, { threshold: 0.5 }).observe(time);
-    }
-    contar();
+  /* ---------- equipe: uma aba por casa ---------- */
+  function abrirEquipe(k, focar = false) {
+    const caixa = $('[data-equipe]');
+    if (!caixa) return;
+    $$('[data-equipe-aba]', caixa).forEach((b) => {
+      const sel = b.dataset.equipeAba === k;
+      b.setAttribute('aria-selected', String(sel));
+      b.tabIndex = sel ? 0 : -1;
+      if (sel && focar) b.focus();
+    });
+    $$('[data-equipe-painel]', caixa).forEach((p) => { p.hidden = p.dataset.equipePainel !== k; });
   }
+  const abasEquipe = $$('[data-equipe-aba]');
+  abasEquipe.forEach((b) => {
+    b.addEventListener('click', () => abrirEquipe(b.dataset.equipeAba));
+    b.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const i = abasEquipe.indexOf(b);
+      abrirEquipe(abasEquipe[(i + (e.key === 'ArrowRight' ? 1 : abasEquipe.length - 1)) % abasEquipe.length].dataset.equipeAba, true);
+    });
+  });
 
   /* ---------- mapas já carregados (o navegador só baixa quando o mapa chega perto da tela) ---------- */
   $$('[data-mapa]').forEach((box) => {
