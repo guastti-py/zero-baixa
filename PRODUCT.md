@@ -39,6 +39,7 @@ Barbearia · Bem-estar · Resenha · Café. Since 2016. Two units with parking (
 ## Capabilities and Constraints
 
 - Services, prices and durations come only from AppBarber (captured 2026-11-18, see content/dados.md). Site shows "a partir de" = the lowest real price across units, plus duration. Araruama is cheaper Mon–Wed.
+- Service descriptions shown on the site are condensed from the AppBarber service texts read on 2026-11-18: Barba ("antes de qualquer lâmina… esfoliante… acabamento com a navalha"), Barboterapia com vapor de ozônio (vapor abre os poros; ozônio bactericida e cicatrizante), Selagem (sela as cutículas, alinha, reduz volume e frizz, sem relaxamento químico permanente), Platinado + corte in Araruama ("fios de até 3 cm"), and "( A) COMBO OURO (O MAIS PEDIDO)" in Cabo Frio, which lists cabelo, barboterapia, limpeza de pele and cera de nariz e orelha. "O mais pedido" is the client's own label in that service name.
 - Hours source of truth: AppBarber (user decision), not the old site.
 - Araruama also offers car wash (Luiz – lavagem automotiva) and "Delivery Zero Baixa" — confirmed in AppBarber.
 - Payment: cash, debit, credit, Pix (Araruama), recurring card for subscriptions.
