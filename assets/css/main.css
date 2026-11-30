@@ -324,7 +324,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 
 /* ============ 4 · barbearia · bem-estar · resenha · café ============ */
 /* celular: carrossel de cartões altos · desktop: sanfona */
-.quatro { padding-block: var(--sec) var(--s-8); }
+.quatro { padding-block: var(--s-6) var(--s-8); }
 .quatro__trilho { list-style: none; margin: 0; display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-inline: var(--margem); scroll-padding-inline: var(--margem); scrollbar-width: none; }
 .quatro__trilho::-webkit-scrollbar { display: none; }
 .quatro__item { position: relative; flex: 0 0 80%; aspect-ratio: 3 / 4.2; scroll-snap-align: start; border-radius: var(--raio); overflow: hidden; background: #000; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s-5); }
@@ -392,7 +392,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 
 /* ============ 5 · galeria ============ */
-.galeria { padding-block: var(--sec); }
+.galeria { padding-block: var(--sec) var(--s-6); }
 /* esteira: duas fileiras passando devagar em sentidos opostos (as cópias para o laço vêm do main.js) */
 .esteira { overflow: hidden; display: grid; gap: var(--s-3); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .esteira__linha { list-style: none; display: flex; width: max-content; animation: esteira 25s linear infinite; }
