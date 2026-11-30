@@ -204,21 +204,18 @@
     $$('main > section').forEach((s) => secIO.observe(s));
   }
 
-  /* ---------- barbearia · bem-estar · resenha · café ---------- */
+  /* ---------- barbearia · bem-estar · resenha · café (sanfona no desktop) ---------- */
   const quatro = $$('[data-quatro]');
-  const fotos = $$('[data-quatro-foto]');
-  if (quatro.length && 'IntersectionObserver' in window) {
-    const io4 = new IntersectionObserver((ents) => {
-      ents.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const n = e.target.dataset.quatro;
-        quatro.forEach((li) => li.classList.toggle('ativo', li === e.target));
-        fotos.forEach((f) => f.classList.toggle('ativo', f.dataset.quatroFoto === n));
-      });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    quatro.forEach((li) => io4.observe(li));
-    quatro[0].classList.add('ativo');
-  }
+  const abrirQuatro = (item) => quatro.forEach((li) => {
+    const on = li === item;
+    li.classList.toggle('aberto', on);
+    $('.quatro__abre', li)?.setAttribute('aria-expanded', String(on));
+  });
+  const temHover = matchMedia('(hover: hover) and (min-width: 900px)');
+  quatro.forEach((li) => {
+    $('.quatro__abre', li)?.addEventListener('click', () => abrirQuatro(li));
+    li.addEventListener('mouseenter', () => { if (temHover.matches) abrirQuatro(li); });
+  });
 
   /* ---------- menu mobile ---------- */
   const menu = $('[data-menu]');

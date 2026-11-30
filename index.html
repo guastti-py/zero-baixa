@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261129f">
+<link rel="stylesheet" href="assets/css/main.css?v=20261130b">
 <link rel="stylesheet" href="assets/css/modo-family.css?v=20261129f">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -337,34 +337,33 @@
 <!-- 4 · DIFERENCIAIS -->
 <section class="quatro" id="casa" data-so-barbearia aria-labelledby="quatro-titulo">
   <h2 class="visually-hidden" id="quatro-titulo">O que tem na Zero Baixa</h2>
-  <div class="quatro__fotos" aria-hidden="true">
-    <figure data-quatro-foto="0" class="ativo"><img src="assets/img/salao-atendimento-1280.webp" srcset="assets/img/salao-atendimento-640.webp 640w, assets/img/salao-atendimento-1280.webp 1280w, assets/img/salao-atendimento-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1200" alt="Cadeiras de barbeiro" loading="lazy" decoding="async"></figure>
-    <figure data-quatro-foto="1"><img src="assets/img/barboterapia-ozonio-1280.webp" srcset="assets/img/barboterapia-ozonio-640.webp 640w, assets/img/barboterapia-ozonio-1280.webp 1280w, assets/img/barboterapia-ozonio-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1067" alt="Barboterapia" loading="lazy" decoding="async"></figure>
-    <figure data-quatro-foto="2"><img src="assets/img/cervejas-1280.webp" srcset="assets/img/cervejas-640.webp 640w, assets/img/cervejas-1280.webp 1280w, assets/img/cervejas-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1067" alt="Cervejas geladas" loading="lazy" decoding="async"></figure>
-    <figure data-quatro-foto="3"><img src="assets/img/cafe-xicara-1280.webp" srcset="assets/img/cafe-xicara-640.webp 640w, assets/img/cafe-xicara-1280.webp 1280w, assets/img/cafe-xicara-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="2133" alt="Xícara de café Zero Baixa" loading="lazy" decoding="async"></figure>
-  </div>
-  <ol class="quatro__lista">
-    <li data-quatro="0">
-      <h3>Barbearia</h3>
-      <p>16 profissionais nas duas casas. Corte, barba, selagem, luzes, platinado e visagismo.</p>
-      <figure class="quatro__foto-m"><img src="assets/img/salao-atendimento-1280.webp" srcset="assets/img/salao-atendimento-640.webp 640w, assets/img/salao-atendimento-1280.webp 1280w, assets/img/salao-atendimento-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Barbeiros atendendo clientes no salão, com espelhos e trilhos de luz" loading="lazy" decoding="async"></figure>
+  <ol class="quatro__trilho" data-quatro-trilho>
+    <li class="quatro__item aberto" data-quatro>
+      <img src="assets/img/salao-atendimento-640.webp" srcset="assets/img/salao-atendimento-640.webp 640w, assets/img/salao-atendimento-1280.webp 1280w" sizes="(min-width: 900px) 55vw, 80vw" width="1600" height="1200" alt="Barbeiros atendendo clientes no salão, com espelhos e trilhos de luz" loading="lazy" decoding="async">
+      <button class="quatro__abre" type="button" aria-expanded="true" aria-controls="quatro-txt-1"><span class="visually-hidden">Barbearia</span></button>
+      <div class="quatro__cab"><span class="quatro__num" aria-hidden="true">01</span><h3>Barbearia</h3></div>
+      <p id="quatro-txt-1">16 profissionais nas duas casas. Corte, barba, selagem, luzes, platinado e visagismo.</p>
     </li>
-    <li data-quatro="1">
-      <h3>Bem-estar</h3>
-      <p>Barboterapia com vapor de ozônio, toalha quente, limpeza de pele e hidratação.</p>
-      <figure class="quatro__foto-m"><img src="assets/img/barboterapia-ozonio-1280.webp" srcset="assets/img/barboterapia-ozonio-640.webp 640w, assets/img/barboterapia-ozonio-1280.webp 1280w, assets/img/barboterapia-ozonio-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Barbeiro fazendo barboterapia com vapor de ozônio em cliente reclinado" loading="lazy" decoding="async"></figure>
+    <li class="quatro__item" data-quatro>
+      <img src="assets/img/barboterapia-ozonio-640.webp" srcset="assets/img/barboterapia-ozonio-640.webp 640w, assets/img/barboterapia-ozonio-1280.webp 1280w" sizes="(min-width: 900px) 55vw, 80vw" width="1600" height="1067" alt="Barbeiro fazendo barboterapia com vapor de ozônio em cliente reclinado" loading="lazy" decoding="async">
+      <button class="quatro__abre" type="button" aria-expanded="false" aria-controls="quatro-txt-2"><span class="visually-hidden">Bem-estar</span></button>
+      <div class="quatro__cab"><span class="quatro__num" aria-hidden="true">02</span><h3>Bem-estar</h3></div>
+      <p id="quatro-txt-2">Barboterapia com vapor de ozônio, toalha quente, limpeza de pele e hidratação.</p>
     </li>
-    <li data-quatro="2">
-      <h3>Resenha</h3>
-      <p>Cerveja gelada, ar-condicionado e a conversa em dia enquanto você espera a sua vez.</p>
-      <figure class="quatro__foto-m"><img src="assets/img/cervejas-1280.webp" srcset="assets/img/cervejas-640.webp 640w, assets/img/cervejas-1280.webp 1280w, assets/img/cervejas-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Geladeira com garrafas de cerveja e latas de refrigerante" loading="lazy" decoding="async"></figure>
+    <li class="quatro__item" data-quatro>
+      <img src="assets/img/cervejas-640.webp" srcset="assets/img/cervejas-640.webp 640w, assets/img/cervejas-1280.webp 1280w" sizes="(min-width: 900px) 55vw, 80vw" width="1600" height="1067" alt="Geladeira com garrafas de cerveja e latas de refrigerante" loading="lazy" decoding="async">
+      <button class="quatro__abre" type="button" aria-expanded="false" aria-controls="quatro-txt-3"><span class="visually-hidden">Resenha</span></button>
+      <div class="quatro__cab"><span class="quatro__num" aria-hidden="true">03</span><h3>Resenha</h3></div>
+      <p id="quatro-txt-3">Cerveja gelada, ar-condicionado e a conversa em dia enquanto você espera a sua vez.</p>
     </li>
-    <li data-quatro="3">
-      <h3>Café</h3>
-      <p>Expresso e cappuccino no balcão. Em Araruama, a primeira bebida é cortesia de quinta a sábado.</p>
-      <figure class="quatro__foto-m"><img src="assets/img/cafe-xicara-1280.webp" srcset="assets/img/cafe-xicara-640.webp 640w, assets/img/cafe-xicara-1280.webp 1280w, assets/img/cafe-xicara-1600.webp 1600w" sizes="100vw" width="1600" height="2133" alt="Xícara branca com o logo Zero Baixa sobre a máquina de café" loading="lazy" decoding="async"></figure>
+    <li class="quatro__item" data-quatro>
+      <img src="assets/img/cafe-xicara-640.webp" srcset="assets/img/cafe-xicara-640.webp 640w, assets/img/cafe-xicara-1280.webp 1280w" sizes="(min-width: 900px) 55vw, 80vw" width="1600" height="2133" alt="Xícara branca com o logo Zero Baixa sobre a máquina de café" loading="lazy" decoding="async">
+      <button class="quatro__abre" type="button" aria-expanded="false" aria-controls="quatro-txt-4"><span class="visually-hidden">Café</span></button>
+      <div class="quatro__cab"><span class="quatro__num" aria-hidden="true">04</span><h3>Café</h3></div>
+      <p id="quatro-txt-4">Expresso e cappuccino no balcão. Em Araruama, a primeira bebida é cortesia de quinta a sábado.</p>
     </li>
   </ol>
+  <p class="quatro__dica" aria-hidden="true">Arraste para o lado →</p>
 </section>
 
 
@@ -635,7 +634,7 @@
   <button type="button" class="lb__btn lb__fechar" aria-label="Fechar" data-lb-fechar><svg aria-hidden="true"><use href="#i-close"/></svg></button>
 </dialog>
 
-<script src="assets/js/main.js?v=20261129f" defer></script>
+<script src="assets/js/main.js?v=20261130b" defer></script>
 <script src="assets/js/modo-family.js?v=20261129f" defer></script>
 </body>
 </html>
