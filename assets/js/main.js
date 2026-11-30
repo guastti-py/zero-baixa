@@ -390,7 +390,7 @@
   const montarFaixa = (time) => {
     const ctrl = time.nextElementSibling;
     if (!ctrl || !ctrl.matches('[data-time-ctrl]')) return;
-    const celular = matchMedia('(max-width: 899px)');
+    const celular = matchMedia('all'); // a faixa passa sozinha no celular e no desktop
     const cont = $('[data-time-cont]', ctrl);
     const PASSO = 3500;
     // fotos na ordem em que aparecem na faixa
@@ -445,6 +445,9 @@
     time.addEventListener('pointerdown', adiar, { passive: true });
     time.addEventListener('touchstart', adiar, { passive: true });
     time.addEventListener('focusin', adiar);
+    // no desktop, para enquanto o mouse está em cima das fotos
+    time.addEventListener('mouseenter', parar);
+    time.addEventListener('mouseleave', adiar);
     document.addEventListener('visibilitychange', ligar);
     celular.addEventListener('change', ligar);
     if ('IntersectionObserver' in window) {

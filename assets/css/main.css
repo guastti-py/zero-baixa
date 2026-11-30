@@ -456,9 +456,10 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .time__seta:active { transform: scale(.94); }
 .time__cont { margin-left: auto; color: var(--tinta-2); font-size: var(--t-peq); font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) {
-  .time__ctrl { display: none; }
-  .time { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; gap: var(--s-8) clamp(1rem, 2.4vw, 2.5rem); max-width: var(--max); margin-inline: auto; padding-bottom: var(--s-8); }
-  .pessoa:nth-child(even) { transform: translateY(var(--s-8)); }
+  /* desktop: a mesma faixa do celular, passando para o lado, com cerca de 4 fotos na tela */
+  .time { grid-auto-columns: clamp(14rem, 20vw, 20rem); gap: clamp(1rem, 2vw, 2rem); }
+  .time__ctrl { max-width: var(--max); margin-inline: auto; }
+  @media (hover: hover) and (pointer: fine) { .time__seta:hover { background: var(--tinta); color: #000; } }
 }
 @media (prefers-reduced-motion: reduce) { .equipe__painel { animation: none; } }
 
