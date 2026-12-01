@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css?v=20261130k">
 <link rel="stylesheet" href="assets/css/modo-family.css?v=20261129f">
+<link rel="stylesheet" href="assets/css/abertura.css?v=20261201a">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -114,51 +115,57 @@
 
 <main id="conteudo">
 
-<!-- 1 · HERO (capa dinâmica: Barbearia ⇄ Family) -->
-<section class="hero hero--duo" id="inicio" aria-labelledby="hero-titulo" data-hero-duo data-cena="barbearia">
-  <div class="hero__ripado" aria-hidden="true"></div>
-  <div class="hero__amarelo" aria-hidden="true"></div>
-  <figure class="hero__foto">
-    <img src="assets/img/capa-fachada-1200.webp" srcset="assets/img/capa-fachada-640.webp 640w, assets/img/capa-fachada-1200.webp 1200w, assets/img/capa-fachada-1440.webp 1440w" sizes="(min-width: 900px) 42vw, 100vw" width="1440" height="1920" alt="Fachada da Zero Baixa em Araruama: selo do logo no ripado preto, a lista Barbearia, Bem-estar, Resenha e Café, o poste de barbeiro e a parede verde Novo de Novo" class="hero__img hero__img--barbearia" fetchpriority="high" decoding="async">
-    <img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="" aria-hidden="true" class="hero__img hero__img--family hero__img--fundo" loading="lazy" decoding="async">
-    <img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="Fachada da Zero Baixa Family: letreiro amarelo Zero Baixa com o selo Family e as palavras Games, Kids Lúdico e Acolhimento, número 350" class="hero__img hero__img--family hero__img--fachada" loading="lazy" decoding="async">
-  </figure>
-  <div class="hero__texto">
-    <div class="cenas" role="tablist" aria-label="Escolha a casa">
-      <button class="cenas__btn" type="button" role="tab" id="cena-tab-barbearia" aria-controls="cena-barbearia" aria-selected="true" data-cena-btn="barbearia">Barbearia</button>
-      <button class="cenas__btn" type="button" role="tab" id="cena-tab-family" aria-controls="cena-family" aria-selected="false" tabindex="-1" data-cena-btn="family">Family</button>
-    </div>
-    <div class="cena-pilha">
-      <div class="cena cena--barbearia" id="cena-barbearia" role="tabpanel" aria-labelledby="cena-tab-barbearia" data-cena-painel="barbearia">
-        <h1 class="caixa caixa--hero" id="hero-titulo">
-          <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">melhores</span></span>
-          <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
-        </h1>
-        <p class="hero__sub">Barbearia · Bem-estar · Resenha · Café.<br>Desde 2016 em Cabo Frio e Araruama.</p>
+<!-- 1 · ABERTURA (Barbearia): a casa se monta na rolagem, o espelho leva às duas unidades -->
+<section class="abertura estatica" id="inicio" data-so-barbearia data-capa aria-labelledby="abertura-titulo">
+  <div class="abertura__tela">
+    <div class="palco">
+      <div class="camera" data-camera>
+        <div class="sala" data-sala aria-hidden="true">
+          <img class="camada cheia" src="assets/img/abertura/sala-vazia.webp" alt="" width="1920" height="1072" decoding="async">
+          <div data-espelhos></div>
+          <div data-leds></div>
+          <div class="piso" data-piso></div>
+          <img class="camada" data-placa src="assets/img/abertura/placa.webp" alt="" style="opacity:0" decoding="async">
+          <div data-cadeiras></div>
+        </div>
+        <img class="camada cheia final" data-final src="assets/img/abertura/capa-final.webp" alt="Interior da Zero Baixa: parede ripada preta, placa Zero Baixa, cinco espelhos com LED e cinco cadeiras de barbeiro" width="1920" height="1072" fetchpriority="high" decoding="async">
+        <div class="logo" data-logo aria-hidden="true"><img src="assets/img/logo-selo.png" alt="" width="697" height="146"></div>
       </div>
-      <div class="cena cena--family" id="cena-family" role="tabpanel" aria-labelledby="cena-tab-family" aria-hidden="true" data-cena-painel="family">
-        <img class="cena__logo" src="assets/img/logo-family-700.webp" width="1377" height="1142" alt="Zero Baixa Family" loading="lazy" decoding="async">
-        <p class="caixa">
-          <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">pequenos</span></span>
-          <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
-        </p>
-        <p class="hero__sub">Carrinho, games e heróis na parede.<br>Corte com o Homem-Aranha: R$ 90 · 45 min.</p>
-        <a class="cena__link" href="#family-nova" data-ir-family>Conhecer a Family <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
+      <canvas class="vortex" data-vortex aria-hidden="true"></canvas>
     </div>
+    <div class="cena-u" data-cena-u>
+      <img class="mini" data-mini="araruama" src="" data-src="assets/img/abertura/miniatura-araruama.webp" alt="Maquete 3D da Zero Baixa Araruama, com a lavagem automotiva ao lado" width="1920" height="1072" decoding="async">
+      <img class="mini" data-mini="cabo-frio" src="" data-src="assets/img/abertura/miniatura-cabo-frio.webp" alt="Maquete 3D da Zero Baixa Cabo Frio, loja estreita com o letreiro azul-marinho" width="1920" height="1072" decoding="async">
+      <canvas class="troca" data-troca-u aria-hidden="true"></canvas>
+    </div>
+    <div class="veu" data-veu></div>
+    <div class="titulo" data-titulo>
+      <h1 class="caixa caixa--hero is-in" id="abertura-titulo">
+        <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">melhores</span></span>
+        <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
+      </h1>
+      <p class="hero__sub">Barbearia · Bem-estar · Resenha · Café.<br>Desde 2016 em Cabo Frio e Araruama.</p>
+    </div>
+    <div class="role" data-role aria-hidden="true">Role</div>
   </div>
-</section>
 
-<!-- 2 · UNIDADES -->
-<section class="unidades" id="unidades" data-so-barbearia aria-labelledby="unidades-titulo">
-  <div class="sec-cab">
-    <h2 class="caixa" id="unidades-titulo"><span class="caixa__p">Duas</span> <span class="caixa__p">casas</span></h2>
-  </div>
-  <div data-casas>
-  <div class="equipe__topo"><div class="equipe__abas" role="tablist" aria-label="Escolha a casa">
-    <button class="equipe__aba" id="aba-casa-araruama" type="button" role="tab" aria-selected="true" aria-controls="casa-araruama" data-casas-aba="araruama">Araruama</button>
-    <button class="equipe__aba" id="aba-casa-cabo-frio" type="button" role="tab" aria-selected="false" aria-controls="casa-cabo-frio" data-casas-aba="cabo-frio" tabindex="-1">Cabo Frio</button>
-  </div></div>
+  <!-- 2 · UNIDADES: ao lado da maquete -->
+  <div class="unidades lateral" id="unidades" data-lateral role="region" aria-labelledby="unidades-titulo">
+    <div class="sec-cab">
+      <h2 class="caixa" id="unidades-titulo"><span class="caixa__p">Duas</span> <span class="caixa__p">casas</span></h2>
+    </div>
+    <div class="unidade" data-unidade>
+      <span class="unidade__rot" id="unidade-rot">Unidade</span>
+      <button class="unidade__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="unidade-rot unidade-nome" data-unidade-btn>
+        <span id="unidade-nome" data-unidade-nome>Araruama</span>
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <ul class="unidade__lista" data-unidade-lista hidden>
+        <li><button type="button" data-u="araruama" aria-current="true">Araruama</button></li>
+        <li><button type="button" data-u="cabo-frio">Cabo Frio</button></li>
+      </ul>
+    </div>
+    <div data-casas>
   <div class="fichas">
     <article class="ficha" id="casa-araruama" role="tabpanel" aria-labelledby="aba-casa-araruama" data-casa="araruama" data-casas-painel="araruama">
       <figure class="ficha__foto"><img src="assets/img/fachada-640.webp" width="640" height="960" alt="Fachada preta da Zero Baixa Araruama com o selo do logo, poste de barbeiro e a placa Novo de Novo" loading="lazy" decoding="async"></figure>
@@ -235,6 +242,42 @@
       </details>
     </article>
   </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1b · CAPA da Family (só no modo Family) -->
+<section class="hero hero--duo" id="inicio-family" aria-labelledby="hero-titulo" data-hero-duo data-cena="barbearia" data-capa data-so-family hidden>
+  <div class="hero__ripado" aria-hidden="true"></div>
+  <div class="hero__amarelo" aria-hidden="true"></div>
+  <figure class="hero__foto">
+    <img src="assets/img/capa-fachada-1200.webp" srcset="assets/img/capa-fachada-640.webp 640w, assets/img/capa-fachada-1200.webp 1200w, assets/img/capa-fachada-1440.webp 1440w" sizes="(min-width: 900px) 42vw, 100vw" width="1440" height="1920" alt="Fachada da Zero Baixa em Araruama: selo do logo no ripado preto, a lista Barbearia, Bem-estar, Resenha e Café, o poste de barbeiro e a parede verde Novo de Novo" class="hero__img hero__img--barbearia" fetchpriority="high" decoding="async">
+    <img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="" aria-hidden="true" class="hero__img hero__img--family hero__img--fundo" loading="lazy" decoding="async">
+    <img src="assets/img/fachada-family-542.webp" width="542" height="520" alt="Fachada da Zero Baixa Family: letreiro amarelo Zero Baixa com o selo Family e as palavras Games, Kids Lúdico e Acolhimento, número 350" class="hero__img hero__img--family hero__img--fachada" loading="lazy" decoding="async">
+  </figure>
+  <div class="hero__texto">
+    <div class="cenas" role="tablist" aria-label="Escolha a casa">
+      <button class="cenas__btn" type="button" role="tab" id="cena-tab-barbearia" aria-controls="cena-barbearia" aria-selected="true" data-cena-btn="barbearia">Barbearia</button>
+      <button class="cenas__btn" type="button" role="tab" id="cena-tab-family" aria-controls="cena-family" aria-selected="false" tabindex="-1" data-cena-btn="family">Family</button>
+    </div>
+    <div class="cena-pilha">
+      <div class="cena cena--barbearia" id="cena-barbearia" role="tabpanel" aria-labelledby="cena-tab-barbearia" data-cena-painel="barbearia">
+        <h1 class="caixa caixa--hero" id="hero-titulo">
+          <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">melhores</span></span>
+          <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
+        </h1>
+        <p class="hero__sub">Barbearia · Bem-estar · Resenha · Café.<br>Desde 2016 em Cabo Frio e Araruama.</p>
+      </div>
+      <div class="cena cena--family" id="cena-family" role="tabpanel" aria-labelledby="cena-tab-family" aria-hidden="true" data-cena-painel="family">
+        <img class="cena__logo" src="assets/img/logo-family-700.webp" width="1377" height="1142" alt="Zero Baixa Family" loading="lazy" decoding="async">
+        <p class="caixa">
+          <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">pequenos</span></span>
+          <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
+        </p>
+        <p class="hero__sub">Carrinho, games e heróis na parede.<br>Corte com o Homem-Aranha: R$ 90 · 45 min.</p>
+        <a class="cena__link" href="#family-nova" data-ir-family>Conhecer a Family <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -634,7 +677,10 @@
   <button type="button" class="lb__btn lb__fechar" aria-label="Fechar" data-lb-fechar><svg aria-hidden="true"><use href="#i-close"/></svg></button>
 </dialog>
 
-<script src="assets/js/main.js?v=20261130i" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/main.js?v=20261201a" defer></script>
 <script src="assets/js/modo-family.js?v=20261129f" defer></script>
+<script src="assets/js/abertura.js?v=20261201a" defer></script>
 </body>
 </html>

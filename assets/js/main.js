@@ -114,6 +114,7 @@
     $$('[data-unidade-link]').forEach((a) => a.classList.toggle('is-sua', a.dataset.unidadeLink === chave));
     abrirEquipe(chave); // a equipe abre na aba da casa escolhida
     abrirCasa(chave); // e "Duas casas" também
+    document.dispatchEvent(new CustomEvent('zb:unidade', { detail: chave })); // e a maquete da abertura
     // todo "Agendar" genérico passa a ir direto para a unidade
     $$('[data-agendar]').forEach((a) => {
       a.href = u.agendar;
@@ -142,6 +143,9 @@
   // agendar numa casa também registra a preferência
   $$('[data-unidade-link]').forEach((a) => a.addEventListener('click', () => aplicarUnidade(a.dataset.unidadeLink)));
   if (unidade) aplicarUnidade(unidade, { salvar: false });
+  // o menu de unidades da abertura (abertura.js) conversa com o resto do site por eventos
+  document.addEventListener('zb:escolher', (e) => aplicarUnidade(e.detail));
+  document.addEventListener('zb:casa', (e) => abrirCasa(e.detail));
 
   /* ---------- letra-caixa e persiana ---------- */
   // atrasos não uniformes: cada caixa entra um pouco mais perto da anterior
@@ -181,16 +185,24 @@
     $$('.caixa, .revela').forEach((el) => el.classList.add('is-in'));
   }
   // o título do hero é instalado logo na chegada
-  requestAnimationFrame(() => $('.caixa--hero')?.classList.add('is-in'));
+  requestAnimationFrame(() => $$('.caixa--hero').forEach((c) => c.classList.add('is-in')));
 
   /* ---------- topo sólido, barra mobile e seção ativa ---------- */
   const topo = $('[data-topo]');
   const barra = $('[data-barra]');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      topo.classList.toggle('is-solido', !e.isIntersecting);
-    }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 }).observe($('.hero__texto'));
-    new IntersectionObserver(([e]) => barra.classList.toggle('is-visivel', !e.isIntersecting), { threshold: 0 }).observe($('.hero__texto')); // barra de agendar aparece depois da capa
+    // a capa visível: a abertura (Barbearia) ou a capa da Family — a outra fica escondida
+    const capas = $$('[data-capa]');
+    const naTela = (aoMudar, opcoes) => {
+      const vistas = new Set();
+      const io = new IntersectionObserver((ents) => {
+        ents.forEach((e) => (e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target)));
+        aoMudar(vistas.size > 0);
+      }, opcoes);
+      capas.forEach((c) => io.observe(c));
+    };
+    naTela((v) => topo.classList.toggle('is-solido', !v), { rootMargin: '-72px 0px 0px 0px', threshold: 0 });
+    naTela((v) => barra.classList.toggle('is-visivel', !v), { threshold: 0 }); // barra de agendar aparece depois da capa
 
     const links = $$('.topo__nav a');
     const alvo = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));

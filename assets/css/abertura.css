@@ -1,0 +1,88 @@
+/* ============ abertura cinematográfica (Barbearia) ============ */
+.abertura { position: relative; background: #050505; isolation: isolate; }
+.abertura__tela { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.abertura.anima { height: 100vh; height: 100svh; overflow: hidden; }
+.abertura.anima .abertura__tela { position: absolute; inset: 0; }
+
+.palco { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100svh * 2752 / 1536)); aspect-ratio: 2752 / 1536; transform: translate(-50%, -50%); }
+.camera { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.sala { position: absolute; inset: 0; filter: brightness(var(--luz, 1)); }
+.camada { position: absolute; display: block; max-width: none; }
+.cheia { inset: 0; width: 100%; height: 100%; }
+.espelho { position: absolute; overflow: hidden; }
+.espelho img { width: 100%; height: 100%; display: block; will-change: transform; }
+.led { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: plus-lighter; opacity: 0; clip-path: inset(26% 0 0 0); }
+.led img { position: absolute; top: 0; height: 100%; max-width: none; }
+.piso { position: absolute; left: 0; right: 0; top: 73.2%; bottom: 0; display: grid; }
+.piso i { background: #030303; display: block; margin: -1px; }
+.cadeira { will-change: transform; }
+.final { opacity: 0; object-fit: cover; }
+.logo { position: absolute; will-change: transform, opacity, filter; }
+.logo img { width: 100%; height: auto; display: block; }
+.logo::before { content: ""; position: absolute; inset: -60% -15%; background: radial-gradient(closest-side, rgb(255 255 255 / .10), transparent 70%); opacity: var(--halo, 0); pointer-events: none; }
+
+.vortex { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.cena-u { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform-origin: 50% 50%; will-change: transform; }
+.mini, .troca { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mini { object-fit: cover; transition: opacity .35s ease; }
+.mini[data-mini="cabo-frio"], .troca { opacity: 0; }
+@media (min-aspect-ratio: 1/1) {
+  /* quando a maquete encolhe para a lateral, as bordas se fundem no preto */
+  .cena-u { -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+}
+/* celular em pé: a maquete inteira cabe na tela, sobre o mesmo cinza do estúdio */
+@media (max-aspect-ratio: 1/1) {
+  .cena-u { background: linear-gradient(#262529, #49484d 34%, #59585c 62%, #808083); }
+  .mini { inset: auto; left: -6%; width: 112%; height: auto; top: 42%; transform: translateY(-42%); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+}
+
+.veu { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .7), transparent 42%); opacity: 0; pointer-events: none; }
+.abertura .titulo { position: absolute; left: var(--margem); right: var(--margem); bottom: clamp(2rem, 9vh, 5.5rem); opacity: 0; }
+.abertura .titulo .hero__sub { margin-top: var(--s-4); }
+.role { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--tinta-2); opacity: 0; transition: opacity .8s; }
+.role.on { opacity: .8; }
+
+/* o topo some enquanto a logo está sozinha no escuro */
+.topo { transition: background-color 260ms ease, box-shadow 260ms ease, opacity 500ms ease; }
+.abertura-intro .topo { opacity: 0; pointer-events: none; }
+
+/* ---------- menu de unidades ---------- */
+.unidade { position: relative; display: grid; justify-items: start; gap: .55rem; margin-bottom: var(--s-5); }
+.unidade__rot { font-size: var(--t-mini); font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--tinta-2); }
+.unidade__btn { display: inline-flex; align-items: center; justify-content: space-between; gap: .9rem; min-width: 15rem; min-height: 3rem; padding: .8rem 1.25rem; border: 1px solid rgb(255 255 255 / .24); border-radius: var(--pill); background: rgb(10 10 10 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--tinta); font: 760 .95rem/1 var(--f); font-stretch: 80%; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.unidade__btn svg { width: .75rem; height: .5rem; transition: transform .25s ease; }
+.unidade__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.unidade__btn:focus-visible, .unidade__lista button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.unidade__lista { position: absolute; top: calc(100% + .5rem); left: 0; z-index: 5; min-width: 15rem; list-style: none; margin: 0; padding: .4rem; border: 1px solid rgb(255 255 255 / .18); border-radius: 1.1rem; background: rgb(10 10 10 / .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.unidade__lista[hidden] { display: none; }
+.unidade__lista button { width: 100%; display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; padding: .7rem 1rem; border: 0; border-radius: .8rem; background: none; color: var(--tinta-2); font: 760 .9rem/1 var(--f); font-stretch: 80%; letter-spacing: .2em; text-transform: uppercase; text-align: left; cursor: pointer; }
+.unidade__lista button::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; border: 1px solid currentColor; flex: none; }
+.unidade__lista button[aria-current="true"] { color: var(--tinta); }
+.unidade__lista button[aria-current="true"]::before { background: currentColor; }
+@media (hover: hover) { .unidade__lista button:hover { background: rgb(255 255 255 / .07); color: var(--tinta); } }
+
+/* estática (sem JS / movimento reduzido): a capa e, logo abaixo, "Duas casas" como sempre */
+.estatica .camera > :not(.final) { display: none; }
+.estatica .final, .estatica .titulo, .estatica .veu { opacity: 1; }
+.estatica .vortex, .estatica .cena-u, .estatica .role { display: none; }
+.estatica .lateral .unidade { max-width: var(--max); margin-inline: auto; padding-inline: var(--margem); }
+
+/* ---------- 08 · "Duas casas" ao lado da maquete ---------- */
+.anima .lateral { position: absolute; z-index: 3; visibility: hidden; opacity: 0; background: none; overflow-y: auto; scrollbar-width: thin; }
+.anima .lateral .sec-cab { max-width: none; padding-inline: 0; margin-bottom: var(--s-5); }
+.anima .lateral .fichas { max-width: none; padding-inline: 0; }
+.anima .lateral .ficha { grid-template-columns: 1fr; gap: var(--s-4); padding-block: var(--s-5); animation: none; }
+.anima .lateral .ficha__foto { display: none; }
+.anima .lateral .ficha__acoes { flex-direction: row; align-items: center; }
+.anima .lateral .ficha__info { grid-template-columns: 1fr; }
+.anima .lateral .ficha__info .mapa { aspect-ratio: 16 / 10; min-height: 0; }
+@media (min-width: 900px) {
+  .anima .lateral { top: var(--topo-h); right: 0; bottom: 0; width: min(40%, 36rem); padding: var(--s-5) var(--margem) var(--s-6) var(--s-4); display: flex; flex-direction: column; justify-content: safe center; -webkit-mask-image: linear-gradient(transparent, #000 var(--s-5)); mask-image: linear-gradient(transparent, #000 var(--s-5)); }
+  .anima .lateral > * { flex: none; }
+}
+@media (max-width: 899.98px) {
+  .anima .lateral { left: 0; right: 0; bottom: 0; top: 44%; padding: var(--s-5) var(--margem) calc(var(--s-6) + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgb(5 5 5 / 0), #050505 2.5rem); }
+  .anima .lateral .sec-cab { margin-bottom: var(--s-4); }
+  .anima .lateral .caixa { font-size: clamp(2.25rem, 11vw, 3.25rem); }
+  .anima .lateral .ficha__nome { font-size: 2.25rem; }
+}
