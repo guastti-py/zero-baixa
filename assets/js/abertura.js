@@ -296,32 +296,8 @@
       // rolou antes de a casa terminar de se montar: acelera o fim da montagem
       if (self.progress > .002 && tl.progress() < 1) tl.timeScale(1);
       if (self.progress > .02) carregar();
-      seguir(self.direction);
     }
   });
-
-  // basta um toque na rolagem: o resto do vídeo roda sozinho até "Duas casas" (e volta ao começo, ao subir)
-  let indo = null, dedo = false, ultimaDir = 1;
-  const pCasas = () => (rolo.labels.casas + .24) / rolo.duration();
-  const seguir = (dir) => {
-    ultimaDir = dir || ultimaDir;
-    if (indo || dedo) return;
-    const p = st.progress, alvoP = pCasas();
-    if (p <= 0 || p >= alvoP - .002) return;          // fora do trecho do vídeo: rolagem normal
-    const destino = ultimaDir > 0 ? st.start + (st.end - st.start) * alvoP : st.start;
-    const prox = { y: scrollY };
-    carregar();
-    indo = gsap.to(prox, {
-      y: destino, duration: 2.2 * Math.abs(destino - scrollY) / ((st.end - st.start) * alvoP), ease: 'power1.inOut',
-      onUpdate: () => scrollTo(0, prox.y),
-      onComplete: () => { indo = null; }
-    });
-  };
-  addEventListener('touchstart', () => { dedo = true; }, { passive: true });
-  const solta = () => { if (dedo) { dedo = false; seguir(); } };
-  addEventListener('touchend', solta, { passive: true });
-  addEventListener('touchcancel', solta, { passive: true });
-  addEventListener('wheel', solta, { passive: true });        // roda do mouse: não há dedo na tela
 
   // começa sozinha quando as camadas da casa estiverem prontas (ou depois de 2,5 s, no máximo)
   const camadas = [...raiz.querySelectorAll('.sala img, [data-final], [data-logo] img, .espelho img, .cadeira')];
@@ -347,7 +323,7 @@
   });
 
   // "Unidades" / "Agendar" levam direto ao fim da abertura, onde estão as duas casas
-  const fimCasas = () => st.start + (st.end - st.start) * pCasas();
+  const fimCasas = () => st.start + (st.end - st.start) * (rolo.labels.casas + .24) / rolo.duration();
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href="#unidades"], a[href="#inicio"]');
     if (!a || raiz.hidden) return;
