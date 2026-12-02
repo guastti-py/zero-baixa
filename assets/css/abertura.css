@@ -77,6 +77,9 @@
 /* o topo some enquanto a logo está sozinha no escuro */
 .topo { transition: background-color 260ms ease, box-shadow 260ms ease, opacity 500ms ease; }
 .abertura-intro .topo { opacity: 0; pointer-events: none; }
+/* antes do script: tela preta (a capa pronta não pisca antes da logo) */
+.abertura-pre .abertura.estatica .final, .abertura-pre .abertura.estatica .titulo, .abertura-pre .abertura.estatica .veu { opacity: 0; }
+.abertura-pre:has(.abertura:not([hidden])) .topo { opacity: 0; pointer-events: none; }
 
 /* ---------- menu de unidades: as mesmas abas dos Brabos ---------- */
 .unidade { margin-bottom: var(--s-5); }
