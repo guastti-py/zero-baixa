@@ -64,7 +64,7 @@
 /* celular em pé: a maquete inteira cabe na tela, sobre o mesmo cinza do estúdio */
 @media (max-aspect-ratio: 1/1) {
   .cena-u::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#262529, #49484d 34%, #59585c 62%, #808083); opacity: var(--fundo); }
-  .mini { inset: auto; left: -6%; width: 112%; height: auto; top: 42%; transform: translateY(-42%); -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-mini), #000 calc(100% - var(--fade-mini)), transparent); mask-image: linear-gradient(transparent, #000 var(--fade-mini), #000 calc(100% - var(--fade-mini)), transparent); }
+  .mini { inset: auto; left: -6%; width: 112%; max-width: none; height: auto; top: 42%; transform: translateY(-42%); -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-mini), #000 calc(100% - var(--fade-mini)), transparent); mask-image: linear-gradient(transparent, #000 var(--fade-mini), #000 calc(100% - var(--fade-mini)), transparent); }
   .moldura { inset: auto; left: -6%; width: 112%; top: 42%; aspect-ratio: 1920 / 1072; transform: translateY(-42%); --esp: 4.2cqw; }
 }
 

@@ -113,6 +113,12 @@
     if (cam.z > 0) {                                // 06 · aproximação do espelho central
       const z = cam.z, s = Math.exp(Math.log(W / ZOOM[2]) * z);
       const zx = ZOOM[0] / W * pw, zy = ZOOM[1] / H * ph;
+      if (celular) {                                // celular: a tela mostra só o meio; o centro segue reto até o espelho central
+        const fx = pw / 2 + ((ZOOM[0] + ZOOM[2] / 2) / W * pw - pw / 2) * z;
+        const fy = ph / 2 + ((ZOOM[1] + ZOOM[3] / 2) / H * ph - ph / 2) * z;
+        camera.style.transform = `translate(${pw / 2 - s * fx}px, ${ph / 2 - s * fy}px) scale(${s})`;
+        return;
+      }
       camera.style.transform = `translate(${zx * (1 - z) - s * zx}px, ${zy * (1 - z) - s * zy}px) scale(${s})`;
       return;
     }
@@ -189,7 +195,7 @@
   };
   const carregar = () => {
     if (pedidos) return; pedidos = true;
-    minis.forEach((m) => { m.src = m.dataset.src; });
+    minis.forEach((m) => { m.src = m.dataset.src; if (celular && m.decode) m.decode().catch(() => {}); });   // só 2 imagens: chegam prontas
     carregarTroca();
     for (let i = 0; i < N; i++) {
       const im = new Image(); im.decoding = 'async';
@@ -259,7 +265,13 @@
   const largo = () => innerWidth >= 900;
   const destinoU = () => {
     const vw = tela.clientWidth, vh = tela.clientHeight;
-    if (!largo() && retrato()) return { scale: .84, x: 0, y: -vh * .19 };   // menor, para a moldura caber inteira
+    if (!largo() && retrato()) {                    // a moldura inteira entre o topo e o título "Duas casas"
+      const mo = $('.moldura'), mw = mo.offsetWidth, mh = mo.offsetHeight;
+      const cy = mo.offsetTop - .42 * mh + mh / 2;    // centro da maquete (top 42% + translateY(-42%))
+      const y0 = (document.querySelector('[data-topo]')?.offsetHeight || 68) + 10, y1 = casas.offsetTop + 6;
+      const s = Math.min(vw * .96 / mw, (y1 - y0) / mh);
+      return { scale: s, x: 0, y: (y0 + y1) / 2 - (vh / 2 + (cy - vh / 2) * s) };
+    }
     const topoH = document.querySelector('[data-topo]')?.offsetHeight || 68;
     const area = largo()
       ? { x0: vw * .025, x1: vw - casas.offsetWidth - vw * .01, y0: topoH, y1: vh - vh * .03 }
@@ -285,10 +297,14 @@
       duration: .2, ease: 'power2.inOut', immediateRender: false
     }, 'casas')
     .fromTo(cenaU, { '--fade-x': '13%', '--fade-y': '12%', '--fade-mini': '9%', '--fundo': 1, '--moldura': 0 },
-      { '--fade-x': '0%', '--fade-y': '0%', '--fade-mini': '0%', '--fundo': 0, '--moldura': 1, duration: .2, ease: 'power2.inOut', immediateRender: false }, 'casas')
+      { '--fade-x': '0%', '--fade-y': '0%', '--fade-mini': celular ? '9%' : '0%', '--fundo': 0, '--moldura': 1, duration: .2, ease: 'power2.inOut', immediateRender: false }, 'casas')
+
     .fromTo(casas, { autoAlpha: 0, x: () => (largo() ? 48 : 0), y: () => (largo() ? 0 : 40) },
       { autoAlpha: 1, x: 0, y: 0, duration: .14, ease: 'power2.out', immediateRender: false }, 'casas+=.08')
     .to({}, { duration: .08 });
+
+  // celular: a máscara da maquete muda uma vez só, já por baixo da moldura (redesenhar a máscara a cada quadro travava)
+  if (celular) rolo.fromTo(cenaU, { '--fade-mini': '9%' }, { '--fade-mini': '0%', duration: .001, immediateRender: false }, 'casas+=.2');
 
   const role = $('[data-role]');
   const st = ScrollTrigger.create({
