@@ -265,12 +265,15 @@
   const largo = () => innerWidth >= 900;
   const destinoU = () => {
     const vw = tela.clientWidth, vh = tela.clientHeight;
-    if (!largo() && retrato()) {                    // a moldura inteira entre o topo e o título "Duas casas"
+    if (!largo() && retrato()) {                    // celular em pé: o quadro no alto, à esquerda, com o poste ao lado
       const mo = $('.moldura'), mw = mo.offsetWidth, mh = mo.offsetHeight;
       const cy = mo.offsetTop - .42 * mh + mh / 2;    // centro da maquete (top 42% + translateY(-42%))
-      const y0 = (document.querySelector('[data-topo]')?.offsetHeight || 68) + 10, y1 = casas.offsetTop + 6;
-      const s = Math.min(vw * .96 / mw, (y1 - y0) / mh);
-      return { scale: s, x: 0, y: (y0 + y1) / 2 - (vh / 2 + (cy - vh / 2) * s) };
+      const m = parseFloat(getComputedStyle(casas).paddingLeft) || 18;
+      const y0 = (document.querySelector('[data-topo]')?.offsetHeight || 68) + 10;
+      // quadro + 10 px + poste ocupam a largura útil; em tela baixa o quadro não passa de 20% da altura
+      const s = Math.min((vw - 2 * m - 10) / (mw + mh * 238 / 620), vh < 640 ? vh * .2 / mh : Infinity);
+      const grupo = mw * s + 10 + mh * s * 238 / 620, x0 = (vw - grupo) / 2;   // quadro e poste centralizados juntos
+      return { scale: s, x: x0 + mw * s / 2 - vw / 2, y: y0 + mh * s / 2 - (vh / 2 + (cy - vh / 2) * s), topo: y0, altura: mh * s, dir: x0 };
     }
     const topoH = document.querySelector('[data-topo]')?.offsetHeight || 68;
     const area = largo()
@@ -283,7 +286,17 @@
 
   // o poste de barbeiro tem a altura do quadro da maquete e fica na altura dele; o painel de textos para antes do poste
   const posicionarPoste = () => {
-    if (!largo()) return;
+    if (!largo()) {
+      if (!retrato()) { casas.style.top = ''; return; }
+      montarCaixa();                                  // celular em pé: poste da altura do quadro e o painel logo abaixo dele
+      const d = destinoU();
+      raiz.style.setProperty('--poste-h', `${d.altura}px`);
+      raiz.style.setProperty('--poste-cy', `${d.topo + d.altura / 2}px`);
+      raiz.style.setProperty('--poste-dir', `${d.dir}px`);
+      casas.style.top = `${d.topo + d.altura + 8}px`;
+      return;
+    }
+    casas.style.top = '';
     montarCaixa();
     for (let i = 0; i < 2; i++) {                   // o tamanho do quadro depende de onde o painel começa, e vice-versa
       const d = destinoU(), h = caixa.h * d.scale;

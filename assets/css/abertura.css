@@ -119,17 +119,18 @@
   .anima .lateral .caixa { font-size: clamp(2.25rem, 11vw, 3.25rem); }
   .anima .lateral .ficha__nome { font-size: 2.25rem; }
   /* sem barra de rolagem: letras e espaços acompanham a altura da tela do celular */
-  .anima .lateral { padding-top: clamp(.5rem, 2vh, var(--s-5)); padding-bottom: calc(clamp(.75rem, 2.5vh, var(--s-6)) + env(safe-area-inset-bottom)); scrollbar-width: none; }
+  .anima .lateral { padding-top: clamp(.5rem, 2svh, var(--s-5)); padding-bottom: calc(clamp(.75rem, 2.5svh, var(--s-6)) + env(safe-area-inset-bottom)); scrollbar-width: none; }
   .anima .lateral::-webkit-scrollbar { display: none; }
-  .anima .lateral .caixa { font-size: clamp(1.75rem, min(11vw, 5.4vh), 3.25rem); }
-  .anima .lateral .sec-cab, .anima .lateral .unidade { margin-bottom: clamp(.5rem, 1.8vh, var(--s-4)); }
-  .anima .lateral .ficha { padding-block: clamp(.5rem, 1.4vh, var(--s-5)); gap: clamp(.4rem, 1.4vh, var(--s-4)); }
-  .anima .lateral .ficha__nome { font-size: clamp(1.6rem, 4.3vh, 2.25rem); }
-  .anima .lateral .ficha__end { font-size: clamp(.8rem, 2vh, 1.0625rem); }
-  .anima .lateral .ficha__dados { font-size: clamp(.78rem, 1.8vh, .9375rem); gap: clamp(.25rem, .9vh, .5rem); }
+  .anima .lateral { overflow: hidden; }   /* no celular o painel não rola: tudo cabe na tela */
+  .anima .lateral .caixa { font-size: clamp(1.75rem, min(11vw, 5.4svh), 3.25rem); }
+  .anima .lateral .sec-cab, .anima .lateral .unidade { margin-bottom: clamp(.5rem, 1.8svh, var(--s-4)); }
+  .anima .lateral .ficha { padding-block: clamp(.4rem, 1.4svh, var(--s-5)); gap: clamp(.4rem, 1.4svh, var(--s-4)); }
+  .anima .lateral .ficha__nome { font-size: clamp(1.6rem, 4.3svh, 2.25rem); }
+  .anima .lateral .ficha__end { font-size: clamp(.8rem, 2svh, 1.0625rem); }
+  .anima .lateral .ficha__dados { font-size: clamp(.78rem, 1.8svh, .9375rem); gap: clamp(.25rem, .9svh, .5rem); }
   .anima .lateral .ficha__end { line-height: 1.35; }
-  .anima .lateral .unidade [data-u] { padding-block: clamp(.3rem, 1vh, .47rem); }
-  .anima .lateral .ficha .selo { padding-block: clamp(.55rem, 1.6vh, .8rem); }
+  .anima .lateral .unidade [data-u] { padding-block: clamp(.3rem, 1svh, .47rem); }
+  .anima .lateral .ficha .selo { padding-block: clamp(.45rem, 1.6svh, .8rem); }
 }
 
 /* celular: a moldura e o fundo do estúdio viram camadas prontas; ao rolar só muda a opacidade, sem redesenhar */
@@ -176,7 +177,9 @@
   .anima .lateral { right: calc(var(--poste-w, 20vh) + 4vw); width: min(38%, 34rem); }
 }
 @media (max-width: 899.98px) {
-  /* celular: aparece só a parede escura (o poste ficaria atrás da maquete) */
-  .fundo-casas__parede { object-position: 0 50%; }
-  .poste { display: none; }
+  /* celular: a parede em pé e o poste ao lado do quadro (o JS mede); o título numa linha só */
+  .fundo-casas__parede { object-position: 62% 50%; }
+  .poste { right: var(--poste-dir, var(--margem)); }
+  .anima .lateral .caixa { white-space: nowrap; font-size: clamp(1.4rem, min(7.4vw, 5svh), 2.6rem); }
 }
+@media (max-width: 899.98px) and (min-aspect-ratio: 1/1) { .poste { display: none; } }   /* celular deitado: sem poste */
