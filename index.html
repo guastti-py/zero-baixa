@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css?v=20261130k">
 <link rel="stylesheet" href="assets/css/modo-family.css?v=20261129f">
-<link rel="stylesheet" href="assets/css/abertura.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/abertura.css?v=20261201c">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -137,6 +137,7 @@
       <img class="mini" data-mini="araruama" src="" data-src="assets/img/abertura/miniatura-araruama.webp" alt="Maquete 3D da Zero Baixa Araruama, com a lavagem automotiva ao lado" width="1920" height="1072" decoding="async">
       <img class="mini" data-mini="cabo-frio" src="" data-src="assets/img/abertura/miniatura-cabo-frio.webp" alt="Maquete 3D da Zero Baixa Cabo Frio, loja estreita com o letreiro azul-marinho" width="1920" height="1072" decoding="async">
       <canvas class="troca" data-troca-u aria-hidden="true"></canvas>
+      <div class="moldura" aria-hidden="true"><i class="moldura__t"></i><i class="moldura__b"></i><i class="moldura__e"></i><i class="moldura__d"></i></div>
     </div>
     <div class="veu" data-veu></div>
     <div class="titulo" data-titulo>
@@ -155,15 +156,10 @@
       <h2 class="caixa" id="unidades-titulo"><span class="caixa__p">Duas</span> <span class="caixa__p">casas</span></h2>
     </div>
     <div class="unidade" data-unidade>
-      <span class="unidade__rot" id="unidade-rot">Unidade</span>
-      <button class="unidade__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="unidade-rot unidade-nome" data-unidade-btn>
-        <span id="unidade-nome" data-unidade-nome>Araruama</span>
-        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-      </button>
-      <ul class="unidade__lista" data-unidade-lista hidden>
-        <li><button type="button" data-u="araruama" aria-current="true">Araruama</button></li>
-        <li><button type="button" data-u="cabo-frio">Cabo Frio</button></li>
-      </ul>
+      <div class="equipe__abas" role="tablist" aria-label="Escolha a casa">
+        <button class="equipe__aba" id="aba-casa-araruama" type="button" role="tab" aria-selected="true" aria-controls="casa-araruama" data-u="araruama">Araruama</button>
+        <button class="equipe__aba" id="aba-casa-cabo-frio" type="button" role="tab" aria-selected="false" aria-controls="casa-cabo-frio" data-u="cabo-frio" tabindex="-1">Cabo Frio</button>
+      </div>
     </div>
     <div data-casas>
   <div class="fichas">
@@ -681,6 +677,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/main.js?v=20261201a" defer></script>
 <script src="assets/js/modo-family.js?v=20261129f" defer></script>
-<script src="assets/js/abertura.js?v=20261201b" defer></script>
+<script src="assets/js/abertura.js?v=20261201c" defer></script>
 </body>
 </html>

@@ -26,14 +26,46 @@
 .mini, .troca { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mini { object-fit: cover; transition: opacity .35s ease; }
 .mini[data-mini="cabo-frio"], .troca { opacity: 0; }
+/* as bordas da maquete se fundem no escuro; quando ela vai para a lateral, o fundido sai e entra a moldura */
+.cena-u { --fade-x: 13%; --fade-y: 12%; --fade-mini: 9%; --fundo: 1; --moldura: 0; container-type: size; }
+
+/* moldura de quadro no mesmo ripado preto: quatro réguas com chanfro, frisos, veio e cantos em meia-esquadria */
+.moldura { position: absolute; inset: 0; --esp: 3.4cqw; opacity: var(--moldura); pointer-events: none; filter: drop-shadow(0 1.2cqw 1.6cqw rgb(0 0 0 / .75)); }
+.moldura::after { content: ""; position: absolute; inset: var(--esp); box-shadow: inset 0 0 calc(var(--esp) * .9) rgb(0 0 0 / .8), inset 0 0 0 1px rgb(0 0 0 / .9); }
+.moldura i {
+  position: absolute; display: block;
+  /* veio da madeira (por cima) + perfil da régua: quina clara, frisos escuros como as fendas do ripado e o filete de dentro */
+  background-image:
+    var(--veio),
+    linear-gradient(var(--dir),
+      #3a3a3a 0, #1b1b1b 3%, #151515 9%, #111 28%,
+      #050505 30%, #050505 34%, #1d1d1d 36%, #151515 47%, #101010 60%,
+      #050505 62%, #050505 66%, #1e1e1e 68%, #161616 80%, #121212 89%,
+      #444 91%, #262626 94%, #0a0a0a 100%);
+  background-size: var(--veio-tam), 100% 100%;
+}
+.moldura__t, .moldura__b { left: 0; right: 0; height: var(--esp); --veio-tam: 22cqw 100%;
+  --veio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.moldura__e, .moldura__d { top: 0; bottom: 0; width: var(--esp); --veio-tam: 100% 22cqw;
+  --veio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42 .006' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.moldura__t { top: 0; --dir: 180deg; clip-path: polygon(0 0, 100% 0, calc(100% - var(--esp)) 100%, var(--esp) 100%); }
+.moldura__b { bottom: 0; --dir: 0deg; clip-path: polygon(var(--esp) 0, calc(100% - var(--esp)) 0, 100% 100%, 0 100%); }
+.moldura__e { left: 0; --dir: 90deg; clip-path: polygon(0 0, 100% var(--esp), 100% calc(100% - var(--esp)), 0 100%); }
+.moldura__d { right: 0; --dir: 270deg; clip-path: polygon(0 var(--esp), 100% 0, 100% 100%, 0 calc(100% - var(--esp))); }
+/* a luz vem de cima: a régua de baixo e a da direita ficam um pouco mais escuras */
+.moldura__b, .moldura__d { filter: brightness(.78); }
 @media (min-aspect-ratio: 1/1) {
   /* quando a maquete encolhe para a lateral, as bordas se fundem no preto */
-  .cena-u { -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+  .cena-u {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent), linear-gradient(transparent, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent), linear-gradient(transparent, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent); mask-composite: intersect;
+  }
 }
 /* celular em pé: a maquete inteira cabe na tela, sobre o mesmo cinza do estúdio */
 @media (max-aspect-ratio: 1/1) {
-  .cena-u { background: linear-gradient(#262529, #49484d 34%, #59585c 62%, #808083); }
-  .mini { inset: auto; left: -6%; width: 112%; height: auto; top: 42%; transform: translateY(-42%); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+  .cena-u::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#262529, #49484d 34%, #59585c 62%, #808083); opacity: var(--fundo); }
+  .mini { inset: auto; left: -6%; width: 112%; height: auto; top: 42%; transform: translateY(-42%); -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-mini), #000 calc(100% - var(--fade-mini)), transparent); mask-image: linear-gradient(transparent, #000 var(--fade-mini), #000 calc(100% - var(--fade-mini)), transparent); }
+  .moldura { inset: auto; left: -6%; width: 112%; top: 42%; aspect-ratio: 1920 / 1072; transform: translateY(-42%); --esp: 4.2cqw; }
 }
 
 .veu { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .7), transparent 42%); opacity: 0; pointer-events: none; }
@@ -46,20 +78,9 @@
 .topo { transition: background-color 260ms ease, box-shadow 260ms ease, opacity 500ms ease; }
 .abertura-intro .topo { opacity: 0; pointer-events: none; }
 
-/* ---------- menu de unidades ---------- */
-.unidade { position: relative; display: grid; justify-items: start; gap: .55rem; margin-bottom: var(--s-5); }
-.unidade__rot { font-size: var(--t-mini); font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--tinta-2); }
-.unidade__btn { display: inline-flex; align-items: center; justify-content: space-between; gap: .9rem; min-width: 15rem; min-height: 3rem; padding: .8rem 1.25rem; border: 1px solid rgb(255 255 255 / .24); border-radius: var(--pill); background: rgb(10 10 10 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--tinta); font: 760 .95rem/1 var(--f); font-stretch: 80%; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
-.unidade__btn svg { width: .75rem; height: .5rem; transition: transform .25s ease; }
-.unidade__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.unidade__btn:focus-visible, .unidade__lista button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.unidade__lista { position: absolute; top: calc(100% + .5rem); left: 0; z-index: 5; min-width: 15rem; list-style: none; margin: 0; padding: .4rem; border: 1px solid rgb(255 255 255 / .18); border-radius: 1.1rem; background: rgb(10 10 10 / .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.unidade__lista[hidden] { display: none; }
-.unidade__lista button { width: 100%; display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; padding: .7rem 1rem; border: 0; border-radius: .8rem; background: none; color: var(--tinta-2); font: 760 .9rem/1 var(--f); font-stretch: 80%; letter-spacing: .2em; text-transform: uppercase; text-align: left; cursor: pointer; }
-.unidade__lista button::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; border: 1px solid currentColor; flex: none; }
-.unidade__lista button[aria-current="true"] { color: var(--tinta); }
-.unidade__lista button[aria-current="true"]::before { background: currentColor; }
-@media (hover: hover) { .unidade__lista button:hover { background: rgb(255 255 255 / .07); color: var(--tinta); } }
+/* ---------- menu de unidades: as mesmas abas dos Brabos ---------- */
+.unidade { margin-bottom: var(--s-5); }
+.unidade .equipe__abas { margin-bottom: 0; }
 
 /* estática (sem JS / movimento reduzido): a capa e, logo abaixo, "Duas casas" como sempre */
 .estatica .camera > :not(.final) { display: none; }

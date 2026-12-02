@@ -12,29 +12,12 @@
 
   /* ---------- menu de unidades (funciona com ou sem animação) ---------- */
   const NOMES = { araruama: 'Araruama', 'cabo-frio': 'Cabo Frio' };
-  const caixaMenu = $('[data-unidade]');
-  const btn = $('[data-unidade-btn]'), lista = $('[data-unidade-lista]'), nome = $('[data-unidade-nome]');
+  const abas = [...raiz.querySelectorAll('[data-unidade] [data-u]')];
   const sel = { u: 'araruama', t: 0 };
   let trocarCena = () => {};                       // a animação substitui quando existir
-  const abrir = (sim) => {
-    lista.hidden = !sim; btn.setAttribute('aria-expanded', String(sim));
-    if (sim) lista.querySelector('[aria-current="true"]').focus({ preventScroll: true });
-  };
-  btn.addEventListener('click', () => abrir(lista.hidden));
-  caixaMenu.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lista.hidden) { abrir(false); btn.focus({ preventScroll: true }); }
-    if (!lista.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      const bs = [...lista.querySelectorAll('[data-u]')];
-      const i = bs.indexOf(document.activeElement);
-      bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus({ preventScroll: true });
-      e.preventDefault();
-    }
-  });
-  document.addEventListener('click', (e) => { if (!lista.hidden && !caixaMenu.contains(e.target)) abrir(false); });
   const marcar = (u) => {
     sel.u = u;
-    nome.textContent = NOMES[u];
-    lista.querySelectorAll('[data-u]').forEach((b) => (b.dataset.u === u ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    abas.forEach((b) => { const sim = b.dataset.u === u; b.setAttribute('aria-selected', String(sim)); b.tabIndex = sim ? 0 : -1; });
   };
   const escolher = (u, { avisar = true, animar = true } = {}) => {
     if (!NOMES[u] || u === sel.u) return;
@@ -43,11 +26,14 @@
     document.dispatchEvent(new CustomEvent('zb:casa', { detail: u }));        // o painel "Duas casas" acompanha
     if (avisar) document.dispatchEvent(new CustomEvent('zb:escolher', { detail: u })); // e o resto do site também
   };
-  lista.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-u]');
-    if (!b) return;
-    abrir(false); btn.focus({ preventScroll: true });
-    escolher(b.dataset.u);
+  abas.forEach((b) => {
+    b.addEventListener('click', () => escolher(b.dataset.u));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const prox = abas[(abas.indexOf(b) + 1) % abas.length];   // são só duas: as setas alternam
+      escolher(prox.dataset.u); prox.focus({ preventScroll: true });
+    });
   });
   // a unidade escolhida em outro lugar do site (ex.: a barra de agendar) também troca a maquete
   document.addEventListener('zb:unidade', (e) => escolher(e.detail, { avisar: false }));
@@ -268,12 +254,12 @@
   const largo = () => innerWidth >= 900;
   const destinoU = () => {
     const vw = tela.clientWidth, vh = tela.clientHeight;
-    if (!largo() && retrato()) return { scale: 1, x: 0, y: -vh * .2 };
+    if (!largo() && retrato()) return { scale: .84, x: 0, y: -vh * .19 };   // menor, para a moldura caber inteira
     const topoH = document.querySelector('[data-topo]')?.offsetHeight || 68;
     const area = largo()
       ? { x0: vw * .025, x1: vw - casas.offsetWidth - vw * .01, y0: topoH, y1: vh - vh * .03 }
       : { x0: vw * .03, x1: vw * .97, y0: topoH, y1: vh * .44 };
-    const s = Math.min((area.x1 - area.x0) / caixa.w, (area.y1 - area.y0) / caixa.h);
+    const s = Math.min((area.x1 - area.x0) / caixa.w, (area.y1 - area.y0) / caixa.h) * (largo() ? .84 : .94);   // um pouco menor, com folga para a moldura
     return { scale: s, x: (area.x0 + area.x1) / 2 - (caixa.l + caixa.w / 2), y: (area.y0 + area.y1) / 2 - (caixa.t + caixa.h / 2) };
   };
   gsap.set(cenaU, { transformOrigin: '50% 50%' });
@@ -293,6 +279,8 @@
       scale: () => destinoU().scale, x: () => destinoU().x, y: () => destinoU().y,
       duration: .2, ease: 'power2.inOut', immediateRender: false
     }, 'casas')
+    .fromTo(cenaU, { '--fade-x': '13%', '--fade-y': '12%', '--fade-mini': '9%', '--fundo': 1, '--moldura': 0 },
+      { '--fade-x': '0%', '--fade-y': '0%', '--fade-mini': '0%', '--fundo': 0, '--moldura': 1, duration: .2, ease: 'power2.inOut', immediateRender: false }, 'casas')
     .fromTo(casas, { autoAlpha: 0, x: () => (largo() ? 48 : 0), y: () => (largo() ? 0 : 40) },
       { autoAlpha: 1, x: 0, y: 0, duration: .14, ease: 'power2.out', immediateRender: false }, 'casas+=.08')
     .to({}, { duration: .08 });
@@ -321,6 +309,10 @@
     raizHtml.classList.remove('abertura-intro');
     role.classList.toggle('on', st.progress < .01);
     carregar();                                        // o vórtice já fica pronto para a rolagem
+    // se a pessoa rolou antes de a montagem acabar, o fim da montagem reacende o título por cima da maquete:
+    // redesenha a rolagem no ponto atual para o título voltar a sumir
+    const p = rolo.progress();
+    if (p > 0) rolo.progress(0, true).progress(p, true);
   });
 
   // "Unidades" / "Agendar" levam direto ao fim da abertura, onde estão as duas casas
