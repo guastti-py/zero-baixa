@@ -628,9 +628,12 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 
 /* ============ 12 · rodapé ============ */
-.rodape { background: #0b0b0b; border-top: 1px solid #232323; padding: var(--s-9) var(--margem) calc(var(--s-9) + 4rem + env(safe-area-inset-bottom)); }
+.rodape { /* a mesma parede escura de "Escolha a sua casa", um pouco mais apagada para os textos */
+  background: linear-gradient(rgb(8 8 8 / .55), rgb(8 8 8 / .8)), #0b0b0b url("../img/abertura/fundo-casas-parede.webp") 50% 50% / cover no-repeat;
+  border-top: 1px solid #232323; padding: var(--s-9) var(--margem) calc(var(--s-9) + 4rem + env(safe-area-inset-bottom)); }
 .rodape__in { max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-6); justify-items: start; }
 .rodape__logo { width: 8.5rem; height: auto; }
+.rodape__logo--selo { width: clamp(11rem, 18vw, 14rem); }
 .rodape__nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 .rodape__nav a { font-weight: 700; font-size: var(--t-peq); text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; }
 @media (hover: hover) and (pointer: fine) { .rodape__nav a:hover { text-decoration: underline; } }
@@ -638,6 +641,12 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .rodape__redes a { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.28); border-radius: 50%; transition: border-color var(--rapido) ease; }
 @media (hover: hover) and (pointer: fine) { .rodape__redes a:hover { border-color: #fff; } }
 .rodape__legal { color: var(--tinta-2); font-size: var(--t-mini); }
+/* última linha: direitos à esquerda, assinatura da Librian.Code à direita */
+.rodape__fim { grid-column: 1 / -1; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); }
+.assina { flex-basis: 100%; display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: var(--s-4); color: var(--tinta-2); font-size: var(--t-peq); }   /* assinatura numa linha própria, no centro */
+.assina__marca { display: inline-flex; align-items: center; gap: .5rem; color: var(--tinta); font-size: 1.4rem; letter-spacing: -.01em; font-weight: 400; }
+.assina__marca svg { width: 1.8rem; height: 1.8rem; }
+.assina__marca b { font-weight: 800; }
 .rodape__casas { display: grid; gap: var(--s-5); color: var(--tinta-2); font-size: var(--t-peq); line-height: 1.5; padding-top: var(--s-5); border-top: 1px solid var(--linha); width: 100%; }
 .rodape__casas strong { display: block; color: var(--tinta); font-weight: 700; margin-bottom: .2rem; }
 .rodape__casas a { text-decoration-color: rgba(255,255,255,.35); }
@@ -645,7 +654,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 @media (min-width: 900px) {
   .rodape { padding-bottom: var(--s-9); }
   .rodape__in { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--s-8); }
-  .rodape__legal { grid-column: 1 / -1; }
+  .rodape__fim { grid-column: 1 / -1; }
 }
 
 /* ============ barra mobile ============ */
