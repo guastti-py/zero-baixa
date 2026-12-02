@@ -180,6 +180,10 @@
   /* celular: a parede em pé e o poste ao lado do quadro (o JS mede); o título numa linha só */
   .fundo-casas__parede { object-position: 62% 50%; }
   .poste { right: var(--poste-dir, var(--margem)); }
-  .anima .lateral .caixa { white-space: nowrap; font-size: clamp(1.4rem, min(7.4vw, 5svh), 2.6rem); }
+  .anima .lateral .caixa { white-space: nowrap; font-size: clamp(1.2rem, min(6.2vw, 4.4svh), 2.3rem); }
+  .anima .lateral .sec-cab { padding-right: calc(var(--poste-w, 3rem) + 12px); }   /* o título não encosta no poste */
+  /* o painel só escurece abaixo das abas, para o poste ao lado do título continuar à mostra */
+  .anima .lateral { background: linear-gradient(to bottom, rgb(5 5 5 / 0) calc(var(--poste-h, 6rem) + var(--s-4)), #050505 calc(var(--poste-h, 6rem) + 4rem)); }
+  .fundo-casas__listras::before { animation-duration: 9s; }                        /* giro bem mais calmo */
 }
 @media (max-width: 899.98px) and (min-aspect-ratio: 1/1) { .poste { display: none; } }   /* celular deitado: sem poste */

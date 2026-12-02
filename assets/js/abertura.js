@@ -265,15 +265,14 @@
   const largo = () => innerWidth >= 900;
   const destinoU = () => {
     const vw = tela.clientWidth, vh = tela.clientHeight;
-    if (!largo() && retrato()) {                    // celular em pé: o quadro no alto, à esquerda, com o poste ao lado
+    if (!largo() && retrato()) {                    // celular em pé: o quadro de ponta a ponta no alto, o painel logo abaixo
       const mo = $('.moldura'), mw = mo.offsetWidth, mh = mo.offsetHeight;
       const cy = mo.offsetTop - .42 * mh + mh / 2;    // centro da maquete (top 42% + translateY(-42%))
       const m = parseFloat(getComputedStyle(casas).paddingLeft) || 18;
       const y0 = (document.querySelector('[data-topo]')?.offsetHeight || 68) + 10;
-      // quadro + 10 px + poste ocupam a largura útil; em tela baixa o quadro não passa de 20% da altura
-      const s = Math.min((vw - 2 * m - 10) / (mw + mh * 238 / 620), vh < 640 ? vh * .2 / mh : Infinity);
-      const grupo = mw * s + 10 + mh * s * 238 / 620, x0 = (vw - grupo) / 2;   // quadro e poste centralizados juntos
-      return { scale: s, x: x0 + mw * s / 2 - vw / 2, y: y0 + mh * s / 2 - (vh / 2 + (cy - vh / 2) * s), topo: y0, altura: mh * s, dir: x0 };
+      // de uma margem à outra; em tela baixa (iPhone SE) o quadro não passa de 20% da altura
+      const s = Math.min((vw - 2 * m) / mw, vh < 640 ? vh * .2 / mh : Infinity);
+      return { scale: s, x: 0, y: y0 + mh * s / 2 - (vh / 2 + (cy - vh / 2) * s), topo: y0, altura: mh * s, margem: m };
     }
     const topoH = document.querySelector('[data-topo]')?.offsetHeight || 68;
     const area = largo()
@@ -288,12 +287,16 @@
   const posicionarPoste = () => {
     if (!largo()) {
       if (!retrato()) { casas.style.top = ''; return; }
-      montarCaixa();                                  // celular em pé: poste da altura do quadro e o painel logo abaixo dele
+      montarCaixa();                                  // celular em pé: o painel logo abaixo do quadro e o poste à direita do título
       const d = destinoU();
-      raiz.style.setProperty('--poste-h', `${d.altura}px`);
-      raiz.style.setProperty('--poste-cy', `${d.topo + d.altura / 2}px`);
-      raiz.style.setProperty('--poste-dir', `${d.dir}px`);
       casas.style.top = `${d.topo + d.altura + 8}px`;
+      const tit = $('#unidades-titulo'), abas = $('[data-unidade]');
+      const y1 = casas.offsetTop + tit.offsetTop, y2 = casas.offsetTop + abas.offsetTop + abas.offsetHeight;
+      const h = y2 - y1;                              // da linha do título até o fim das abas
+      raiz.style.setProperty('--poste-h', `${h}px`);
+      raiz.style.setProperty('--poste-cy', `${(y1 + y2) / 2}px`);
+      raiz.style.setProperty('--poste-w', `${h * 238 / 620}px`);
+      raiz.style.setProperty('--poste-dir', `${d.margem}px`);
       return;
     }
     casas.style.top = '';
