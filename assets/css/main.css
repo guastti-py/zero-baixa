@@ -86,7 +86,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .skip:focus { top: .75rem; }
 
 /* ============ texturas ============ */
-.hero__ripado, .unidades, .equipe, .rodape {
+.hero__ripado, .unidades, .equipe {
   background-color: var(--ripado);
   background-image: repeating-linear-gradient(90deg, var(--ripado-claro) 0 19px, var(--ripado-fenda) 19px 22px, #1d1d1d 22px 23px);
 }
@@ -298,17 +298,23 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 
 /* ============ 3 · manifesto ============ */
-.manifesto { position: relative; isolation: isolate; padding-top: clamp(18.5rem, 52vw, 30rem); }
-@media (min-width: 900px) {
-  /* a placa real fica no terço superior da foto; o título monta na borda de baixo, metade no verde */
-  .manifesto { padding-top: calc(46vw - 5.5rem); }
-  .manifesto .manifesto__parede { height: 46vw; }
-  .manifesto .manifesto__bg { object-position: 50% 0%; }
-  .manifesto__parede::after { background: linear-gradient(to bottom, rgba(14,14,14,0) 55%, var(--ripado) 100%); }
+.manifesto {
+  --faixa: clamp(4.5rem, 22vw, 30rem);   /* a faixa de gramado na lateral */
+  position: relative; isolation: isolate; padding-top: var(--sec); padding-right: var(--faixa);
+  background-color: var(--ripado);
+  background-image: repeating-linear-gradient(90deg, var(--ripado-claro) 0 19px, var(--ripado-fenda) 19px 22px, #1d1d1d 22px 23px);
 }
-.manifesto__parede { position: absolute; inset: 0 0 auto; height: clamp(30rem, 70vw, 52rem); z-index: -1; overflow: hidden; }
-.manifesto__bg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.manifesto__parede::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,14,14,.15) 40%, var(--ripado) 98%); }
+.manifesto__parede { position: absolute; top: 0; right: 0; bottom: 0; width: var(--faixa); z-index: -1; overflow: hidden; }
+.manifesto__bg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }   /* a placa NOVO DE NOVO no meio da faixa */
+@media (max-width: 899.98px) {   /* celular: faixa fina, só o gramado (a placa não caberia) */
+  .manifesto__parede { background: #1d3a1f url("../img/faixa-grama-200.webp") 50% 0 / cover; }
+  .manifesto__bg { display: none; }
+}
+/* a borda da faixa encosta no ripado com uma sombra, como um painel na parede */
+.manifesto__parede::after { content: ""; position: absolute; inset: 0; box-shadow: inset 1.5rem 0 1.5rem -1rem rgb(0 0 0 / .75); pointer-events: none; }
+@media (min-width: 900px) {
+  .manifesto { --faixa: clamp(15rem, 28vw, 28rem); }
+}
 .manifesto .caixa { padding-inline: var(--margem); max-width: var(--max); margin-inline: auto; font-size: var(--t-display); }
 .manifesto__corpo { display: grid; gap: var(--s-7); padding: var(--s-8) var(--margem) var(--sec); max-width: var(--max); margin-inline: auto; }
 .manifesto__dono { position: relative; max-width: 26rem; }
@@ -593,7 +599,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 
 /* ============ 12 · rodapé ============ */
-.rodape { padding: var(--s-9) var(--margem) calc(var(--s-9) + 4rem + env(safe-area-inset-bottom)); }
+.rodape { background: #0b0b0b; border-top: 1px solid #232323; padding: var(--s-9) var(--margem) calc(var(--s-9) + 4rem + env(safe-area-inset-bottom)); }
 .rodape__in { max-width: var(--max); margin-inline: auto; display: grid; gap: var(--s-6); justify-items: start; }
 .rodape__logo { width: 8.5rem; height: auto; }
 .rodape__nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
