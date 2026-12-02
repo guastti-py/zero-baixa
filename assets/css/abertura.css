@@ -110,3 +110,9 @@
   .anima .lateral .caixa { font-size: clamp(2.25rem, 11vw, 3.25rem); }
   .anima .lateral .ficha__nome { font-size: 2.25rem; }
 }
+
+/* celular: a moldura e o fundo do estúdio viram camadas prontas; ao rolar só muda a opacidade, sem redesenhar */
+@media (max-width: 899.98px) {
+  .anima .moldura, .anima .cena-u::before { will-change: opacity; }
+  .anima .mini { will-change: opacity; }
+}
