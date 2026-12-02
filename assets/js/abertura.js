@@ -284,10 +284,7 @@
   gsap.set(cenaU, { transformOrigin: '50% 50%' });
 
   // o poste de barbeiro tem a altura do quadro da maquete e fica na altura dele; o painel de textos para antes do poste
-  const listras = $('.fundo-casas__listras');
-  const medirListras = () => { if (listras.offsetWidth) listras.style.setProperty('--tile', `${Math.round(listras.offsetWidth * 2.2)}px`); };
   const posicionarPoste = () => {
-    requestAnimationFrame(medirListras);            // o vidro muda de tamanho junto com o poste
     if (!largo()) {
       if (!retrato()) { casas.style.top = ''; return; }
       montarCaixa();                                  // celular em pé: o painel logo abaixo do quadro e o poste à direita do título
