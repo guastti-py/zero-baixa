@@ -51,8 +51,18 @@
   });
   // a unidade escolhida em outro lugar do site (ex.: a barra de agendar) também troca a maquete
   document.addEventListener('zb:unidade', (e) => escolher(e.detail, { avisar: false }));
-  // a experiência sempre começa em Araruama
-  document.dispatchEvent(new CustomEvent('zb:casa', { detail: 'araruama' }));
+  // começa na unidade que a pessoa já escolheu (link ?unidade= ou visita anterior); sem escolha, Araruama
+  const inicial = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get('unidade');
+      if (NOMES[q]) return q;
+      const salva = localStorage.getItem('zb-unidade');
+      if (NOMES[salva]) return salva;
+    } catch { /* ok */ }
+    return 'araruama';
+  })();
+  marcar(inicial);
+  document.dispatchEvent(new CustomEvent('zb:casa', { detail: inicial }));
 
   if (!anima) return;                               // fica a capa estática
 
@@ -227,6 +237,7 @@
     minis.forEach((m) => { m.style.opacity = 0; });
     gsap.to(sel, { t: destino, duration: 1.6, ease: 'power2.inOut', onUpdate: () => desenharTroca(sel.t), onComplete: mostrarFinal });
   };
+  if (inicial !== 'araruama') trocarCena(inicial, false);   // a maquete já começa na casa escolhida
 
   /* ---------- a caixa da maquete: a imagem inteira (16:9), cobrindo a tela ---------- */
   const tela = $('.abertura__tela');
