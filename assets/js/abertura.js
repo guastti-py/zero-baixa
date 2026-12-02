@@ -240,6 +240,7 @@
   const retrato = () => tela.clientWidth <= tela.clientHeight;
   const montarCaixa = () => {
     const vw = tela.clientWidth, vh = tela.clientHeight;
+    if (!vw || !vh) return;                          // abertura escondida (modo Family): mantém a última caixa
     if (retrato()) {                                  // no celular em pé a maquete já cabe inteira (CSS)
       Object.assign(caixa, { l: 0, t: 0, w: vw, h: vh });
     } else {
@@ -284,32 +285,33 @@
   gsap.set(cenaU, { transformOrigin: '50% 50%' });
 
   // o poste de barbeiro tem a altura do quadro da maquete e fica na altura dele; o painel de textos para antes do poste
+  // só grava medidas válidas: se a abertura estiver escondida ou sem tamanho na hora da medida,
+  // um valor NaN quebraria o poste e o painel (fica a última medida boa)
+  const gravar = (nome, v) => { if (Number.isFinite(v) && v > 0) raiz.style.setProperty(nome, `${v}px`); };
   const posicionarPoste = () => {
+    if (!tela.clientWidth || !tela.clientHeight) return;
     if (!largo()) {
       if (!retrato()) { casas.style.top = ''; return; }
       montarCaixa();                                  // celular em pé: o painel logo abaixo do quadro e o poste à direita do título
       const d = destinoU();
+      if (!Number.isFinite(d.topo + d.altura) || d.altura <= 0) return;
       casas.style.top = `${d.topo + d.altura + 8}px`;
       const tit = $('#unidades-titulo'), abas = $('[data-unidade]');
       const y1 = casas.offsetTop + tit.offsetTop, y2 = casas.offsetTop + abas.offsetTop + abas.offsetHeight;
       const h = y2 - y1;                              // da linha do título até o fim das abas
-      raiz.style.setProperty('--poste-h', `${h}px`);
-      raiz.style.setProperty('--poste-cy', `${(y1 + y2) / 2}px`);
-      raiz.style.setProperty('--poste-w', `${h * 238 / 620}px`);
-      raiz.style.setProperty('--poste-dir', `${d.margem}px`);
+      gravar('--poste-h', h); gravar('--poste-cy', (y1 + y2) / 2); gravar('--poste-w', h * 238 / 620); gravar('--poste-dir', d.margem);
       return;
     }
     casas.style.top = '';
     montarCaixa();
     for (let i = 0; i < 2; i++) {                   // o tamanho do quadro depende de onde o painel começa, e vice-versa
       const d = destinoU(), h = caixa.h * d.scale;
-      raiz.style.setProperty('--poste-h', `${h}px`);
-      raiz.style.setProperty('--poste-cy', `${caixa.t + caixa.h / 2 + d.y}px`);
-      raiz.style.setProperty('--poste-w', `${h * 238 / 620}px`);
+      gravar('--poste-h', h); gravar('--poste-cy', caixa.t + caixa.h / 2 + d.y); gravar('--poste-w', h * 238 / 620);
     }
   };
   posicionarPoste();
   ScrollTrigger.addEventListener('refreshInit', posicionarPoste);
+  ScrollTrigger.addEventListener('refresh', posicionarPoste);   // de novo depois do recálculo, com tudo no lugar
 
   // da capa em diante, quem manda é a rolagem
   const rolo = gsap.timeline({ defaults: { ease: 'none' } });
