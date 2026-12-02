@@ -103,6 +103,15 @@
 @media (min-width: 900px) {
   .anima .lateral { top: var(--topo-h); right: 0; bottom: 0; width: min(40%, 36rem); padding: var(--s-5) var(--margem) var(--s-6) var(--s-4); display: flex; flex-direction: column; justify-content: safe center; -webkit-mask-image: linear-gradient(transparent, #000 var(--s-5)); mask-image: linear-gradient(transparent, #000 var(--s-5)); }
   .anima .lateral > * { flex: none; }
+  /* tudo cabe no mesmo quadro, sem barra de rolagem: letras e espaços acompanham a altura da tela */
+  .anima .lateral { padding-top: clamp(.75rem, 2.6vh, var(--s-5)); padding-bottom: clamp(1rem, 3.4vh, var(--s-6)); scrollbar-width: none; }
+  .anima .lateral::-webkit-scrollbar { display: none; }
+  .anima .lateral .caixa { font-size: clamp(2.25rem, 9vh, 5.25rem); }
+  .anima .lateral .sec-cab, .anima .lateral .unidade { margin-bottom: clamp(.75rem, 2.6vh, 1.5rem); }
+  .anima .lateral .ficha { padding-block: clamp(.75rem, 2.6vh, 1.5rem); gap: clamp(.6rem, 1.8vh, 1rem); }
+  .anima .lateral .ficha__nome { font-size: clamp(2rem, 6.5vh, 4rem); }
+  .anima .lateral .ficha__end { font-size: clamp(.85rem, 2.1vh, 1.0625rem); }
+  .anima .lateral .ficha__dados { font-size: clamp(.8rem, 1.9vh, .9375rem); gap: clamp(.3rem, 1vh, .5rem); }
 }
 @media (max-width: 899.98px) {
   .anima .lateral { left: 0; right: 0; bottom: 0; top: 44%; padding: var(--s-5) var(--margem) calc(var(--s-6) + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgb(5 5 5 / 0), #050505 2.5rem); }
