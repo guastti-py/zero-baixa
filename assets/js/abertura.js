@@ -287,7 +287,7 @@
 
   const role = $('[data-role]');
   const st = ScrollTrigger.create({
-    trigger: raiz, start: 'top top', end: '+=700%', pin: true, scrub: .6, animation: rolo,
+    trigger: raiz, start: 'top top', end: '+=300%', pin: true, scrub: .6, animation: rolo,
     invalidateOnRefresh: true,
     onRefresh: () => { medir(); dimensionar(); },
     onUpdate: (self) => {
