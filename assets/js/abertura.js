@@ -56,7 +56,6 @@
   gsap.registerPlugin(ScrollTrigger);
   // celular: mesmas imagens, menos trabalho por quadro (o computador fica como está)
   const celular = matchMedia('(max-width: 899.98px)').matches;
-  if (celular) ScrollTrigger.config({ ignoreMobileResize: true });   // a barra do navegador não recalcula tudo
   const W = 2752, H = 1536;
   const L = {
     chairs:  [[0,749,379,522],[596,749,353,523],[1230,749,297,517],[1750,747,425,527],[2390,748,362,524]],
@@ -184,7 +183,7 @@
     if (trocaPedida) return; trocaPedida = true;
     for (let i = 0; i < M; i++) {
       const im = new Image(); im.decoding = 'async';
-      im.onload = celular && im.decode ? () => im.decode().catch(() => {}).then(() => { tq[i] = im; }) : () => { tq[i] = im; };
+      im.onload = () => { tq[i] = im; };
       im.src = `${IMG}troca/${String(i).padStart(3, '0')}.webp`;
     }
   };
@@ -194,9 +193,7 @@
     carregarTroca();
     for (let i = 0; i < N; i++) {
       const im = new Image(); im.decoding = 'async';
-      const pronto = () => { quadros[i] = im; if (Math.abs(i - alvo.f) < 1) desenhar(true); };
-      // no celular o quadro já chega decodificado, para não decodificar no meio da rolagem
-      im.onload = celular && im.decode ? () => im.decode().catch(() => {}).then(pronto) : pronto;
+      im.onload = () => { quadros[i] = im; if (Math.abs(i - alvo.f) < 1) desenhar(true); };
       im.src = `${IMG}vortex/${String(i).padStart(3, '0')}.webp`;
     }
   };

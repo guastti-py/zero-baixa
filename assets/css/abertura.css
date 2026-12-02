@@ -114,5 +114,4 @@
 /* celular: a moldura e o fundo do estúdio viram camadas prontas; ao rolar só muda a opacidade, sem redesenhar */
 @media (max-width: 899.98px) {
   .anima .moldura, .anima .cena-u::before { will-change: opacity; }
-  .anima .mini { will-change: opacity; }
 }
