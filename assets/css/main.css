@@ -323,7 +323,14 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .manifesto__dono strong { display: block; color: var(--tinta); font-size: var(--t-media); font-weight: 760; }
 .manifesto__texto { display: grid; gap: var(--s-5); max-width: 62ch; color: var(--tinta-2); }
 .manifesto__abre { font-size: clamp(1.1rem, 1.45vw, 1.4rem); line-height: 1.32; color: var(--tinta); font-weight: 500; text-wrap: pretty; }
-.numeros { margin-top: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--linha); font-weight: 760; font-stretch: 75%; font-size: var(--t-media); line-height: 1.35; color: var(--tinta); max-width: 40ch; }
+.numeros { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); list-style: none; margin: var(--s-4) 0 0; padding: 0; }
+/* bloco elevado: a peça tem espessura embaixo e fica apoiada no ripado */
+.numeros li { display: grid; gap: .55rem; justify-items: center; text-align: center; padding: var(--s-5) var(--s-3); border-radius: 8px;
+  background: linear-gradient(#202020, #141414);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 6px 0 #050505, 0 12px 18px rgb(0 0 0 / .65); }
+.numeros strong { font-weight: 760; font-stretch: 75%; font-size: clamp(1.6rem, 2.3vw, 2.1rem); line-height: 1; color: var(--tinta); }
+.numeros span { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+@media (min-width: 900px) { .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-5); margin-right: calc(var(--s-5) - var(--margem)); } }   /* a fileira vai até perto do gramado */
 @media (min-width: 900px) {
   .manifesto__corpo { grid-template-columns: minmax(18rem, 6fr) 6fr; align-items: end; gap: clamp(2rem, 4vw, 5rem); }
 }
