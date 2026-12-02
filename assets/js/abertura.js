@@ -274,12 +274,26 @@
     }
     const topoH = document.querySelector('[data-topo]')?.offsetHeight || 68;
     const area = largo()
-      ? { x0: vw * .025, x1: vw - casas.offsetWidth - vw * .01, y0: topoH, y1: vh - vh * .03 }
+      ? { x0: vw * .025, x1: casas.offsetLeft - vw * .01, y0: topoH, y1: vh - vh * .03 }
       : { x0: vw * .03, x1: vw * .97, y0: topoH, y1: vh * .44 };
     const s = Math.min((area.x1 - area.x0) / caixa.w, (area.y1 - area.y0) / caixa.h) * (largo() ? .84 : .94);   // um pouco menor, com folga para a moldura
     return { scale: s, x: (area.x0 + area.x1) / 2 - (caixa.l + caixa.w / 2), y: (area.y0 + area.y1) / 2 - (caixa.t + caixa.h / 2) };
   };
   gsap.set(cenaU, { transformOrigin: '50% 50%' });
+
+  // o poste de barbeiro tem a altura do quadro da maquete e fica na altura dele; o painel de textos para antes do poste
+  const posicionarPoste = () => {
+    if (!largo()) return;
+    montarCaixa();
+    for (let i = 0; i < 2; i++) {                   // o tamanho do quadro depende de onde o painel começa, e vice-versa
+      const d = destinoU(), h = caixa.h * d.scale;
+      raiz.style.setProperty('--poste-h', `${h}px`);
+      raiz.style.setProperty('--poste-cy', `${caixa.t + caixa.h / 2 + d.y}px`);
+      raiz.style.setProperty('--poste-w', `${h * 238 / 620}px`);
+    }
+  };
+  posicionarPoste();
+  ScrollTrigger.addEventListener('refreshInit', posicionarPoste);
 
   // da capa em diante, quem manda é a rolagem
   const rolo = gsap.timeline({ defaults: { ease: 'none' } });
@@ -292,6 +306,7 @@
     .to({}, { duration: .06 })
     .addLabel('casas')
     .fromTo(palco, { autoAlpha: 1 }, { autoAlpha: 0, duration: .01, immediateRender: false }, 'casas')
+    .fromTo($('[data-fundo-casas]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .01, immediateRender: false }, 'casas')
     .fromTo(cenaU, { scale: 1, x: 0, y: 0 }, {
       scale: () => destinoU().scale, x: () => destinoU().x, y: () => destinoU().y,
       duration: .2, ease: 'power2.inOut', immediateRender: false

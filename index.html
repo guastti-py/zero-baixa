@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css?v=20261202l">
 <link rel="stylesheet" href="assets/css/modo-family.css?v=20261129f">
-<link rel="stylesheet" href="assets/css/abertura.css?v=20261202i">
+<link rel="stylesheet" href="assets/css/abertura.css?v=20261202q">
 <script>(function(h){h.classList.add('js');
 // a abertura começa no preto: esconde a capa pronta até a animação assumir (ou desistir)
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abertura-pre');setTimeout(function(){h.classList.remove('abertura-pre')},8000)}})(document.documentElement)</script>
@@ -132,6 +132,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
         <div class="logo" data-logo aria-hidden="true"><img src="assets/img/logo-selo.png" alt="" width="697" height="146"></div>
       </div>
       <canvas class="vortex" data-vortex aria-hidden="true"></canvas>
+    </div>
+    <!-- fundo de "Duas casas": parede escura com o poste de barbeiro; as listras giram por cima da foto -->
+    <div class="fundo-casas" data-fundo-casas aria-hidden="true">
+      <img class="fundo-casas__parede" src="assets/img/abertura/fundo-casas-parede.webp" alt="" width="1983" height="793" loading="lazy" decoding="async">
+      <div class="poste" data-poste>
+        <img src="assets/img/abertura/poste.webp?v=2" alt="" width="238" height="620" loading="lazy" decoding="async">
+        <i class="fundo-casas__listras"></i>
+      </div>
     </div>
     <div class="cena-u" data-cena-u>
       <img class="mini" data-mini="araruama" src="" data-src="assets/img/abertura/miniatura-araruama.webp" alt="Maquete 3D da Zero Baixa Araruama, com a lavagem automotiva ao lado" width="1920" height="1072" decoding="async">
@@ -593,6 +601,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/main.js?v=20261201a" defer></script>
 <script src="assets/js/modo-family.js?v=20261129f" defer></script>
-<script src="assets/js/abertura.js?v=20261202i" defer></script>
+<script src="assets/js/abertura.js?v=20261202k" defer></script>
 </body>
 </html>

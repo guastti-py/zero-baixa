@@ -140,3 +140,43 @@
 @media (max-width: 899.98px) and (max-height: 740px) {
   .anima .lateral { top: 41%; }
 }
+
+/* ---------- fundo de "Duas casas": parede com o poste de barbeiro ---------- */
+.fundo-casas { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; pointer-events: none; }
+.estatica .fundo-casas { display: none; }
+/* a parede cobre a tela; o poste é uma peça à parte, do tamanho do quadro da maquete (o JS mede) */
+.fundo-casas__parede { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 50%; }
+.poste { position: absolute; right: 2.5vw; height: var(--poste-h, 50vh); top: calc(var(--poste-cy, 50vh) - var(--poste-h, 50vh) / 2); aspect-ratio: 238 / 620; }
+.poste img { position: relative; display: block; width: 100%; height: 100%; max-width: none; }
+/* luz da lâmpada (o globo fica a 45% / 14% da peça): um halo quente que esquenta a parede em volta
+   e cai mais para baixo do que para cima, como luz de verdade */
+.poste::before { content: ""; position: absolute; left: 45%; top: 14%; width: 640%; aspect-ratio: 1 / 1.2; transform: translate(-50%, -36%); pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgb(255 200 130 / .55), rgb(255 172 85 / .28) 22%, rgb(255 150 60 / .12) 48%, rgb(255 140 50 / .04) 72%, rgb(255 140 50 / 0) 100%);
+  mix-blend-mode: screen; animation: poste-luz 6s ease-in-out infinite; }
+/* brilho no próprio globo, por cima da foto */
+.poste::after { content: ""; position: absolute; left: 45%; top: 14%; width: 95%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 238 205 / .55), rgb(255 214 150 / .22) 55%, rgb(255 200 120 / 0) 100%);
+  mix-blend-mode: screen; }
+@keyframes poste-luz { 50% { opacity: .86; } }
+@media (prefers-reduced-motion: reduce) { .poste::before { animation: none; } }
+/* o vidro do poste (x 1805–1897, y 223–470 na foto: cobre também a borda do vidro, onde as listras da foto apareciam): listras vermelho, branco e azul subindo sem parar */
+.fundo-casas__listras { position: absolute; left: 25.21%; width: 38.66%; top: 35.97%; height: 39.84%; overflow: hidden; border-radius: 2px; container-type: size; }
+/* as listras (o padrão se repete a cada 220% da largura do vidro, então a subida não tem emenda) */
+.fundo-casas__listras::before { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(-45deg, #c4202b 0 12.5%, #ecebe6 0 25%, #1f3c9c 0 37.5%, #ecebe6 0 50%, #c4202b 0 62.5%, #ecebe6 0 75%, #1f3c9c 0 87.5%, #ecebe6 0);
+  background-size: 220cqw 220cqw; animation: poste-gira 3.2s linear infinite; }
+/* volume do cilindro de vidro: bordas escuras e um brilho à esquerda */
+.fundo-casas__listras::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / .5), rgb(0 0 0 / 0) 16%, rgb(255 255 255 / .28) 28%, rgb(255 255 255 / 0) 44%, rgb(0 0 0 / 0) 66%, rgb(0 0 0 / .55)); }
+@keyframes poste-gira { to { background-position: 0 -220cqw; } }
+@media (prefers-reduced-motion: reduce) { .fundo-casas__listras::before { animation: none; } }
+@media (min-width: 900px) {
+  /* o painel de textos para antes do poste */
+  .anima .lateral { right: calc(var(--poste-w, 20vh) + 4vw); width: min(38%, 34rem); }
+}
+@media (max-width: 899.98px) {
+  /* celular: aparece só a parede escura (o poste ficaria atrás da maquete) */
+  .fundo-casas__parede { object-position: 0 50%; }
+  .poste { display: none; }
+}
