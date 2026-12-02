@@ -469,6 +469,12 @@
   };
   $$('[data-time]').forEach(montarFaixa);
 
+  /* ---------- Club ZB: o cartão entra quando a seção aparece e sai quando ela some (volta a entrar ao voltar) ---------- */
+  const cartao = $('[data-cartao]');
+  if (cartao && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => cartao.classList.toggle('is-dentro', e.isIntersecting), { threshold: 0.2 }).observe(cartao.closest('section') || cartao);
+  } else if (cartao) cartao.classList.add('is-dentro');
+
   /* ---------- mapas já carregados (o navegador só baixa quando o mapa chega perto da tela) ---------- */
   $$('[data-mapa]').forEach((box) => {
     const f = document.createElement('iframe');
