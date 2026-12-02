@@ -162,15 +162,16 @@
 @keyframes poste-luz { 50% { opacity: .86; } }
 @media (prefers-reduced-motion: reduce) { .poste::before { animation: none; } }
 /* o vidro do poste (x 1805–1897, y 223–470 na foto: cobre também a borda do vidro, onde as listras da foto apareciam): listras vermelho, branco e azul subindo sem parar */
-.fundo-casas__listras { position: absolute; left: 25.21%; width: 38.66%; top: 35.97%; height: 39.84%; overflow: hidden; border-radius: 2px; container-type: size; }
-/* as listras (o padrão se repete a cada 220% da largura do vidro, então a subida não tem emenda) */
-.fundo-casas__listras::before { content: ""; position: absolute; inset: 0;
+.fundo-casas__listras { position: absolute; left: 25.21%; width: 38.66%; top: 35.97%; height: 39.84%; overflow: hidden; border-radius: 2px; }
+/* as listras: um quadro de --tile px (2,2× a largura do vidro, medido pelo JS) que sobe um quadro inteiro por volta,
+   então não há emenda; anda por transform, que o celular desenha sem esforço */
+.fundo-casas__listras::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + var(--tile, 80px));
   background-image: linear-gradient(-45deg, #c4202b 0 12.5%, #ecebe6 0 25%, #1f3c9c 0 37.5%, #ecebe6 0 50%, #c4202b 0 62.5%, #ecebe6 0 75%, #1f3c9c 0 87.5%, #ecebe6 0);
-  background-size: 220cqw 220cqw; animation: poste-gira 3.2s linear infinite; }
+  background-size: var(--tile, 80px) var(--tile, 80px); will-change: transform; animation: poste-gira 4s linear infinite; }
 /* volume do cilindro de vidro: bordas escuras e um brilho à esquerda */
 .fundo-casas__listras::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgb(0 0 0 / .5), rgb(0 0 0 / 0) 16%, rgb(255 255 255 / .28) 28%, rgb(255 255 255 / 0) 44%, rgb(0 0 0 / 0) 66%, rgb(0 0 0 / .55)); }
-@keyframes poste-gira { to { background-position: 0 -220cqw; } }
+@keyframes poste-gira { from { transform: translateY(0); } to { transform: translateY(calc(-1 * var(--tile, 80px))); } }
 @media (prefers-reduced-motion: reduce) { .fundo-casas__listras::before { animation: none; } }
 @media (min-width: 900px) {
   /* o painel de textos para antes do poste */
