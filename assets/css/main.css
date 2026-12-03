@@ -477,20 +477,31 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
   @media (hover: hover) and (pointer: fine) { .time__seta:hover { background: var(--tinta); color: #000; } }
 }
 @media (prefers-reduced-motion: reduce) { .equipe__painel { animation: none; } }
-/* desktop: Os Brabos inteiro num quadro só (título, abas, fotos e nomes), as fotos crescem e encolhem com a altura da tela */
+/* desktop: Os Brabos inteiro num quadro só. Título, abas e setas numa linha;
+   as fotos ocupam o resto da altura e o nome entra por cima da foto */
 @media (min-width: 900px) {
-  .equipe { min-height: calc(100svh - var(--topo-h)); padding-block: clamp(1.25rem, 4vh, var(--sec)); display: flex; flex-direction: column; justify-content: center; }
-  .equipe .sec-cab { grid-template-columns: auto 1fr; align-items: end; column-gap: var(--s-7); margin-bottom: var(--s-4); }
-  .equipe .sec-cab__lead { justify-self: end; text-align: right; }
-  .equipe__abas { margin-bottom: var(--s-4); }
-  /* as setas sobem para a linha das abas, à direita */
-  .equipe__painel { position: relative; }
-  .equipe .time__ctrl { position: absolute; left: 0; right: 0; top: calc(-3.75rem - var(--s-4)); padding-top: 0; justify-content: flex-end; pointer-events: none; }
-  .equipe .time__ctrl > * { pointer-events: auto; }
-  .equipe .time__cont { margin-left: 0; margin-right: var(--s-2); }
-  .equipe .time { --foto-h: clamp(10rem, calc(100svh - var(--topo-h) - 23rem), 24rem); grid-auto-columns: calc(var(--foto-h) * .75); padding-bottom: var(--s-2); }
-  .equipe .pessoa h3 { margin-top: var(--s-2); font-size: clamp(1.1rem, calc(var(--foto-h, 16rem) * .1), 1.5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* nome numa linha só */
-  .equipe .pessoa__link { min-height: 2.25rem; }
+  .equipe { --borda: max(0px, (100vw - var(--max)) / 2);
+    min-height: calc(100svh - var(--topo-h)); padding-block: clamp(1.25rem, 4vh, var(--sec));
+    display: grid; grid-template-columns: max-content 1fr; align-content: center; align-items: end; column-gap: var(--s-5); }
+  .equipe__in { display: contents; }
+  .equipe .sec-cab { margin: 0; max-width: none; padding: 0 0 0 calc(var(--borda) + var(--margem)); }
+  .equipe .sec-cab__lead { display: none; }
+  .equipe .sec-cab .caixa { font-size: clamp(2.5rem, 7vh, 4.5rem); }
+  .equipe__topo { max-width: none; margin: 0; padding: 0; }
+  .equipe__abas { margin-bottom: 0; }
+  .equipe__painel { grid-column: 1 / -1; position: relative; margin-top: var(--s-4); }
+  /* setas e contador na linha do título, à direita */
+  .equipe .time__ctrl { position: absolute; right: calc(var(--borda) + var(--margem)); bottom: calc(100% + var(--s-4)); padding: 0; }
+  .equipe .time__cont { margin-left: var(--s-2); order: 3; }
+  .equipe .time { --foto-h: clamp(15rem, calc(100svh - var(--topo-h) - 13rem), 36rem); grid-auto-columns: calc(var(--foto-h) * .75);
+    padding-inline: calc(var(--borda) + var(--margem) * .45); scroll-padding-inline: calc(var(--borda) + var(--margem) * .45); padding-bottom: var(--s-2); }   /* começa um pouco antes do título */
+  /* o nome, o cargo e o link ficam dentro da foto, sobre um degradê escuro */
+  .equipe .pessoa { position: relative; gap: 0; border-radius: 4px; overflow: hidden; }
+  .equipe .pessoa img { height: var(--foto-h); width: 100%; }
+  .equipe .pessoa::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .88)); pointer-events: none; }
+  .equipe .pessoa h3 { position: absolute; left: var(--s-4); right: var(--s-4); bottom: 4.1rem; margin: 0; font-size: 1.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .equipe .pessoa__casa { position: absolute; left: var(--s-4); bottom: 2.85rem; color: #d2d2cc; }
+  .equipe .pessoa__link { position: absolute; left: var(--s-4); bottom: .35rem; }
 }
 
 /* ============ 7 · serviços ============ */
