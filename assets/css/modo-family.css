@@ -199,18 +199,20 @@ body[data-modo="family"] .equipe {
   body[data-modo="family"] .equipe .time__ctrl { display: none; }
 }
 /* nuvens que saem do céu e passam por cima das seções vizinhas (em cima e embaixo), andando com o céu.
-   A faixa (1472 x 352) se repete sem emenda; fica atrás do texto e das fotos, mas na frente das outras seções */
-body[data-modo="family"] .equipe { position: relative; z-index: 2; --nh: clamp(8.5rem, 15vw, 14rem); }
+   Cada faixa (1400 x 352) tem uma nuvem só e ocupa meia tela: aparecem duas nuvens por vez (no celular, uma).
+   Ficam atrás do texto e das fotos, mas na frente das outras seções */
+body[data-modo="family"] .equipe { position: relative; z-index: 2; --tile: 50vw; --nh: calc(var(--tile) * .2514); }
+@media (max-width: 699px) { body[data-modo="family"] .equipe { --tile: 100vw; } }
 body[data-modo="family"] .equipe::before,
 body[data-modo="family"] .equipe::after {
   content: ""; position: absolute; left: 0; right: 0; z-index: -1; height: var(--nh); pointer-events: none;
-  background-repeat: repeat-x; background-size: auto 100%;
+  background-repeat: repeat-x; background-size: var(--tile) 100%;
   filter: drop-shadow(0 .4rem .6rem rgb(40 90 140 / .18));
-  animation: nuvens-andam 50s linear infinite;
+  animation: nuvens-andam 45s linear infinite;
 }
-/* em cima: uma nuvem só a cada faixa larga (2944 x 352), para não encher a divisa */
-body[data-modo="family"] .equipe::before { top: calc(var(--nh) * -.42); background-image: url("../img/family-nuvens-cima.webp"); background-position: 0 100%; animation-name: nuvens-andam-cima; animation-duration: 100s; }
-@keyframes nuvens-andam-cima { to { background-position-x: calc(var(--nh) * -8.364); } }
-body[data-modo="family"] .equipe::after { bottom: calc(var(--nh) * -.42); background-image: url("../img/family-nuvens-baixo.webp"); background-position: 0 0; animation-duration: 62s; }
-@keyframes nuvens-andam { to { background-position-x: calc(var(--nh) * -4.182); } }
+body[data-modo="family"] .equipe::before { top: calc(var(--nh) * -.42); background-image: url("../img/family-nuvens-cima.webp"); background-position: 0 100%; }
+/* embaixo: desencontrada da de cima e um pouco mais devagar */
+body[data-modo="family"] .equipe::after { bottom: calc(var(--nh) * -.42); background-image: url("../img/family-nuvens-baixo.webp"); background-position: calc(var(--tile) / 2) 0; animation-name: nuvens-andam-baixo; animation-duration: 55s; }
+@keyframes nuvens-andam { from { background-position-x: 0; } to { background-position-x: calc(var(--tile) * -1); } }
+@keyframes nuvens-andam-baixo { from { background-position-x: calc(var(--tile) / 2); } to { background-position-x: calc(var(--tile) / -2); } }
 @media (prefers-reduced-motion: reduce) { body[data-modo="family"] .equipe::before, body[data-modo="family"] .equipe::after { animation: none; } }
