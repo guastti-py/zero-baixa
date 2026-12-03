@@ -477,6 +477,21 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
   @media (hover: hover) and (pointer: fine) { .time__seta:hover { background: var(--tinta); color: #000; } }
 }
 @media (prefers-reduced-motion: reduce) { .equipe__painel { animation: none; } }
+/* desktop: Os Brabos inteiro num quadro só (título, abas, fotos e nomes), as fotos crescem e encolhem com a altura da tela */
+@media (min-width: 900px) {
+  .equipe { min-height: calc(100svh - var(--topo-h)); padding-block: clamp(1.25rem, 4vh, var(--sec)); display: flex; flex-direction: column; justify-content: center; }
+  .equipe .sec-cab { grid-template-columns: auto 1fr; align-items: end; column-gap: var(--s-7); margin-bottom: var(--s-4); }
+  .equipe .sec-cab__lead { justify-self: end; text-align: right; }
+  .equipe__abas { margin-bottom: var(--s-4); }
+  /* as setas sobem para a linha das abas, à direita */
+  .equipe__painel { position: relative; }
+  .equipe .time__ctrl { position: absolute; left: 0; right: 0; top: calc(-3.75rem - var(--s-4)); padding-top: 0; justify-content: flex-end; pointer-events: none; }
+  .equipe .time__ctrl > * { pointer-events: auto; }
+  .equipe .time__cont { margin-left: 0; margin-right: var(--s-2); }
+  .equipe .time { --foto-h: clamp(10rem, calc(100svh - var(--topo-h) - 23rem), 24rem); grid-auto-columns: calc(var(--foto-h) * .75); padding-bottom: var(--s-2); }
+  .equipe .pessoa h3 { margin-top: var(--s-2); font-size: clamp(1.1rem, calc(var(--foto-h, 16rem) * .1), 1.5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* nome numa linha só */
+  .equipe .pessoa__link { min-height: 2.25rem; }
+}
 
 /* ============ 7 · serviços ============ */
 .servicos { background-color: #b8b9b3; color: var(--grafite); padding-block: var(--sec);
