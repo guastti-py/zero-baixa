@@ -198,3 +198,17 @@ body[data-modo="family"] .equipe {
   body[data-modo="family"] .equipe .pessoa img { height: auto; aspect-ratio: 3 / 4; max-height: calc(100svh - var(--topo-h) - 12rem); }
   body[data-modo="family"] .equipe .time__ctrl { display: none; }
 }
+/* nuvens que saem do céu e passam por cima das seções vizinhas (em cima e embaixo), andando com o céu.
+   A faixa (1472 x 352) se repete sem emenda; fica atrás do texto e das fotos, mas na frente das outras seções */
+body[data-modo="family"] .equipe { position: relative; z-index: 2; --nh: clamp(8.5rem, 15vw, 14rem); }
+body[data-modo="family"] .equipe::before,
+body[data-modo="family"] .equipe::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: -1; height: var(--nh); pointer-events: none;
+  background-repeat: repeat-x; background-size: auto 100%;
+  filter: drop-shadow(0 .4rem .6rem rgb(40 90 140 / .18));
+  animation: nuvens-andam 50s linear infinite;
+}
+body[data-modo="family"] .equipe::before { top: calc(var(--nh) * -.42); background-image: url("../img/family-nuvens-cima.webp"); background-position: 0 100%; }
+body[data-modo="family"] .equipe::after { bottom: calc(var(--nh) * -.42); background-image: url("../img/family-nuvens-baixo.webp"); background-position: 0 0; animation-duration: 62s; }
+@keyframes nuvens-andam { to { background-position-x: calc(var(--nh) * -4.182); } }
+@media (prefers-reduced-motion: reduce) { body[data-modo="family"] .equipe::before, body[data-modo="family"] .equipe::after { animation: none; } }
