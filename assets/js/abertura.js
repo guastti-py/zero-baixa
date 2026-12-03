@@ -316,8 +316,9 @@
   // da capa em diante, quem manda é a rolagem
   const rolo = gsap.timeline({ defaults: { ease: 'none' } });
   rolo.addLabel('zoom', .08)
-    // o título sai devagar, ao longo de um bom trecho da rolagem: perto do topo ele não pisca com pequenas tremidas
-    .fromTo([$('[data-titulo]'), $('[data-veu]')], { opacity: 1 }, { opacity: 0, duration: .12, ease: 'power1.in', immediateRender: false }, 'zoom-=.06')
+    // o título fica na tela nos primeiros toques da rolagem e só sai junto com o zoom no espelho,
+    // quando a imagem já está se mexendo (antes ele apagava com a casa parada e parecia sumir sozinho)
+    .fromTo([$('[data-titulo]'), $('[data-veu]')], { opacity: 1 }, { opacity: 0, duration: .12, ease: 'power1.in', immediateRender: false }, 'zoom+=.07')
     .fromTo(cam, { z: 0 }, { z: 1, duration: .3, ease: 'power2.in', onUpdate: aplicar, immediateRender: false }, 'zoom+=.02')
     .fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: .015, immediateRender: false }, 'zoom+=.315')
     .fromTo(alvo, { f: 0 }, { f: N - 1, duration: .55, ease: 'none', onUpdate: () => desenhar(), immediateRender: false }, 'zoom+=.33')
