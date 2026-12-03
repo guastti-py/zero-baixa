@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261203i">
+<link rel="stylesheet" href="assets/css/main.css?v=20261203j">
 <link rel="stylesheet" href="assets/css/modo-family.css?v=20261129f">
 <link rel="stylesheet" href="assets/css/abertura.css?v=20261202z">
 <script>(function(h){h.classList.add('js');
@@ -203,7 +203,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
 </section>
 
 <!-- 1b · CAPA da Family (só no modo Family) -->
-<section class="hero hero--duo" id="inicio-family" aria-labelledby="hero-titulo" data-hero-duo data-cena="barbearia" data-capa data-so-family hidden>
+<!-- 1c · CAPA nova da Family (arte em 3D com a logo) -->
+<section class="capa-family" id="capa-family" data-capa data-so-family hidden aria-labelledby="capa-family-titulo">
+  <h1 class="visually-hidden" id="capa-family-titulo">Zero Baixa Family: os pequenos cortam aqui</h1>
+  <img class="capa-family__img" src="assets/img/capa-family-1920.webp?v=3" srcset="assets/img/capa-family-800.webp?v=3 800w, assets/img/capa-family-1280.webp?v=3 1280w, assets/img/capa-family-1920.webp?v=3 1920w" sizes="100vw" width="1920" height="1072" alt="Logo da Zero Baixa Family sobre amarelo e o salão por dentro: espelhos iluminados entre painéis coloridos, dois carrinhos esportivos brancos como cadeira de corte e cadeiras cor-de-rosa" fetchpriority="high" decoding="async">
+</section>
+<!-- a capa antiga da Family fica guardada, fora da página -->
+<section class="hero hero--duo" id="inicio-family" aria-labelledby="hero-titulo" data-hero-duo data-cena="barbearia" hidden>
   <div class="hero__ripado" aria-hidden="true"></div>
   <div class="hero__amarelo" aria-hidden="true"></div>
   <figure class="hero__foto">

@@ -845,3 +845,10 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 @media (prefers-reduced-motion: reduce) {
   .hero__amarelo, .hero__img--family, .cena, .cena[aria-hidden="true"] { transition: none; }
 }
+
+/* ============ capa nova da Family: a arte inteira, a logo à esquerda e o arco-íris à direita ============ */
+.capa-family { position: relative; background: #fcc918; padding-top: var(--topo-h); }
+.capa-family[hidden] { display: none; }
+.capa-family__img { display: block; width: 100%; height: calc(100svh - var(--topo-h)); max-width: none; object-fit: cover; object-position: 50% 50%; }
+/* celular em pé: a arte é larga, então mostra o lado da logo */
+@media (max-aspect-ratio: 1/1) { .capa-family__img { height: auto; aspect-ratio: 4 / 5; object-position: 6% 50%; } }
