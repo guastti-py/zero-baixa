@@ -33,6 +33,8 @@
     if (kids) kids.open = fam;
     if (meta) meta.content = fam ? '#fecc16' : '#0e0e0e';
     document.title = fam ? 'Zero Baixa Family — Vila Capri, Araruama' : 'Zero Baixa Barbearia — Cabo Frio e Araruama';
+    // equipe: a Family só tem a aba Araruama
+    if (fam) { const ar = $('[data-equipe-aba="araruama"]'); if (ar && ar.getAttribute('aria-selected') !== 'true') ar.click(); }
     // a capa acompanha (o clique na aba também encerra a troca automática)
     const aba = $(`[data-cena-btn="${modo}"]`);
     if (aba && aba.getAttribute('aria-selected') !== 'true') aba.click();

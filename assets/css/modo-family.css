@@ -143,7 +143,7 @@ body[data-modo="family"] .status[data-estado="fechado"] { color: #8f2a14; }
 body[data-modo="family"] .persiana i { background: var(--kids); }
 
 /* serviços: só a categoria Kids (as outras têm data-so-barbearia), já aberta */
-body[data-modo="family"] .servicos__nota { display: none; }
+body[data-modo="family"] .servicos__nota:not(.servicos__nota--family) { display: none; }
 
 /* rodapé e barra do celular */
 body[data-modo="family"] .rodape__redes a { border-color: rgba(0,0,0,.3); }
@@ -170,3 +170,14 @@ body[data-modo="family"] .hero__foto::after { background: linear-gradient(to top
 body[data-modo="family"] .equipe__abas { border-color: #111; }
 body[data-modo="family"] .equipe__aba { color: #111; }
 body[data-modo="family"] .equipe__aba[aria-selected="true"] { background: #111; color: var(--kids); }
+/* na Family só existe Araruama (Cabo Frio sai da equipe) */
+body[data-modo="family"] .equipe__abas { grid-template-columns: 1fr; }
+body[data-modo="family"] [data-equipe-aba="cabo-frio"] { display: none; }
+/* com uma casa só, a aba não precisa aparecer */
+body[data-modo="family"] .equipe__topo { display: none; }
+/* nomes por cima da foto: sempre claros, sobre o degradê escuro */
+@media (min-width: 900px) {
+  body[data-modo="family"] .equipe .pessoa h3, body[data-modo="family"] .equipe .pessoa__link { color: #fff; }
+  body[data-modo="family"] .equipe .pessoa__casa { color: #d2d2cc; }
+  body[data-modo="family"] .equipe .pessoa__link { text-decoration-color: rgb(255 255 255 / .5); }
+}

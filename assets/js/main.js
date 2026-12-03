@@ -406,7 +406,7 @@
     const cont = $('[data-time-cont]', ctrl);
     const PASSO = 3500;
     // fotos na ordem em que aparecem na faixa
-    const fotos = () => $$('.pessoa', time).sort((a, b) => a.offsetLeft - b.offsetLeft);
+    const fotos = () => $$('.pessoa', time).filter((f) => !f.hidden).sort((a, b) => a.offsetLeft - b.offsetLeft);   // só quem aparece no modo atual
     const recuo = () => parseFloat(getComputedStyle(time).scrollPaddingLeft) || 0;
     const atual = () => {
       const l = time.scrollLeft + recuo();
@@ -418,6 +418,8 @@
       return melhor;
     };
     const contar = () => { cont.textContent = `${atual() + 1} / ${fotos().length}`; };
+    // trocar Barbearia ⇄ Family mostra ou esconde barbeiros: o contador acompanha
+    new MutationObserver(contar).observe(time, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
     let anim = 0;
     // rolagem própria: a rolagem suave do navegador briga com o scroll-snap
     const rolarPara = (alvo) => {

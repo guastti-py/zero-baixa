@@ -847,8 +847,14 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 }
 
 /* ============ capa nova da Family: a arte inteira, a logo à esquerda e o arco-íris à direita ============ */
-.capa-family { position: relative; background: #fcc918; padding-top: var(--topo-h); }
+.capa-family { position: relative; background: #fcc918;   /* a faixa do topo, atrás do menu, fica amarela como no resto do modo Family */ padding-top: var(--topo-h); }
 .capa-family[hidden] { display: none; }
 .capa-family__img { display: block; width: 100%; height: calc(100svh - var(--topo-h)); max-width: none; object-fit: cover; object-position: 50% 50%; }
-/* celular em pé: a arte é larga, então mostra o lado da logo */
-@media (max-aspect-ratio: 1/1) { .capa-family__img { height: auto; aspect-ratio: 4 / 5; object-position: 6% 50%; } }
+/* celular em pé: a arte é larga, então mostra o miolo do salão, com os dois carrinhos */
+@media (max-aspect-ratio: 1/1) { .capa-family__img { height: auto; aspect-ratio: 4 / 5; object-position: 52% 50%; } }
+/* os textos da Family por cima da capa, no canto de baixo à esquerda, sobre um degradê escuro */
+.capa-family::after { content: ""; position: absolute; inset: var(--topo-h) 0 0; background: linear-gradient(to top, rgb(0 0 0 / .72), rgb(0 0 0 / 0) 55%), linear-gradient(to right, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 50%); pointer-events: none; }
+.capa-family__texto { position: absolute; z-index: 1; left: max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)); right: var(--margem); bottom: clamp(1.5rem, 7vh, 4.5rem); color: #fff; }
+.capa-family .caixa__p { color: var(--kids); }
+.capa-family__sub { margin-top: var(--s-4); max-width: 36ch; font-size: var(--t-media); line-height: 1.4; color: #f2f2ee; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.capa-family .cena__link { margin-top: var(--s-4); color: #fff; border-bottom-color: #fff; }
