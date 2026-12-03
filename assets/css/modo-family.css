@@ -181,3 +181,20 @@ body[data-modo="family"] .equipe__topo { display: none; }
   body[data-modo="family"] .equipe .pessoa__casa { color: #d2d2cc; }
   body[data-modo="family"] .equipe .pessoa__link { text-decoration-color: rgb(255 255 255 / .5); }
 }
+
+/* Nossa turma: céu azul com as nuvens passando devagar (a faixa de céu tem 1472 px e se repete sem emenda) */
+body[data-modo="family"] .equipe {
+  background-color: #8cc8f0;
+  background-image: url("../img/family-ceu.webp");
+  background-size: 1472px auto; background-repeat: repeat-x; background-position: 0 50%;
+  animation: ceu-anda 80s linear infinite;
+}
+@keyframes ceu-anda { to { background-position: -1472px 50%; } }
+@media (prefers-reduced-motion: reduce) { body[data-modo="family"] .equipe { animation: none; } }
+/* computador: os cinco tios lado a lado, inteiros na tela, sem barra de rolagem nem setas */
+@media (min-width: 900px) {
+  body[data-modo="family"] .equipe .time { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-columns: auto;
+    overflow: visible; scrollbar-width: none; max-width: var(--max); margin-inline: auto; }
+  body[data-modo="family"] .equipe .pessoa img { height: auto; aspect-ratio: 3 / 4; max-height: calc(100svh - var(--topo-h) - 12rem); }
+  body[data-modo="family"] .equipe .time__ctrl { display: none; }
+}
