@@ -186,10 +186,10 @@ body[data-modo="family"] .equipe__topo { display: none; }
 body[data-modo="family"] .equipe {
   background-color: #8cc8f0;
   background-image: url("../img/family-ceu.webp");
-  background-size: 1472px auto; background-repeat: repeat-x; background-position: 0 50%;
+  background-size: 1472px auto; background-repeat: repeat-x; background-position: 0 0;   /* o topo da imagem não tem nuvem cortada */
   animation: ceu-anda 80s linear infinite;
 }
-@keyframes ceu-anda { to { background-position: -1472px 50%; } }
+@keyframes ceu-anda { to { background-position: -1472px 0; } }
 @media (prefers-reduced-motion: reduce) { body[data-modo="family"] .equipe { animation: none; } }
 /* computador: os cinco tios lado a lado, inteiros na tela, sem barra de rolagem nem setas */
 @media (min-width: 900px) {
