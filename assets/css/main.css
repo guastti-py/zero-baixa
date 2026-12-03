@@ -684,7 +684,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .rodape__casas a { text-decoration-color: rgba(255,255,255,.35); }
 /* celular: o rodapé é alto e estreito; usa um recorte em pé da parede, com as faixas de luz bem à mostra */
 @media (max-width: 899.98px) {
-  .rodape { background: linear-gradient(#0b0b0b 0, rgb(11 11 11 / 0) 35%, rgb(8 8 8 / .25) 75%, rgb(8 8 8 / .55)), #0b0b0b url("../img/fundo-rodape-celular.webp") 50% 100% / 100% auto no-repeat; }   /* a parede encostada embaixo: as faixas de luz caem atrás dos endereços e da assinatura */
+  .rodape { background: linear-gradient(rgb(8 8 8 / .15), rgb(8 8 8 / .35) 70%, rgb(8 8 8 / .55)), #0b0b0b url("../img/fundo-rodape-celular.webp") 30% 0 / cover no-repeat; }   /* a parede cobre o rodapé inteiro, com as faixas de luz por trás de tudo */
 }
 @media (min-width: 900px) { .rodape__casas { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); gap: var(--s-7); } }
 @media (min-width: 900px) {
