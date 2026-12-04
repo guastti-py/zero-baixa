@@ -224,7 +224,7 @@ body[data-modo="family"] .equipe::after { bottom: calc(var(--nh) * -.42); backgr
   position: relative; z-index: 1; display: grid; gap: var(--s-4); justify-items: start;
   margin: calc(var(--s-7) * -1) var(--margem) var(--sec); padding: var(--s-6) var(--s-5);
   border-radius: calc(var(--raio) * 1.5); background: rgb(255 248 236 / .96);
-  box-shadow: 0 1.25rem 3rem rgb(120 60 90 / .22);
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / .18);
 }
 .fdia__tag { padding: .5em 1em; border-radius: var(--pill); background: #f4a7c3; color: #111; font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
 .fdia__lead { font-size: var(--t-media); line-height: 1.45; font-weight: 600; max-width: 36ch; }
