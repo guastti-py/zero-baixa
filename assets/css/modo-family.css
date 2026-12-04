@@ -290,3 +290,5 @@ body[data-modo="family"] .servicos .cat > summary:focus-visible { outline-color:
 @media (min-width: 900px) { .fcuidado__texto { padding: var(--s-7) var(--s-6); } }
 body[data-modo="family"] .fcuidado .caixa__p,
 body[data-modo="family"] .fdia .caixa__p { background: none; color: #111; padding-inline: 0; margin-right: .12em; }
+/* Serviços: a mesma tarja bege clarinho da capa, com letra escura */
+body[data-modo="family"] .servicos .caixa__p { background: #f3e7d3; color: #111; }
