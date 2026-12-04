@@ -234,6 +234,22 @@ body[data-modo="family"] .equipe::after { bottom: calc(var(--nh) * -.42); backgr
 @keyframes nuvens-andam-baixo { from { background-position-x: calc(var(--tile) / 2); } to { background-position-x: calc(var(--tile) / -2); } }
 @media (prefers-reduced-motion: reduce) { body[data-modo="family"] .equipe::before, body[data-modo="family"] .equipe::after { animation: none; } }
 
+/* balões coloridos subindo no céu da Nossa turma: atrás das fotos e das nuvens das divisas, presos dentro da seção (não invadem as vizinhas) */
+.baloes { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; container-type: size; }
+.baloes[hidden] { display: none; }
+.baloes i { position: absolute; left: var(--x); top: 100%; width: var(--s); aspect-ratio: var(--ar); animation: balao-sobe var(--t) linear var(--d) infinite; }
+/* o balão (foto recortada, com o barbante) balança de leve enquanto sobe, preso pelo nozinho */
+.baloes i::before { content: ""; position: absolute; inset: 0; background: 50% 0 / contain no-repeat; transform-origin: 50% 40%; animation: balao-balanca var(--b) ease-in-out infinite alternate; }
+.baloes .b-vermelho::before { background-image: url("../img/baloes/balao-vermelho.webp"); }
+.baloes .b-amarelo::before { background-image: url("../img/baloes/balao-amarelo.webp"); }
+.baloes .b-verde::before { background-image: url("../img/baloes/balao-verde.webp"); }
+.baloes .b-ciano::before { background-image: url("../img/baloes/balao-ciano.webp"); }
+.baloes .b-azul::before { background-image: url("../img/baloes/balao-azul.webp"); }
+.baloes .b-roxo::before { background-image: url("../img/baloes/balao-roxo.webp"); }
+@keyframes balao-sobe { from { transform: translateY(0); } to { transform: translateY(calc(-100cqh - 110%)); } }
+@keyframes balao-balanca { from { rotate: -6deg; translate: -.3rem 0; } to { rotate: 6deg; translate: .3rem 0; } }
+@media (prefers-reduced-motion: reduce) { .baloes { display: none; } }
+
 /* O dia de beleza dela: o salão rosa de fundo e o texto num cartão creme */
 .fdia { position: relative; isolation: isolate; overflow: hidden; background: #f7d7e3; color: #111; }
 .fdia__fundo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 38% 50%; }
