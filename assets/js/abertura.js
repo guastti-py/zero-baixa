@@ -37,13 +37,11 @@
   });
   // a unidade escolhida em outro lugar do site (ex.: a barra de agendar) também troca a maquete
   document.addEventListener('zb:unidade', (e) => escolher(e.detail, { avisar: false }));
-  // começa na unidade que a pessoa já escolheu (link ?unidade= ou visita anterior); sem escolha, Araruama
+  // começa na unidade do link (?unidade=); sem ela, sempre na casa principal, Araruama
   const inicial = (() => {
     try {
       const q = new URLSearchParams(location.search).get('unidade');
       if (NOMES[q]) return q;
-      const salva = localStorage.getItem('zb-unidade');
-      if (NOMES[salva]) return salva;
     } catch { /* ok */ }
     return 'araruama';
   })();

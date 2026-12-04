@@ -6,6 +6,13 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // toda visita começa do topo, com a intro (o navegador não devolve a rolagem antiga ao recarregar)
+  if (!location.hash) {
+    try { history.scrollRestoration = 'manual'; } catch { /* ok */ }
+    scrollTo(0, 0);
+    addEventListener('load', () => scrollTo(0, 0), { once: true });
+  }
+
   /* ---------- dados das unidades (horários do AppBarber, nov/2026) ---------- */
   // turnos por dia da semana (0 = domingo), em minutos desde 00:00
   const h = (a, b) => [a, b];
@@ -88,12 +95,12 @@
   pintarStatus();
   setInterval(pintarStatus, 60_000);
 
-  /* ---------- unidade escolhida: URL > memória ---------- */
+  /* ---------- unidade escolhida: só pelo link (?unidade=); cada visita começa na casa principal ---------- */
   const CHAVE = 'zb-unidade';
   let unidade = null;
   try {
     const q = new URLSearchParams(location.search).get('unidade');
-    unidade = UNIDADES[q] ? q : localStorage.getItem(CHAVE);
+    unidade = UNIDADES[q] ? q : null;
     if (!UNIDADES[unidade]) unidade = null;
   } catch { /* sem storage */ }
 
@@ -103,11 +110,6 @@
     const u = UNIDADES[chave];
     if (salvar) {
       try { localStorage.setItem(CHAVE, chave); } catch { /* ok */ }
-      try {
-        const url = new URL(location.href);
-        url.searchParams.set('unidade', chave);
-        history.replaceState(null, '', url);
-      } catch { /* ok */ }
     }
     const troca = $('[data-troca]');
     if (troca) {

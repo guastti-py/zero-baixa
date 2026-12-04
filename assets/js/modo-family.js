@@ -44,7 +44,7 @@
     try { localStorage.setItem(CHAVE, modo); } catch { /* ok */ }
     try {
       const u = new URL(location.href);
-      if (modo === 'family') u.searchParams.set('modo', 'family'); else u.searchParams.delete('modo');
+      u.searchParams.delete('modo');   // não grava o modo no endereço: recarregar volta para a barbearia e a intro
       history.replaceState(null, '', u);
     } catch { /* página embutida sem histórico: a troca funciona igual */ }
   };
@@ -87,11 +87,10 @@
     window.open(AGENDA_FAMILY, '_blank', 'noopener');
   });
 
-  // modo inicial: URL > escolha salva > barbearia
+  // modo inicial: só o link ?modo=family abre na Family; toda visita normal começa na barbearia
   const q = new URLSearchParams(location.search).get('modo');
   let inicial = 'barbearia';
   if (q === 'family' || q === 'barbearia') inicial = q;
-  else { try { if (localStorage.getItem(CHAVE) === 'family') inicial = 'family'; } catch { /* ok */ } }
   body.dataset.modo = 'barbearia';
   if (inicial === 'family') {
     // quem já chega na Family não vê a capa da barbearia virando: aplica sem transição
