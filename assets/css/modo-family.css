@@ -313,7 +313,7 @@ body[data-modo="family"] .servicos .caixa__p { background: #f3e7d3; color: #111;
 }
 @media (prefers-reduced-motion: reduce) { .fonde, .fonde__fundo i { animation: none; } .fonde__fundo i { bottom: auto; top: calc(var(--x) * .8); } }
 
-.fonde__quadro { margin: 0; padding: clamp(.6rem, 1.4vw, 1rem); border-radius: calc(var(--raio) * 1.5); background: #fff; box-shadow: 0 1.5rem 3.5rem rgb(40 30 60 / .22); rotate: -1.5deg; }
+.fonde__quadro { margin: 0; padding: clamp(.6rem, 1.4vw, 1rem); border-radius: calc(var(--raio) * 1.5); background: #fff; box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .2); rotate: -1.5deg; }
 .fonde__quadro img { display: block; width: 100%; height: auto; border-radius: var(--raio); }
 .fonde__info { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-6) var(--s-5); border-radius: calc(var(--raio) * 1.5); background: #f6ecdc; box-shadow: 0 1.25rem 3rem rgb(0 0 0 / .14); }
 .fonde__tag { padding: .5em 1em; border-radius: var(--pill); background: #111; color: var(--kids); font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
