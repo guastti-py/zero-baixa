@@ -71,14 +71,14 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharIntro(); });
   }
 
+  // endereço de cada modo: a Family mora em /family/ (atualizar a página continua na Family); a Barbearia, na raiz
+  const RAIZ = new URL('.', location.href);
+  const endereco = (modo) => new URL(modo === 'family' ? 'family/' : '', RAIZ);
   const guardar = (modo) => {
     try { localStorage.setItem(CHAVE, modo); } catch { /* ok */ }
-    try {
-      const u = new URL(location.href);
-      u.searchParams.delete('modo');   // não grava o modo no endereço: recarregar volta para a barbearia e a intro
-      history.replaceState(null, '', u);
-    } catch { /* página embutida sem histórico: a troca funciona igual */ }
+    try { history.replaceState(null, '', endereco(modo)); } catch { /* página embutida sem histórico: a troca funciona igual */ }
   };
+
 
   const trocar = (modo, suave) => {
     if (body.dataset.modo === modo) return;
@@ -120,7 +120,22 @@
     window.open(AGENDA_FAMILY, '_blank', 'noopener');
   });
 
-  // modo inicial: só o link ?modo=family abre na Family; toda visita normal começa na barbearia
+  /* links internos (#servicos, #equipe...): com o <base> fixo, o navegador sairia de /family/ para a raiz.
+     Aqui eles só rolam até a seção e põem o # no endereço atual, como antes. */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    const alvo = id ? document.getElementById(id) : null;
+    if (id && !alvo) return;
+    e.preventDefault();
+    if (alvo) alvo.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' });
+    else scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' });
+    try { history.pushState(null, '', location.pathname + location.search + (id ? '#' + id : '')); } catch { /* ok */ }
+    dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+
+  // modo inicial: o endereço /family/ (que chega aqui como ?modo=family) abre na Family; toda visita normal começa na barbearia
   const q = new URLSearchParams(location.search).get('modo');
   let inicial = 'barbearia';
   if (q === 'family' || q === 'barbearia') inicial = q;
@@ -131,6 +146,7 @@
     const foto = $('.hero__img--family');
     if (foto) { foto.loading = 'eager'; foto.fetchPriority = 'high'; }
     aplicar('family');
+    try { history.replaceState(null, '', endereco('family')); } catch { /* ok */ }   // ?modo=family vira /family/
     abrirIntro();
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('sem-transicao')));
   }
