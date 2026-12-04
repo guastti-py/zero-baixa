@@ -340,3 +340,11 @@ body[data-modo="family"] .fonde .caixa__p { background: none; color: #111; paddi
   .fonde__mapa { aspect-ratio: auto; height: 100%; min-height: 16rem; }
 }
 .fonde__dados { display: grid; gap: var(--s-4); width: 100%; }
+
+/* rodapé da Family: céu azul, mais forte no meio e clareando nas bordas */
+body[data-modo="family"] .rodape {
+  background-color: #8db3e6;
+  background-image: radial-gradient(ellipse 70% 90% at 50% 50%, #4f87da 0%, #6a9be0 30%, #9dbfea 60%, #dfe9f7 100%);
+  border-top: 0;
+}
+body[data-modo="family"] .rodape { --tinta-2: #1d2433; }   /* textos secundários mais escuros, para ler bem no azul */
