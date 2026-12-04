@@ -284,3 +284,8 @@ body[data-modo="family"] .servicos .s-preco small,
 body[data-modo="family"] .servicos .s-tempo { color: rgb(17 17 17 / .72); }
 body[data-modo="family"] .servicos .cat__lista li { border-bottom-color: rgb(17 17 17 / .16); }
 body[data-modo="family"] .servicos .cat > summary:focus-visible { outline-color: #111; }
+
+/* Cuidado para toda a família: sem as tarjas no título; o texto todo num bloco bege clarinho por cima das faixas */
+.fcuidado__texto { position: relative; z-index: 1; padding: var(--s-6) var(--s-5); border-radius: calc(var(--raio) * 1.5); background: #f6ecdc; box-shadow: 0 1.25rem 3rem rgb(0 0 0 / .14); }
+@media (min-width: 900px) { .fcuidado__texto { padding: var(--s-7) var(--s-6); } }
+body[data-modo="family"] .fcuidado .caixa__p { background: none; color: #111; padding-inline: 0; margin-right: .12em; }
