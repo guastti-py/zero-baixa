@@ -390,3 +390,11 @@ body[data-modo="family"] .rodape { --tinta-2: #1d2433; }   /* textos secundário
 @media (hover: hover) { .fintro__pular:hover { opacity: 1; background: #111; color: var(--kids); } }
 .fintro__pular:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
 html.fintro-aberta { overflow: hidden; }
+
+/* títulos da Family na Grandstander (letra de traço feito à mão), a mesma da capa */
+body[data-modo="family"] .caixa,
+body[data-modo="family"] main h3,
+body[data-modo="family"] .servicos .cat__nome { font-family: "Grandstander", "Archivo", sans-serif; font-weight: 900; font-stretch: normal; letter-spacing: .01em; }
+body[data-modo="family"] .caixa { line-height: .98; }
+body[data-modo="family"] .servicos .cat__nome { white-space: nowrap; font-size: min(clamp(1.5rem, 1.2rem + 1vw, 2rem), 5.6vw); }   /* a Grandstander é mais larga: o nome cabe numa linha só no celular */
+@media (min-width: 900px) { .fcuidado .caixa { font-size: clamp(2.6rem, 4vw, 4.4rem); } }   /* "toda a família" numa linha só */

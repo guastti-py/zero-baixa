@@ -8,6 +8,12 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
+@font-face {
+  font-family: "Grandstander";
+  src: url("../fonts/grandstander-900-latin.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
 
 :root {
   /* cor */
@@ -856,6 +862,7 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 /* os textos da Family por cima da capa, no canto de baixo à esquerda, sobre um degradê escuro */
 .capa-family::after { content: ""; position: absolute; inset: var(--topo-h) 0 0; background: linear-gradient(to top, rgb(0 0 0 / .72), rgb(0 0 0 / 0) 55%), linear-gradient(to right, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 50%); pointer-events: none; }
 .capa-family__texto { position: absolute; z-index: 1; left: max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)); right: var(--margem); bottom: clamp(1.5rem, 7vh, 4.5rem); color: #fff; }
-.capa-family .caixa__p { background: #f3e7d3; color: #111; }   /* tarja bege clarinho; o amarelo não lê no bege, então a letra fica escura */
+.capa-family .caixa { font-family: "Grandstander", "Archivo", sans-serif; font-weight: 900; font-stretch: normal; letter-spacing: .02em; line-height: .98; font-size: clamp(2.4rem, 6.2vw, 5.6rem); }   /* letra de traço feito à mão, só no título da capa da Family */
+.capa-family .caixa__p { background: #f3e7d3; color: #111; padding: .1em .2em .06em; }   /* tarja bege clarinho; o amarelo não lê no bege, então a letra fica escura */
 .capa-family__sub { margin-top: var(--s-4); max-width: 36ch; font-size: var(--t-media); line-height: 1.4; color: #f2f2ee; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
 .capa-family .cena__link { margin-top: var(--s-4); color: #fff; border-bottom-color: #fff; }
