@@ -156,6 +156,7 @@
   /* vídeo de apresentação: é uma fala, então só toca quando pedem, já com som e com os controles do navegador */
   const fala = $('[data-fcuidado-video]');
   const bFala = $('[data-fcuidado-play]');
+  const capa = $('[data-fcuidado-capa]');
   if (fala && bFala) {
     bFala.addEventListener('click', () => {
       videos.forEach((o) => { o.muted = true; }); // os outros vídeos seguem, mas mudos
@@ -163,10 +164,12 @@
       fala.controls = true;
       fala.muted = false;
       bFala.hidden = true;
+      if (capa) capa.hidden = true;
       fala.play().catch(() => {});
       fala.focus();
     });
-    fala.addEventListener('ended', () => { fala.controls = false; fala.currentTime = 0; bFala.hidden = false; });
+    if (capa) capa.addEventListener('click', () => bFala.click());   // tocar em qualquer parte da capa também dá o play
+    fala.addEventListener('ended', () => { fala.controls = false; fala.currentTime = 0; bFala.hidden = false; if (capa) capa.hidden = false; });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => { if (!e.isIntersecting && !fala.paused) fala.pause(); }, { threshold: 0.2 }).observe(fala);
     }
