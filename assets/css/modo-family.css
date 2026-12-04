@@ -348,5 +348,6 @@ body[data-modo="family"] .rodape {
   border-top: 0;
 }
 body[data-modo="family"] .rodape { --tinta-2: #1d2433; }   /* textos secundários mais escuros, para ler bem no azul */
-/* o conteúdo do rodapé num bloco bege de canto arredondado, por cima do azul */
-body[data-modo="family"] .rodape__in { padding: var(--s-7) clamp(1.25rem, 4vw, 3rem); border-radius: calc(var(--raio) * 2); background: #f6ecdc; box-shadow: 0 1.25rem 3rem rgb(0 0 0 / .14); }
+/* só a assinatura da Librian.Code num bloco bege de canto arredondado, por cima do azul */
+body[data-modo="family"] .assina { max-width: max-content; margin-inline: auto; padding: .7rem 1.4rem; border-radius: 999px; background: #f6ecdc; color: #1d2433; box-shadow: 0 .75rem 2rem rgb(0 0 0 / .14); }
+body[data-modo="family"] .rodape__legal { flex-basis: 100%; }   /* deixa a assinatura sozinha na linha de baixo, no centro */
