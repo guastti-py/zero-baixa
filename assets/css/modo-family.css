@@ -269,3 +269,17 @@ body[data-modo="family"] .servicos__nota { color: #f3eef2; text-shadow: 0 1px .5
     background-size: auto, auto var(--faixa); background-position: 0 0, 54% 0;
   }
 }
+
+/* a lista de serviços nas cores da parede dos carrinhos: cada categoria é um bloco laranja, amarelo, verde ou azul */
+body[data-modo="family"] .servicos .acordeao { display: grid; gap: var(--s-3); padding: 0; background: none; box-shadow: none; color: #111; }
+body[data-modo="family"] .servicos .cat { --cor: #f39a3d; padding-inline: clamp(1rem, 3vw, 2.25rem); border: 0; border-radius: 18px; background: var(--cor); box-shadow: 0 14px 30px rgb(0 0 0 / .28); }
+body[data-modo="family"] .servicos .cat:nth-child(4n + 2 of .cat[data-so-family]) { --cor: #f4d35e; }
+body[data-modo="family"] .servicos .cat:nth-child(4n + 3 of .cat[data-so-family]) { --cor: #3fae6e; }
+body[data-modo="family"] .servicos .cat:nth-child(4n + 4 of .cat[data-so-family]) { --cor: #4aa9dc; }
+body[data-modo="family"] .servicos .cat__nome { background: #111; color: #fff; }
+body[data-modo="family"] .servicos .cat__qt,
+body[data-modo="family"] .servicos .cat__de small,
+body[data-modo="family"] .servicos .s-preco small,
+body[data-modo="family"] .servicos .s-tempo { color: rgb(17 17 17 / .72); }
+body[data-modo="family"] .servicos .cat__lista li { border-bottom-color: rgb(17 17 17 / .16); }
+body[data-modo="family"] .servicos .cat > summary:focus-visible { outline-color: #111; }
