@@ -216,3 +216,33 @@ body[data-modo="family"] .equipe::after { bottom: calc(var(--nh) * -.42); backgr
 @keyframes nuvens-andam { from { background-position-x: 0; } to { background-position-x: calc(var(--tile) * -1); } }
 @keyframes nuvens-andam-baixo { from { background-position-x: calc(var(--tile) / 2); } to { background-position-x: calc(var(--tile) / -2); } }
 @media (prefers-reduced-motion: reduce) { body[data-modo="family"] .equipe::before, body[data-modo="family"] .equipe::after { animation: none; } }
+
+/* O dia de beleza dela: o salão rosa de fundo e o texto num cartão creme */
+.fdia { position: relative; isolation: isolate; overflow: hidden; background: #f7d7e3; color: #111; }
+.fdia__fundo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 38% 50%; }
+.fdia__cartao {
+  position: relative; z-index: 1; display: grid; gap: var(--s-4); justify-items: start;
+  margin: calc(var(--s-7) * -1) var(--margem) var(--sec); padding: var(--s-6) var(--s-5);
+  border-radius: calc(var(--raio) * 1.5); background: rgb(255 248 236 / .96);
+  box-shadow: 0 1.25rem 3rem rgb(120 60 90 / .22);
+}
+.fdia__tag { padding: .5em 1em; border-radius: var(--pill); background: #f4a7c3; color: #111; font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.fdia__lead { font-size: var(--t-media); line-height: 1.45; font-weight: 600; max-width: 36ch; }
+.fdia__cartao > p:not(.fdia__lead) { font-size: var(--t-base); line-height: 1.55; max-width: 48ch; color: #3a3330; }
+.fdia__mimos { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.fdia__mimos li { padding: .45em .95em; border-radius: var(--pill); background: #fff; border: 2px solid #111; font-size: var(--t-peq); font-weight: 700; }
+.fdia__mimos li:nth-child(5n+1) { background: #bfe3a6; }
+.fdia__mimos li:nth-child(5n+2) { background: #ffd29a; }
+.fdia__mimos li:nth-child(5n+3) { background: #a9dcf7; }
+.fdia__mimos li:nth-child(5n+4) { background: #ffe58a; }
+.fdia__mimos li:nth-child(5n+5) { background: #f8b9b0; }
+.fdia .selo { border-color: #111; }
+/* computador: a foto ocupa a seção inteira e o cartão fica à direita, sobre o painel azul */
+@media (min-width: 900px) {
+  .fdia { min-height: min(100svh, 56.25vw); display: grid; align-items: center; padding: var(--sec) max(var(--margem), calc((100vw - var(--max)) / 2)); }
+  .fdia__fundo { position: absolute; inset: 0; z-index: -1; height: 100%; aspect-ratio: auto; object-position: 40% 50%; }
+  .fdia::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / 0) 45%, rgb(60 20 50 / .28)); pointer-events: none; }
+  .fdia__cartao { justify-self: end; width: min(32rem, 44%); margin: 0; padding: var(--s-7) var(--s-6); }
+}
+.fdia .caixa { font-size: clamp(2.1rem, 9vw, 3rem); }
+@media (min-width: 900px) { .fdia .caixa { font-size: clamp(2.4rem, 3.6vw, 3.6rem); } }
