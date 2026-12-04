@@ -348,3 +348,5 @@ body[data-modo="family"] .rodape {
   border-top: 0;
 }
 body[data-modo="family"] .rodape { --tinta-2: #1d2433; }   /* textos secundários mais escuros, para ler bem no azul */
+/* o conteúdo do rodapé num bloco bege de canto arredondado, por cima do azul */
+body[data-modo="family"] .rodape__in { padding: var(--s-7) clamp(1.25rem, 4vw, 3rem); border-radius: calc(var(--raio) * 2); background: #f6ecdc; box-shadow: 0 1.25rem 3rem rgb(0 0 0 / .14); }
