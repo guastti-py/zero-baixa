@@ -87,10 +87,10 @@
 .fcuidado__tag { padding: .5em 1em; border-radius: var(--pill); background: #111; color: var(--kids); font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
 .fcuidado__lead { font-size: var(--t-media); line-height: 1.45; font-weight: 600; max-width: 34ch; }
 .fcuidado__servicos { list-style: none; display: grid; gap: var(--s-4); width: 100%; }
-.fcuidado__servicos li { display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--raio); background: #111; color: #f3f3ef; }
-.fcuidado__servicos h3 { font-weight: 800; font-stretch: 80%; font-size: var(--t-media); text-transform: uppercase; letter-spacing: .02em; color: var(--kids); }
-.fcuidado__servicos p { font-size: var(--t-peq); line-height: 1.5; color: #e9e6da; }
-.fcuidado__servicos a { color: var(--kids); font-weight: 700; text-underline-offset: .2em; }
+.fcuidado__servicos li { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5); border-radius: var(--raio); background: #d9ecff; color: #1d2b45; }   /* azul-céu clarinho */
+.fcuidado__servicos h3 { font-weight: 800; font-stretch: 80%; font-size: var(--t-media); text-transform: uppercase; letter-spacing: .02em; color: #0050c0; }
+.fcuidado__servicos p { font-size: var(--t-peq); line-height: 1.5; color: #1d2b45; }
+.fcuidado__servicos a { color: #0050c0; font-weight: 700; text-underline-offset: .2em; }
 .fcuidado__fecho { font-size: var(--t-base); line-height: 1.5; max-width: 52ch; }
 .fcuidado .selo { border-color: #111; }
 @media (min-width: 700px) { .fcuidado__servicos { grid-template-columns: 1fr 1fr; } }
@@ -394,3 +394,5 @@ body[data-modo="family"] .servicos .cat__nome { font-family: "Grandstander", "Ar
 body[data-modo="family"] .caixa { line-height: .98; }
 body[data-modo="family"] .servicos .cat__nome { white-space: nowrap; font-size: min(clamp(1.5rem, 1.2rem + 1vw, 2rem), 5.6vw); }   /* a Grandstander é mais larga: o nome cabe numa linha só no celular */
 @media (min-width: 900px) { .fcuidado .caixa { font-size: clamp(2.6rem, 4vw, 4.4rem); } }   /* "toda a família" numa linha só */
+/* símbolo do autismo (fita de quebra-cabeça) no canto de cima, à direita, do bloco bege */
+.fcuidado__tea { position: absolute; top: var(--s-5); right: var(--s-5); width: clamp(3.6rem, 9vw, 5.2rem); height: auto; transform: rotate(8deg); filter: drop-shadow(0 .3rem .5rem rgb(0 0 0 / .15)); }
