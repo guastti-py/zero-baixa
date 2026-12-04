@@ -292,3 +292,51 @@ body[data-modo="family"] .fcuidado .caixa__p,
 body[data-modo="family"] .fdia .caixa__p { background: none; color: #111; padding-inline: 0; margin-right: .12em; }
 /* Serviços: a mesma tarja bege clarinho da capa, com letra escura */
 body[data-modo="family"] .servicos .caixa__p { background: #f3e7d3; color: #111; }
+
+/* ---------- Onde fica a Family: a maquete num quadro à esquerda, as informações à direita, bolhas coloridas passando no fundo ---------- */
+.fonde { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--s-7); padding: var(--sec) var(--margem); color: #111;
+  background: linear-gradient(135deg, #bfe3f7 0%, #f7d7e3 50%, #fff1bd 100%); background-size: 200% 200%; animation: fonde-ceu 18s ease-in-out infinite alternate; }
+@keyframes fonde-ceu { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.fonde__fundo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.fonde__fundo i { position: absolute; display: block; width: var(--t); aspect-ratio: 1; border-radius: 50%; background: var(--c); opacity: .55; filter: blur(2px);
+  left: var(--x); bottom: -30%; animation: fonde-bolha var(--d) linear infinite; animation-delay: var(--a); }
+.fonde__fundo i:nth-child(1) { --t: 9rem;  --c: #fecc16; --x: 6%;  --d: 22s; --a: -3s; }
+.fonde__fundo i:nth-child(2) { --t: 5rem;  --c: #f39a3d; --x: 24%; --d: 17s; --a: -11s; }
+.fonde__fundo i:nth-child(3) { --t: 12rem; --c: #4aa9dc; --x: 44%; --d: 26s; --a: -7s; }
+.fonde__fundo i:nth-child(4) { --t: 6rem;  --c: #3fae6e; --x: 63%; --d: 19s; --a: -15s; }
+.fonde__fundo i:nth-child(5) { --t: 10rem; --c: #f4a7c3; --x: 80%; --d: 24s; --a: -1s; }
+.fonde__fundo i:nth-child(6) { --t: 4rem;  --c: #fecc16; --x: 92%; --d: 15s; --a: -8s; }
+@keyframes fonde-bolha {
+  0%   { transform: translate3d(0, 0, 0) scale(.9); }
+  50%  { transform: translate3d(2.5rem, -70vh, 0) scale(1.05); }
+  100% { transform: translate3d(-1.5rem, -150vh, 0) scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) { .fonde, .fonde__fundo i { animation: none; } .fonde__fundo i { bottom: auto; top: calc(var(--x) * .8); } }
+
+.fonde__quadro { margin: 0; padding: clamp(.6rem, 1.4vw, 1rem); border-radius: calc(var(--raio) * 1.5); background: #fff; box-shadow: 0 1.5rem 3.5rem rgb(40 30 60 / .22); rotate: -1.5deg; }
+.fonde__quadro img { display: block; width: 100%; height: auto; border-radius: var(--raio); }
+.fonde__info { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-6) var(--s-5); border-radius: calc(var(--raio) * 1.5); background: #f6ecdc; box-shadow: 0 1.25rem 3rem rgb(0 0 0 / .14); }
+.fonde__tag { padding: .5em 1em; border-radius: var(--pill); background: #111; color: var(--kids); font-size: var(--t-mini); font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+body[data-modo="family"] .fonde .caixa__p { background: none; color: #111; padding-inline: 0; margin-right: .12em; }
+.fonde .caixa { font-size: clamp(2.1rem, 9vw, 3rem); }
+.fonde__end { font-size: var(--t-media); line-height: 1.4; }
+.fonde .status[data-estado="aberto"] { color: #1f7a45; }
+.fonde .status[data-estado="fechado"] { color: #b3402a; }
+.fonde__horas { font-size: var(--t-peq); }
+.fonde__horas th, .fonde__horas td { padding: .45rem .6rem; }
+.fonde__horas tr.hoje th, .fonde__horas tr.hoje td { background: #111; color: #fff; }
+.fonde__horas tr.hoje th::after { color: #c9c4b8; }
+.fonde__mapa { width: 100%; border-radius: var(--raio); background: #e9dfcd; }
+.fonde__mapa iframe { filter: none; }
+.fonde__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
+.fonde .selo { border-color: #111; }
+@media (min-width: 900px) {
+  .fonde { grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2.5rem, 5vw, 5rem); padding-inline: max(var(--margem), calc((100vw - var(--max)) / 2)); }
+  .fonde__info { padding: var(--s-7) var(--s-6); }
+  .fonde .caixa { font-size: clamp(2.4rem, 3.4vw, 3.4rem); }
+  /* horários e mapa lado a lado, para o cartão caber na tela */
+  .fonde__dados { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); width: 100%; align-items: start; }
+  .fonde__horas th, .fonde__horas td { padding: .38rem .5rem; }
+  .fonde__mapa { aspect-ratio: auto; height: 100%; min-height: 16rem; }
+}
+.fonde__dados { display: grid; gap: var(--s-4); width: 100%; }

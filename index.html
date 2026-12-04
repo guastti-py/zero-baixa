@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css?v=20261203n">
-<link rel="stylesheet" href="assets/css/modo-family.css?v=20261203r">
+<link rel="stylesheet" href="assets/css/modo-family.css?v=20261203s">
 <link rel="stylesheet" href="assets/css/abertura.css?v=20261202z">
 <script>(function(h){h.classList.add('js');
 // a abertura começa no preto: esconde a capa pronta até a animação assumir (ou desistir)
@@ -535,6 +535,41 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
   </div>
 </section>
 
+<!-- 9b · ONDE FICA A FAMILY (só no modo Family): a maquete num quadro e, ao lado, endereço, horários e mapa -->
+<section class="fonde" id="family-onde" aria-labelledby="fonde-titulo" data-so-family hidden>
+  <div class="fonde__fundo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <figure class="fonde__quadro">
+    <img src="assets/img/family-maquete-1000.webp" srcset="assets/img/family-maquete-640.webp 640w, assets/img/family-maquete-1000.webp 1000w, assets/img/family-maquete-1400.webp 1400w" sizes="(min-width: 900px) 46vw, 92vw" width="1400" height="788" alt="Maquete 3D da Zero Baixa Family: fachada com o letreiro amarelo Zero Baixa, o selo Family colorido, as palavras Games, Kids Lúdico e Acolhimento, o número 350 e o portal amarelo da porta" loading="lazy" decoding="async">
+  </figure>
+  <div class="fonde__info">
+    <span class="fonde__tag">Onde fica</span>
+    <h2 class="caixa" id="fonde-titulo"><span class="caixa__linha"><span class="caixa__p">Vem</span> <span class="caixa__p">brincar</span></span> <span class="caixa__linha"><span class="caixa__p">com</span> <span class="caixa__p">a</span> <span class="caixa__p">gente</span></span></h2>
+    <p class="fonde__end"><strong>RJ-106, 350</strong> · Vila Capri · Araruama</p>
+    <p><span class="status" data-status="family">Horário de hoje</span></p>
+    <div class="fonde__dados">
+    <table class="horas fonde__horas">
+      <caption class="visually-hidden">Horários da Zero Baixa Family</caption>
+      <tbody>
+        <tr data-dia="1"><th scope="row">Segunda</th><td>8h às 19h</td></tr>
+        <tr data-dia="2"><th scope="row">Terça</th><td>8h às 19h</td></tr>
+        <tr data-dia="3"><th scope="row">Quarta</th><td>8h às 19h</td></tr>
+        <tr data-dia="4"><th scope="row">Quinta</th><td>8h às 19h</td></tr>
+        <tr data-dia="5"><th scope="row">Sexta</th><td>8h às 19h</td></tr>
+        <tr data-dia="6"><th scope="row">Sábado</th><td>8h às 17h</td></tr>
+        <tr data-dia="0"><th scope="row">Domingo</th><td>Fechado</td></tr>
+      </tbody>
+    </table>
+    <div class="mapa fonde__mapa" data-mapa="https://maps.google.com/maps?q=Zero%20Baixa%20Family%2C%20RJ-106%2C%20350%2C%20Vila%20Capri%2C%20Araruama%20-%20RJ&amp;z=16&amp;output=embed" data-titulo="Mapa da Zero Baixa Family, RJ-106, 350, Vila Capri, Araruama">
+      <a class="mapa__btn" href="https://www.google.com/maps/search/?api=1&amp;query=Zero%20Baixa%20Family%2C%20RJ-106%2C%20350%2C%20Vila%20Capri%2C%20Araruama%20-%20RJ" target="_blank" rel="noopener">Abrir o mapa</a>
+    </div>
+    </div>
+    <div class="fonde__acoes">
+      <a class="selo" href="https://sites.appbarber.com.br/zerobaixafamily-ejgn" target="_blank" rel="noopener">Agendar na Family</a>
+      <a class="link-seta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zero%20Baixa%20Family%2C%20RJ-106%2C%20350%2C%20Vila%20Capri%2C%20Araruama%20-%20RJ" target="_blank" rel="noopener">Como chegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- 3 · MANIFESTO -->
 <section class="manifesto" id="manifesto" data-so-barbearia aria-labelledby="manifesto-titulo">
   <div class="manifesto__parede" aria-hidden="true"><img src="assets/img/faixa-gramado-451.webp?v=2" srcset="assets/img/faixa-gramado-240.webp?v=2 240w, assets/img/faixa-gramado-451.webp?v=2 451w" sizes="28vw" width="451" height="1792" alt="" class="manifesto__bg" loading="lazy" decoding="async"></div>
@@ -606,7 +641,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/js/main.js?v=20261203c" defer></script>
+<script src="assets/js/main.js?v=20261203d" defer></script>
 <script src="assets/js/modo-family.js?v=20261203a" defer></script>
 <script src="assets/js/abertura.js?v=20261203d" defer></script>
 </body>

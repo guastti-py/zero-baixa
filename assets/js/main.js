@@ -30,6 +30,10 @@
       ],
     },
   };
+  // a Family não entra na escolha de unidade; só o horário dela para o aviso de aberto/fechado
+  const OUTRAS = {
+    family: { turnos: [[], [h(m(8), m(19))], [h(m(8), m(19))], [h(m(8), m(19))], [h(m(8), m(19))], [h(m(8), m(19))], [h(m(8), m(17))]] },
+  };
   const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
   /* ---------- hora local de São Paulo, independente do aparelho ---------- */
@@ -50,7 +54,7 @@
   };
 
   function statusDe(chave) {
-    const u = UNIDADES[chave];
+    const u = UNIDADES[chave] || OUTRAS[chave];
     const { dia, min } = agoraSP();
     const hoje = u.turnos[dia];
     const turno = hoje.find(([a, b]) => min >= a && min < b);
