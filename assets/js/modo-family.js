@@ -28,9 +28,9 @@
       if (fam) { if (!('textoBarb' in alvo.dataset)) alvo.dataset.textoBarb = alvo.textContent; alvo.textContent = 'Agendar na Family'; }
       else if ('textoBarb' in alvo.dataset) { alvo.textContent = alvo.dataset.textoBarb; delete alvo.dataset.textoBarb; }
     });
-    // serviços: na Family só existe a categoria Kids, então ela já vem aberta
+    // serviços: as categorias começam todas fechadas (a pessoa abre a que quiser)
     const kids = $('[data-cat-kids]');
-    if (kids) kids.open = fam;
+    if (kids) kids.open = false;
     if (meta) meta.content = fam ? '#fecc16' : '#0e0e0e';
     document.title = fam ? 'Zero Baixa Family — Vila Capri, Araruama' : 'Zero Baixa Barbearia — Cabo Frio e Araruama';
     // equipe: a Family só tem a aba Araruama
