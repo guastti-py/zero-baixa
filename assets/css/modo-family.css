@@ -380,3 +380,13 @@ body[data-modo="family"] .rodape {
   border-top: 0;
 }
 body[data-modo="family"] .rodape { --tinta-2: #1d2433; }   /* textos secundários mais escuros, para ler bem no azul */
+
+/* ---- entrada da Family: tela amarela com a assinatura animada; some com um fade quando o vídeo acaba ---- */
+.fintro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #fecc16; opacity: 1; transition: opacity 500ms ease; }
+.fintro[hidden] { display: none; }
+.fintro.is-saindo { opacity: 0; pointer-events: none; }
+.fintro video { width: 100%; height: 100%; object-fit: contain; }   /* no celular em pé o vídeo fica inteiro, e o amarelo da tela completa */
+.fintro__pular { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); min-height: 2.75rem; padding: .6em 1.2em; border: 2px solid #111; border-radius: var(--pill); background: transparent; color: #111; font: inherit; font-weight: 760; font-size: var(--t-mini); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; opacity: .75; transition: opacity var(--rapido) ease, background-color var(--rapido) ease; }
+@media (hover: hover) { .fintro__pular:hover { opacity: 1; background: #111; color: var(--kids); } }
+.fintro__pular:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+html.fintro-aberta { overflow: hidden; }

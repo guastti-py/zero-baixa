@@ -40,6 +40,37 @@
     if (aba && aba.getAttribute('aria-selected') !== 'true') aba.click();
   };
 
+  /* entrada da Family: a assinatura animada cobre a tela uma vez por entrada no modo Family.
+     Toca muda; termina sozinha (ou no "Pular", tocando na tela ou com Esc) e some com um fade. */
+  const intro = $('[data-fintro]');
+  const introVideo = $('[data-fintro-video]');
+  let introAberta = false;
+  const fecharIntro = () => {
+    if (!introAberta) return;
+    introAberta = false;
+    intro.classList.add('is-saindo');
+    document.documentElement.classList.remove('fintro-aberta');
+    setTimeout(() => { intro.hidden = true; intro.classList.remove('is-saindo'); introVideo.pause(); }, 520);
+  };
+  const abrirIntro = () => {
+    if (!intro || !introVideo || reduz) return false;
+    introAberta = true;
+    intro.classList.remove('is-saindo');
+    intro.hidden = false;
+    document.documentElement.classList.add('fintro-aberta');
+    introVideo.preload = 'auto';
+    introVideo.currentTime = 0;
+    introVideo.play().catch(fecharIntro);          // sem autoplay: não prende ninguém na tela amarela
+    clearTimeout(abrirIntro.trava);
+    abrirIntro.trava = setTimeout(fecharIntro, 9500); // garantia, caso o vídeo não carregue
+    return true;
+  };
+  if (intro) {
+    introVideo.addEventListener('ended', fecharIntro);
+    intro.addEventListener('click', fecharIntro);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharIntro(); });
+  }
+
   const guardar = (modo) => {
     try { localStorage.setItem(CHAVE, modo); } catch { /* ok */ }
     try {
@@ -54,7 +85,9 @@
     guardar(modo);
     // pelo topo, no meio da página: o site troca e volta para a capa (as seções mudam de lugar)
     const fazer = () => { aplicar(modo); if (suave) scrollTo({ top: 0, behavior: 'instant' }); };
-    if (suave && !reduz && document.startViewTransition) document.startViewTransition(fazer);
+    // entrando na Family: a tela de entrada cobre a troca, então ela acontece por baixo, sem transição
+    if (modo === 'family' && abrirIntro()) fazer();
+    else if (suave && !reduz && document.startViewTransition) document.startViewTransition(fazer);
     else fazer();
   };
 
@@ -98,6 +131,7 @@
     const foto = $('.hero__img--family');
     if (foto) { foto.loading = 'eager'; foto.fetchPriority = 'high'; }
     aplicar('family');
+    abrirIntro();
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('sem-transicao')));
   }
 
