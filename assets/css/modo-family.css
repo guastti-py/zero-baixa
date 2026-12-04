@@ -126,6 +126,11 @@ body[data-modo="family"] .topo__menu { border-color: rgba(0,0,0,.4); color: #111
 body[data-modo="family"] .topo__wa { border-color: #000; background: #000; }
 body[data-modo="family"] .topo__logo img:first-child { opacity: 0; }
 body[data-modo="family"] .topo__logo-family { opacity: 1; }
+/* computador: logo deitada (Zero Baixa + Family), com espaço reservado para não encostar no menu; no celular fica a logo empilhada */
+@media (min-width: 900px) {
+  body[data-modo="family"] .topo__logo { width: clamp(12rem, 22vw, 21rem); }
+  .topo__logo-family { height: auto !important; width: clamp(12rem, 22vw, 21rem) !important; max-width: none !important; }
+}
 body[data-modo="family"] .topo__modo { background: #000; border-color: #000; color: #fff; }
 
 /* menu do celular */
