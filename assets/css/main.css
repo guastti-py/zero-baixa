@@ -9,6 +9,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: "Grandstander";
   src: url("../fonts/grandstander-900-latin.woff2") format("woff2");
   font-weight: 900;
@@ -824,6 +830,10 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 }
 .cena--family .caixa__p { color: var(--kids); }
 .cena--family .hero__sub { color: #1b1b1b; }
+/* subtítulo da capa da barbearia em letra de letreiro (Oswald, caixa-alta espaçada); a Family segue na Archivo */
+.hero__sub { font-family: "Oswald", "Archivo", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; line-height: 1.55; max-width: 46ch; }
+.cena--family .hero__sub { font-family: var(--f); text-transform: none; letter-spacing: normal; line-height: 1.4; max-width: 36ch; }
+@media (max-width: 599.98px) { .hero__sub:not(.cena--family *) { letter-spacing: .03em; font-size: 1.05rem; } }
 .cena__link {
   display: inline-flex; align-items: center; gap: .4em; margin-top: var(--s-4);
   min-height: 2.75rem;
