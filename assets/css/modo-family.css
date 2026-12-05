@@ -17,7 +17,7 @@
 .topo__modo::before { content: ""; width: .42em; height: .42em; border-radius: 50%; background: currentColor; }
 .topo__modo:active { transform: scale(.97); }
 .topo__logo { position: relative; display: block; }
-.topo__logo-family { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: auto; height: 3.6rem !important; opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
+.topo__logo-family { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 10.5rem !important; height: auto !important; max-width: none !important; opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
 .topo__logo img:first-child { transition: opacity 300ms ease; }
 
 /* ---- seção Nova casa Family ---- */
@@ -137,7 +137,7 @@ body[data-modo="family"] .topo__menu { border-color: rgba(0,0,0,.4); color: #111
 body[data-modo="family"] .topo__wa { border-color: #000; background: #000; }
 body[data-modo="family"] .topo__logo img:first-child { opacity: 0; }
 body[data-modo="family"] .topo__logo-family { opacity: 1; }
-/* computador: logo deitada (Zero Baixa + Family), com espaço reservado para não encostar no menu; no celular fica a logo empilhada */
+/* logo deitada (Zero Baixa + Family) no celular e no computador; no computador, maior e com espaço reservado para não encostar no menu */
 @media (min-width: 900px) {
   body[data-modo="family"] .topo__logo { width: clamp(12rem, 22vw, 21rem); }
   .topo__logo-family { height: auto !important; width: clamp(12rem, 22vw, 21rem) !important; max-width: none !important; }
@@ -386,6 +386,9 @@ body[data-modo="family"] .rodape { --tinta-2: #1d2433; }   /* textos secundário
 @media (hover: hover) { .fintro__pular:hover { opacity: 1; background: #111; color: var(--kids); } }
 .fintro__pular:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
 html.fintro-aberta { overflow: hidden; }
+.fintro.is-voando { background: #fecc16; pointer-events: none; }
+.fintro__voa { position: fixed; z-index: 1001; transform-origin: 0 0; pointer-events: none; will-change: transform; }
+html.fintro-voando .topo__logo-family { opacity: 0 !important; }
 
 /* títulos da Family na Grandstander (letra de traço feito à mão), a mesma da capa */
 body[data-modo="family"] .caixa,

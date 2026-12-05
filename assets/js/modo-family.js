@@ -65,8 +65,52 @@
     abrirIntro.trava = setTimeout(fecharIntro, 9500); // garantia, caso o vídeo não carregue
     return true;
   };
+  /* fim natural da intro: a logo montada no vídeo sai voando até a logo do cabeçalho (a mesma, deitada) e o amarelo some por trás */
+  const LOGO_NO_VIDEO = { x: 262.7 / 1920, y: 480 / 1080, w: 1394.7 / 1920 };  // onde a logo termina no quadro final
+  const voarLogo = () => {
+    const alvo = $('.topo__logo-family');
+    if (!introAberta || !alvo || !introVideo.videoWidth || !alvo.animate) return fecharIntro();
+    clearTimeout(abrirIntro.trava);
+    // caixa do vídeo dentro da tela (object-fit: contain)
+    const caixa = intro.getBoundingClientRect();
+    const k = Math.min(caixa.width / introVideo.videoWidth, caixa.height / introVideo.videoHeight);
+    const vw = introVideo.videoWidth * k, vh = introVideo.videoHeight * k;
+    const vx = caixa.left + (caixa.width - vw) / 2, vy = caixa.top + (caixa.height - vh) / 2;
+    const de = { x: vx + LOGO_NO_VIDEO.x * vw, y: vy + LOGO_NO_VIDEO.y * vh, w: LOGO_NO_VIDEO.w * vw };
+    de.h = de.w * 105 / 1200;                              // mesma proporção do arquivo da logo
+    const fim = alvo.getBoundingClientRect();
+    const para = { x: fim.left, y: fim.top, w: fim.width };
+
+    const voa = new Image();
+    voa.src = 'assets/img/logo-zb-family-wide.webp';
+    voa.alt = '';
+    voa.className = 'fintro__voa';
+    Object.assign(voa.style, { left: de.x + 'px', top: de.y + 'px', width: de.w + 'px', height: de.h + 'px' });
+    document.body.append(voa);
+    document.documentElement.classList.add('fintro-voando');
+    introVideo.style.opacity = '0';
+    intro.classList.add('is-voando');
+    document.documentElement.classList.remove('fintro-aberta');
+
+    const s = para.w / de.w;
+    const dx = para.x - de.x, dy = para.y - de.y;
+    const curva = 'cubic-bezier(.7, 0, .2, 1)';
+    const quadros = [{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }];
+    intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 150, easing: 'ease', fill: 'forwards' });
+    const v = voa.animate(quadros, { duration: 1000, easing: curva, fill: 'forwards' });
+    v.onfinish = () => {
+      document.documentElement.classList.remove('fintro-voando');
+      setTimeout(() => voa.remove(), 320);                // a do cabeçalho reaparece (fade de 300ms) por baixo da que voou
+      introAberta = false;
+      intro.hidden = true;
+      intro.classList.remove('is-voando');
+      intro.getAnimations().forEach((a) => a.cancel());
+      introVideo.style.opacity = '';
+      introVideo.pause();
+    };
+  };
   if (intro) {
-    introVideo.addEventListener('ended', fecharIntro);
+    introVideo.addEventListener('ended', voarLogo);
     intro.addEventListener('click', fecharIntro);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharIntro(); });
   }
