@@ -283,7 +283,7 @@ body[data-modo="family"] .servicos {
   background-color: #241a26;
   background-image:
     linear-gradient(transparent calc(var(--faixa) * .55), rgb(36 26 38 / .85) calc(var(--faixa) * .86), #241a26 var(--faixa)),
-    image-set(url("../img/family-servicos-1600.webp") 1x, url("../img/family-servicos-2400.webp") 2x);
+    image-set(url("../img/family-servicos-1600.webp?v=2") 1x, url("../img/family-servicos-2400.webp?v=2") 2x);
   background-size: auto, 100% auto; background-position: 0 0, 50% 0; background-repeat: no-repeat;
 }
 body[data-modo="family"] .servicos .sec-cab__lead,
@@ -294,7 +294,7 @@ body[data-modo="family"] .servicos__nota { color: #f3eef2; text-shadow: 0 1px .5
     --faixa: 22rem;
     background-image:
       linear-gradient(transparent calc(var(--faixa) * .55), rgb(36 26 38 / .85) calc(var(--faixa) * .86), #241a26 var(--faixa)),
-      image-set(url("../img/family-servicos-960.webp") 1x, url("../img/family-servicos-1600.webp") 2x);
+      image-set(url("../img/family-servicos-960.webp?v=2") 1x, url("../img/family-servicos-1600.webp?v=2") 2x);
     background-size: auto, auto var(--faixa); background-position: 0 0, 54% 0;
   }
 }
