@@ -872,8 +872,8 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 .capa-family {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: clamp(30rem, 70svh, 42rem);   /* capa baixa: não ocupa a tela inteira */
-  display: grid; align-items: center;
-  padding: calc(var(--topo-h) + 2rem) max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)) 6rem;
+  display: grid; align-items: start;
+  padding: calc(var(--topo-h) + clamp(1.5rem, 4vw, 3.5rem)) max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)) 6rem;
   background:
     radial-gradient(120% 90% at 15% 10%, #ffe27a 0%, rgb(255 226 122 / 0) 55%),
     linear-gradient(160deg, #ffd43d 0%, #fecc16 45%, #f8bd0b 100%);
@@ -903,17 +903,19 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 @media (prefers-reduced-motion: reduce) { .cf-bolha { animation: none; } }
 
 .capa-family__texto { max-width: 52rem; }
-.capa-family__titulo { font-family: "Lilita One", "Grandstander", "Archivo", sans-serif; font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: .95; letter-spacing: .01em; color: #241a00; }
+.capa-family__titulo { font-family: "Lilita One", "Grandstander", "Archivo", sans-serif; font-weight: 400; font-size: clamp(2.2rem, 1rem + 3.6vw, 4.5rem); line-height: .95; letter-spacing: .01em; color: #241a00; }
 .capa-family__titulo b { display: block; white-space: nowrap; font-weight: inherit; }
 /* "cortam aqui." como o FAMILY da logo: letras coloridas numa pílula branca de contorno preto */
 .capa-family__pilula { display: inline-block; margin-top: .12em; padding: .16em .42em; line-height: 0; border: .07em solid #1b1300; border-radius: 999px; background: #fff; box-shadow: 0 .12em 0 #1b1300, 0 .35em .6em rgb(150 90 0 / .3); }
 .capa-family__fam { display: block; height: .74em; width: 6.79em; overflow: visible; }
+.capa-family__sub { margin-top: clamp(1.1rem, 2vw, 1.6rem); max-width: 38ch; font-size: clamp(1.02rem, .9rem + .45vw, 1.3rem); line-height: 1.45; font-weight: 500; color: #3a2a00; text-wrap: pretty; }
 
 @media (max-width: 699.98px) {
-  .capa-family { min-height: 36rem; align-items: start; padding-top: calc(var(--topo-h) + 2.25rem); }
+  .capa-family { min-height: 36rem; padding-top: calc(var(--topo-h) + 1.5rem); }
   .capa-family__morros { height: 6.5rem; }
   .capa-family__arco { width: 108vw; right: -34vw; bottom: 2.6rem; }
-  .cf-vidro--grande { top: auto; bottom: 40%; right: 8%; }
+  .cf-vidro--grande { display: none; }
+  .capa-family__sub { font-size: 1rem; }
   .cf-vidro--peq { top: 4.5rem; left: auto; right: 8%; }
   .cf-some-cel { display: none; }
 }
