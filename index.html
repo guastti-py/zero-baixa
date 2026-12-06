@@ -17,8 +17,8 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261205d">
-<link rel="stylesheet" href="assets/css/modo-family.css?v=20261205b">
+<link rel="stylesheet" href="assets/css/main.css?v=20261206a">
+<link rel="stylesheet" href="assets/css/modo-family.css?v=20261206a">
 <link rel="stylesheet" href="assets/css/abertura.css?v=20261202z">
 <script>(function(h){h.classList.add('js');
 // a abertura começa no preto: esconde a capa pronta até a animação assumir (ou desistir)
@@ -207,17 +207,40 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
   </div>
 </section>
 
-<!-- 1b · CAPA da Family (só no modo Family) -->
-<!-- 1c · CAPA nova da Family (arte em 3D com a logo) -->
+<!-- 1b · CAPA da Family (só no modo Family): fundo amarelo macio com arco-íris, bolhas e o título; "cortam aqui." na letra do FAMILY da logo -->
 <section class="capa-family" id="capa-family" data-capa data-so-family hidden aria-labelledby="capa-family-titulo">
-  <img class="capa-family__img" src="assets/img/capa-family-1920.webp?v=5" srcset="assets/img/capa-family-800.webp?v=5 800w, assets/img/capa-family-1280.webp?v=5 1280w, assets/img/capa-family-1920.webp?v=5 1920w" sizes="100vw" width="1920" height="1072" alt="O salão da Zero Baixa Family por dentro: espelhos iluminados entre painéis coloridos, dois carrinhos esportivos brancos como cadeira de corte e cadeiras cor-de-rosa" fetchpriority="high" decoding="async">
+  <svg class="capa-family__arco" viewBox="0 0 640 340" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-width="30">
+      <path stroke="#f2453d" d="M35 340A285 285 0 0 1 605 340"/>
+      <path stroke="#ff8a1f" d="M65 340A255 255 0 0 1 575 340"/>
+      <path stroke="#ffe25c" d="M95 340A225 225 0 0 1 545 340"/>
+      <path stroke="#3dbb5c" d="M125 340A195 195 0 0 1 515 340"/>
+      <path stroke="#2f8cff" d="M155 340A165 165 0 0 1 485 340"/>
+      <path stroke="#8e5bea" d="M185 340A135 135 0 0 1 455 340"/>
+    </g>
+    <path fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round" d="M45 330A275 275 0 0 1 250 70"/>
+  </svg>
+  <svg class="capa-family__morros" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="cf-m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffd23a"/></linearGradient>
+      <linearGradient id="cf-m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98f"/><stop offset="1" stop-color="#ffdb55"/></linearGradient>
+    </defs>
+    <path fill="url(#cf-m1)" d="M0 170C220 110 420 210 690 180S1150 40 1440 90V360H0Z"/>
+    <path fill="url(#cf-m2)" d="M0 260C260 200 520 290 820 250S1260 190 1440 230V360H0Z"/>
+  </svg>
+  <div class="capa-family__bolhas" aria-hidden="true">
+    <i class="cf-bolha cf-vidro cf-vidro--grande"></i>
+    <i class="cf-bolha cf-vidro cf-vidro--peq"></i>
+    <i class="cf-bolha cf-bola c-verm" style="--w:2rem;right:6%;top:40%;--d:-1s"></i>
+    <i class="cf-bolha cf-bola c-azul cf-some-cel" style="--w:2.6rem;left:56%;top:22%;--d:-2s"></i>
+    <i class="cf-bolha cf-bola c-verde" style="--w:1.5rem;right:28%;bottom:38%;--d:-4s"></i>
+    <i class="cf-bolha cf-bola c-roxo" style="--w:1.3rem;left:44%;bottom:44%;--d:-2.5s"></i>
+    <i class="cf-bolha cf-bola c-lar cf-some-cel" style="--w:1.7rem;left:34%;top:16%;--d:-3.5s"></i>
+    <i class="cf-bolha cf-bola c-verde" style="--w:1rem;right:40%;top:12%;--d:-1.5s"></i>
+    <i class="cf-bolha cf-bola c-azul" style="--w:1.1rem;left:8%;bottom:26%;--d:-5s"></i>
+  </div>
   <div class="capa-family__texto">
-    <h1 class="caixa caixa--hero" id="capa-family-titulo">
-      <span class="caixa__linha"><span class="caixa__p">Os</span> <span class="caixa__p">pequenos</span></span>
-      <span class="caixa__linha"><span class="caixa__p">cortam</span> <span class="caixa__p">aqui</span></span>
-    </h1>
-    <p class="capa-family__sub">Carrinhos elétricos, poltrona gamer com PS5 e heróis na parede.<br>Corte a partir de R$ 55 · 45 min.</p>
-    <a class="cena__link" href="#family-cuidado">Conhecer a Family <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <h1 class="capa-family__titulo" id="capa-family-titulo"><b>Os pequenos</b> <span class="capa-family__pilula"><svg class="capa-family__fam" viewBox="-5 -83.16 796.78 86.88" role="img" aria-label="cortam aqui."><text font-family="Righteous" font-size="100" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" letter-spacing="7" xml:space="preserve"><tspan fill="#1d6fe8" stroke="#1d6fe8">C</tspan><tspan fill="#08acb9" stroke="#08acb9">O</tspan><tspan fill="#8fc400" stroke="#8fc400">R</tspan><tspan fill="#f2b705" stroke="#f2b705">T</tspan><tspan fill="#ff7a00" stroke="#ff7a00">A</tspan><tspan fill="#fa4303" stroke="#fa4303">M</tspan><tspan> </tspan><tspan fill="#1d6fe8" stroke="#1d6fe8">A</tspan><tspan fill="#08acb9" stroke="#08acb9">Q</tspan><tspan fill="#8fc400" stroke="#8fc400">U</tspan><tspan fill="#f2b705" stroke="#f2b705">I</tspan><tspan fill="#ff7a00" stroke="#ff7a00">.</tspan></text></svg></span></h1>
   </div>
 </section>
 <!-- 5 · GALERIA -->

@@ -866,19 +866,57 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
   .hero__amarelo, .hero__img--family, .cena, .cena[aria-hidden="true"] { transition: none; }
 }
 
-/* ============ capa nova da Family: a arte inteira, a logo à esquerda e o arco-íris à direita ============ */
-.capa-family { position: relative; background: #fcc918;   /* a faixa do topo, atrás do menu, fica amarela como no resto do modo Family */ padding-top: var(--topo-h); }
+/* ============ capa da Family: amarelo macio em camadas, arco-íris saindo das ondas, bolhas e o título ============ */
+@font-face { font-family: "Lilita One"; src: url("../fonts/lilita-one-latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Righteous"; src: url("../fonts/righteous-latin.woff2") format("woff2"); font-display: block; }
+.capa-family {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(30rem, 70svh, 42rem);   /* capa baixa: não ocupa a tela inteira */
+  display: grid; align-items: center;
+  padding: calc(var(--topo-h) + 2rem) max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)) 6rem;
+  background:
+    radial-gradient(120% 90% at 15% 10%, #ffe27a 0%, rgb(255 226 122 / 0) 55%),
+    linear-gradient(160deg, #ffd43d 0%, #fecc16 45%, #f8bd0b 100%);
+}
 .capa-family[hidden] { display: none; }
-.capa-family__img { display: block; width: 100%; height: calc(100svh - var(--topo-h)); max-width: none; object-fit: cover; object-position: 50% 50%; }
-/* celular em pé: a arte é larga, então mostra o miolo do salão, com os dois carrinhos */
-@media (max-aspect-ratio: 1/1) { .capa-family__img { height: auto; aspect-ratio: 4 / 5; object-position: 52% 50%; } }
-/* os textos da Family por cima da capa, no canto de baixo à esquerda, sobre um degradê escuro */
-.capa-family::after { content: ""; position: absolute; inset: var(--topo-h) 0 0; background: linear-gradient(to top, rgb(0 0 0 / .72), rgb(0 0 0 / 0) 55%), linear-gradient(to right, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 50%); pointer-events: none; }
-.capa-family__texto { position: absolute; z-index: 1; left: max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)); right: var(--margem); bottom: clamp(1.5rem, 7vh, 4.5rem); color: #fff; }
-.capa-family .caixa { font-family: "Grandstander", "Archivo", sans-serif; font-weight: 900; font-stretch: normal; letter-spacing: .02em; line-height: .98; font-size: clamp(2.4rem, 6.2vw, 5.6rem); }   /* letra de traço feito à mão, só no título da capa da Family */
-.capa-family .caixa__p { background: #f3e7d3; color: #111; padding: .1em .2em .06em; }   /* tarja bege clarinho; o amarelo não lê no bege, então a letra fica escura */
-.capa-family__sub { margin-top: var(--s-4); max-width: 36ch; font-size: var(--t-media); line-height: 1.4; color: #f2f2ee; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
-.capa-family .cena__link { margin-top: var(--s-4); color: #fff; border-bottom-color: #fff; }
+.capa-family__arco { position: absolute; z-index: -2; right: 3vw; bottom: clamp(3rem, 7.5vw, 6rem); width: min(40vw, 38rem); height: auto; filter: drop-shadow(0 1.5rem 2rem rgb(160 90 0 / .25)); }
+.capa-family__morros { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(6rem, 15vw, 12rem); }
+.capa-family__bolhas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cf-bolha { position: absolute; border-radius: 50%; aspect-ratio: 1; width: var(--w, 1rem); animation: cf-boia 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.cf-vidro {
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / .95) 0 6%, rgb(255 255 255 / 0) 16%),
+    radial-gradient(circle at 70% 78%, rgb(255 255 255 / .35) 0 8%, rgb(255 255 255 / 0) 22%),
+    radial-gradient(circle at 50% 50%, rgb(255 244 200 / .18) 0 55%, rgb(255 236 160 / .55) 72%, rgb(255 255 255 / .85) 100%);
+  box-shadow: inset -.6rem -.9rem 1.6rem rgb(214 140 0 / .25), 0 1.5rem 2.5rem -1rem rgb(178 110 0 / .3);
+  animation-duration: 7s;
+}
+.cf-vidro--grande { --w: clamp(5rem, 11vw, 10rem); right: 9%; top: 14%; }
+.cf-vidro--peq { --w: clamp(2.5rem, 4vw, 4rem); left: 47%; top: 20%; --d: -3s; }
+.cf-bola { box-shadow: inset -.25rem -.35rem .6rem rgb(0 0 0 / .16), 0 .8rem 1.2rem -.4rem rgb(120 70 0 / .35); }
+.cf-bola.c-verm { background: radial-gradient(circle at 35% 30%, #ffb3ad, #f2453d 55%, #c9241d); }
+.cf-bola.c-lar { background: radial-gradient(circle at 35% 30%, #ffd0a3, #ff8a1f 55%, #e06a00); }
+.cf-bola.c-verde { background: radial-gradient(circle at 35% 30%, #b9f0c6, #3dbb5c 55%, #23903f); }
+.cf-bola.c-azul { background: radial-gradient(circle at 35% 30%, #b8d8ff, #2f8cff 55%, #1563d6); }
+.cf-bola.c-roxo { background: radial-gradient(circle at 35% 30%, #d8c4ff, #8e5bea 55%, #6a36c9); }
+@keyframes cf-boia { 50% { translate: 0 -.9rem; } }
+@media (prefers-reduced-motion: reduce) { .cf-bolha { animation: none; } }
+
+.capa-family__texto { max-width: 52rem; }
+.capa-family__titulo { font-family: "Lilita One", "Grandstander", "Archivo", sans-serif; font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.5rem); line-height: .95; letter-spacing: .01em; color: #241a00; }
+.capa-family__titulo b { display: block; white-space: nowrap; font-weight: inherit; }
+/* "cortam aqui." como o FAMILY da logo: letras coloridas numa pílula branca de contorno preto */
+.capa-family__pilula { display: inline-block; margin-top: .12em; padding: .16em .42em; line-height: 0; border: .07em solid #1b1300; border-radius: 999px; background: #fff; box-shadow: 0 .12em 0 #1b1300, 0 .35em .6em rgb(150 90 0 / .3); }
+.capa-family__fam { display: block; height: .74em; width: 6.79em; overflow: visible; }
+
+@media (max-width: 699.98px) {
+  .capa-family { min-height: 36rem; align-items: start; padding-top: calc(var(--topo-h) + 2.25rem); }
+  .capa-family__morros { height: 6.5rem; }
+  .capa-family__arco { width: 108vw; right: -34vw; bottom: 2.6rem; }
+  .cf-vidro--grande { top: auto; bottom: 40%; right: 8%; }
+  .cf-vidro--peq { top: 4.5rem; left: auto; right: 8%; }
+  .cf-some-cel { display: none; }
+}
 
 
 /* ============ 8b · Zero Baixa Family no site da Barbearia (depois dos serviços) ============ */
