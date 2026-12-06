@@ -886,16 +886,6 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 .capa-family__morros { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(6rem, 15vw, 12rem); }
 .capa-family__bolhas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .cf-bolha { position: absolute; border-radius: 50%; aspect-ratio: 1; width: var(--w, 1rem); animation: cf-boia 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
-.cf-vidro {
-  background:
-    radial-gradient(circle at 32% 28%, rgb(255 255 255 / .95) 0 6%, rgb(255 255 255 / 0) 16%),
-    radial-gradient(circle at 70% 78%, rgb(255 255 255 / .35) 0 8%, rgb(255 255 255 / 0) 22%),
-    radial-gradient(circle at 50% 50%, rgb(255 244 200 / .18) 0 55%, rgb(255 236 160 / .55) 72%, rgb(255 255 255 / .85) 100%);
-  box-shadow: inset -.6rem -.9rem 1.6rem rgb(214 140 0 / .25), 0 1.5rem 2.5rem -1rem rgb(178 110 0 / .3);
-  animation-duration: 7s;
-}
-.cf-vidro--grande { --w: clamp(5rem, 11vw, 10rem); right: 9%; top: 14%; }
-.cf-vidro--peq { --w: clamp(2.5rem, 4vw, 4rem); left: 47%; top: 20%; --d: -3s; }
 .cf-bola { box-shadow: inset -.25rem -.35rem .6rem rgb(0 0 0 / .16), 0 .8rem 1.2rem -.4rem rgb(120 70 0 / .35); }
 .cf-bola.c-verm { background: radial-gradient(circle at 35% 30%, #ffb3ad, #f2453d 55%, #c9241d); }
 .cf-bola.c-lar { background: radial-gradient(circle at 35% 30%, #ffd0a3, #ff8a1f 55%, #e06a00); }
@@ -918,9 +908,7 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
   .capa-family__morros { height: 6.5rem; }
   .capa-family { min-height: 0; padding-bottom: 0; }
   .capa-family__gente { position: relative; right: auto; bottom: auto; width: min(100%, 23rem); justify-self: center; order: 2; margin-top: 1rem; }
-  .cf-vidro--grande { display: none; }
   .capa-family__sub { font-size: 1rem; }
-  .cf-vidro--peq { top: 4.5rem; left: auto; right: 8%; }
   .cf-some-cel { display: none; }
 }
 

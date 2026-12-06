@@ -44,7 +44,7 @@
 /* ============ cuidado para toda a família (vídeo de apresentação, com som) ============ */
 .fcuidado { position: relative; isolation: isolate; overflow: hidden; background: #fff6dc; color: #111; padding: var(--sec) var(--margem); display: grid; gap: var(--s-7); }
 .fcuidado > :not(.fcuidado__faixas) { position: relative; z-index: 1; }
-/* faixas nas cores dos espelhos do salão: sobem do chão, uma depois da outra, quando a seção aparece */
+/* faixas nas cores dos espelhos do salão: fixas, sempre à mostra */
 .fcuidado__faixas { position: absolute; inset: 0; z-index: 0; display: flex; gap: 2.5%; padding-inline: 1.25%; pointer-events: none; }
 .fcuidado__faixas i { flex: 1; background: var(--cor); transform-origin: 50% 100%; border-radius: 0 0 0 0; }
 .fcuidado__faixas i:nth-child(5n+1) { --cor: #bfe3a6; }
@@ -52,12 +52,7 @@
 .fcuidado__faixas i:nth-child(5n+3) { --cor: #a9dcf7; }
 .fcuidado__faixas i:nth-child(5n+4) { --cor: #ffe58a; }
 .fcuidado__faixas i:nth-child(5n+5) { --cor: #f8b9b0; }
-.js .fcuidado__faixas i { transform: scaleY(0); transition: transform 1100ms cubic-bezier(.22, 1.2, .36, 1) calc(var(--i) * 90ms); }
-.js .fcuidado__faixas.is-in i { transform: scaleY(1); }
-/* saindo: descem mais rápido, para estarem prontas para subir de novo quando a pessoa voltar */
-.js .fcuidado__faixas:not(.is-in) i { transition: transform 550ms cubic-bezier(.55, 0, .75, .2) calc(var(--i) * 40ms); }
 @media (max-width: 699px) { .fcuidado__faixas i:nth-child(n+7) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .js .fcuidado__faixas i { transform: none; transition: none; } }
 .fcuidado__video { justify-self: center; width: min(72%, 22rem); }
 @media (max-width: 899.98px) { .fcuidado__video { order: 1; } }   /* celular: primeiro os textos, o vídeo fecha a seção */
 .fcuidado__tela { position: relative; aspect-ratio: 9 / 16; border-radius: 6px; overflow: hidden; background: #111; box-shadow: 0 0 0 3px #111; }

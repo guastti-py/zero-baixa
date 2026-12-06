@@ -236,17 +236,6 @@
     sync();
   });
 
-  /* faixas coloridas da seção Cuidado: sobem quando a seção aparece e descem quando ela sai da tela,
-     então toda vez que a pessoa volta, elas sobem de novo */
-  const faixas = $('[data-faixas]');
-  if (faixas) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        faixas.classList.toggle('is-in', e.isIntersecting);
-      }, { threshold: 0.25 }).observe(faixas);
-    } else faixas.classList.add('is-in');
-  }
-
   /* vídeo de apresentação: é uma fala, então só toca quando pedem, já com som e com os controles do navegador */
   const fala = $('[data-fcuidado-video]');
   const bFala = $('[data-fcuidado-play]');
