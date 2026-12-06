@@ -879,7 +879,10 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
     linear-gradient(160deg, #ffd43d 0%, #fecc16 45%, #f8bd0b 100%);
 }
 .capa-family[hidden] { display: none; }
-.capa-family__gente { position: absolute; z-index: 0; right: max(1rem, 3vw); bottom: .5rem; width: min(46vw, (clamp(30rem, 70svh, 42rem) - var(--topo-h) - 1rem) * 1.29); height: auto; max-width: none; }   /* a equipe atrás e as crianças nas cadeiras, apoiadas na onda */
+.capa-family__gente { position: absolute; aspect-ratio: 1600 / 1241; right: max(1rem, 3vw); bottom: .5rem; width: min(46vw, (clamp(30rem, 70svh, 42rem) - var(--topo-h) - 1rem) * 1.29); }   /* sem z-index: as duas camadas se encaixam com a onda */
+.capa-family__gente img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.capa-family__equipe { z-index: -2; }      /* atrás da onda: as pernas somem onde a onda passa */
+.capa-family__criancas { z-index: 0; }     /* na frente, com as cadeiras apoiadas na onda */
 .capa-family__morros { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(6rem, 15vw, 12rem); }
 .capa-family__bolhas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .cf-bolha { position: absolute; border-radius: 50%; aspect-ratio: 1; width: var(--w, 1rem); animation: cf-boia 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
