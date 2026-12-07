@@ -339,6 +339,14 @@
   // celular: a máscara da maquete muda uma vez só, já por baixo da moldura (redesenhar a máscara a cada quadro travava)
   if (celular) rolo.fromTo(cenaU, { '--fade-mini': '9%' }, { '--fade-mini': '0%', duration: .001, immediateRender: false }, 'casas+=.2');
 
+  // de volta ao topo com a casa já montada: o título e o véu sempre reaparecem
+  // (se a pessoa rolava enquanto a casa se montava, eles podiam ficar apagados no topo)
+  const tituloVeu = [$('[data-titulo]'), $('[data-veu]')];
+  const reacender = () => {
+    if (tl.progress() === 1 && rolo.progress() <= (rolo.labels.zoom + .07) / rolo.duration()) gsap.set(tituloVeu, { opacity: 1 });
+  };
+  rolo.eventCallback('onUpdate', reacender);
+
   const role = $('[data-role]');
   const st = ScrollTrigger.create({
     trigger: raiz, start: 'top top', end: '+=300%', pin: true, scrub: .6, animation: rolo,
@@ -375,6 +383,7 @@
     // redesenha a rolagem no ponto atual para o título voltar a sumir
     const p = rolo.progress();
     if (p > 0) rolo.progress(0, true).progress(p, true);
+    reacender();
   });
 
   // "Unidades" / "Agendar" levam direto ao fim da abertura, onde estão as duas casas
