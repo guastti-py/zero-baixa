@@ -445,5 +445,5 @@ body[data-modo="family"] .servicos .cat__nome { white-space: nowrap; font-size: 
   .fcuidado .fcuidado__servicos h3 { font-size: 1rem; line-height: 1.25; }
   .fcuidado .fcuidado__servicos p { font-size: .86rem; line-height: 1.5; }
   .fcuidado .selo { min-height: 0; padding: .9rem 1.4rem; font-size: .8rem; }
-  .fcuidado__tea { top: calc(2rem + 1.1rem); right: 1.1rem; width: 3.6rem; }
+  .fcuidado__tea { top: calc(2rem + .7rem); right: .9rem; width: 4.4rem; }
 }
