@@ -914,27 +914,27 @@ body.cena-family .topo:not(.is-solido) .topo__wa { border-color: rgba(0,0,0,.3);
 
 
 /* ============ 8b · Zero Baixa Family no site da Barbearia (depois dos serviços) ============ */
-.pfamily { background: var(--kids); color: #111; padding: var(--sec) var(--margem); display: grid; gap: var(--s-8); overflow: hidden; }
+/* opção 3 aprovada: tudo centralizado no amarelo pontilhado, um cartão "de brinquedo" (borda grossa, sombra dura) para cada serviço */
+.pfamily { background: var(--kids) radial-gradient(rgb(0 0 0 / .12) 1.5px, transparent 1.6px) 0 0 / 22px 22px; color: #111; padding: var(--sec) max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)); display: grid; gap: clamp(2rem, 4vw, 2.6rem); justify-items: center; overflow: hidden; }
 .pfamily[hidden] { display: none; }
-.pfamily__texto { display: grid; gap: var(--s-5); align-content: start; justify-items: start; max-width: 36rem; }
-.pfamily__logo { width: min(100%, 22rem); height: auto; }
-.pfamily .caixa { font-family: "Grandstander", "Archivo", sans-serif; font-weight: 900; font-stretch: normal; letter-spacing: .02em; line-height: .98; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); }
-.pfamily .caixa__p { color: var(--kids); padding: .1em .2em .06em; }
-.pfamily__lead { font-size: var(--t-media); line-height: 1.45; max-width: 34ch; }
-.pfamily__lista { list-style: none; width: 100%; border-top: 2px solid #111; }
-.pfamily__lista li { padding: .85rem 0; border-bottom: 1px solid rgb(0 0 0 / .22); font-size: var(--t-peq); line-height: 1.4; }
-.pfamily__lista strong { display: block; font-weight: 800; font-size: var(--t-base); }
-.pfamily__onde { font-size: var(--t-mini); font-weight: 700; letter-spacing: .06em; line-height: 1.6; text-transform: uppercase; }
-.pfamily__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+.pfamily__topo { display: grid; gap: 1.2rem; justify-items: center; text-align: center; }
+.pfamily__logo { width: min(100%, 26rem); height: auto; }
+.pfamily__titulo { font-family: "Grandstander", "Archivo", sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: .98; font-size: clamp(2.4rem, 1.4rem + 4.4vw, 5.4rem); text-wrap: balance; }
+.pfamily__titulo em { font-style: normal; display: inline-block; background: #111; color: var(--kids); padding: 0 .2em; rotate: -2deg; border-radius: .2em; }
+.pfamily__lead { font-size: var(--t-media); line-height: 1.45; max-width: 36ch; }
+.pfamily__cards { list-style: none; width: 100%; display: grid; gap: 1.4rem; }
+.pfamily__card { background: #fff; border: 3px solid #111; border-radius: 1.2rem; box-shadow: 7px 7px 0 #111; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.pfamily__card img { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid #111; }
+.pfamily__card div { padding: 1.2rem; display: grid; gap: .4rem; align-content: start; }
+.pfamily__card h3 { font-family: "Grandstander", "Archivo", sans-serif; font-weight: 900; text-transform: uppercase; font-size: 1.3rem; line-height: 1.05; }
+.pfamily__card p { font-size: var(--t-peq); line-height: 1.45; }
+.pfamily__card .pfamily__preco { font-weight: 800; }
+.pfamily__acoes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-4) var(--s-6); }
 .pfamily__acoes .cena__link { margin-top: 0; }
-/* a arte do salão grande e, por cima no canto, o salão rosa num cartão inclinado */
-.pfamily__fotos { position: relative; margin-bottom: 14%; }
-.pfamily__fotos img { display: block; max-width: none; object-fit: cover; }
-.pfamily__f1 { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 1.25rem; box-shadow: 0 1.5rem 3rem -1.25rem rgb(0 0 0 / .45); }
-.pfamily__f2 { position: absolute; right: -3%; bottom: -16%; width: 48%; height: auto; aspect-ratio: 4 / 3; border: .375rem solid #fff; border-radius: 1rem; rotate: 3deg; box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / .5); }
-@media (max-width: 599.98px) { .pfamily__fotos { margin-right: 3%; } }
+.pfamily__onde { font-size: var(--t-mini); font-weight: 700; letter-spacing: .06em; line-height: 1.6; text-transform: uppercase; text-align: center; }
 @media (min-width: 900px) {
-  .pfamily { grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(2rem, 6vw, 7rem); padding-inline: max(var(--margem), (100vw - var(--max)) / 2 + var(--margem)); }
+  .pfamily__cards { grid-template-columns: repeat(3, 1fr); }
+  .pfamily__card:nth-child(1) { rotate: -1.5deg; }
+  .pfamily__card:nth-child(3) { rotate: 1.5deg; }
 }
-/* telas médias (900 a 1199 px): a coluna do texto é estreita, então o título diminui para "só pra eles" caber numa linha */
-@media (min-width: 900px) and (max-width: 1199.98px) { .pfamily .caixa { font-size: calc(1rem + 3vw); } }
+@media (max-width: 899.98px) { .pfamily__cards { max-width: 30rem; } }
