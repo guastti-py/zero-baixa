@@ -257,4 +257,14 @@
       new IntersectionObserver(([e]) => { if (!e.isIntersecting && !fala.paused) fala.pause(); }, { threshold: 0.2 }).observe(fala);
     }
   }
+
+  // "Cuidado para toda a família": o cenário vai se montando (foto da parede, luz, nuvem, madeira, vídeo) e o bloco de texto chega por último
+  const cuidado = $('.fcuidado');
+  if (cuidado && !reduz && 'IntersectionObserver' in window) {
+    cuidado.setAttribute('data-montar', '');
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { cuidado.classList.add('is-montado'); io.disconnect(); }
+    }, { rootMargin: '0px 0px -45% 0px' });
+    io.observe(cuidado);
+  }
 })();

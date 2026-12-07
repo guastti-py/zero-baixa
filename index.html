@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css?v=20261206g">
-<link rel="stylesheet" href="assets/css/modo-family.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/modo-family.css?v=20261207m">
 <link rel="stylesheet" href="assets/css/abertura.css?v=20261202z">
 <script>(function(h){h.classList.add('js');
 // a abertura começa no preto: esconde a capa pronta até a animação assumir (ou desistir)
@@ -263,19 +263,25 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
 
 <!-- 2c · CUIDADO PARA TODA A FAMÍLIA (só no modo Family) -->
 <section class="fcuidado" id="family-cuidado" aria-labelledby="fcuidado-titulo" data-so-family hidden>
-  <div class="fcuidado__faixas" aria-hidden="true" data-faixas><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
-  <figure class="fcuidado__video">
-    <div class="fcuidado__tela">
-      <video data-fcuidado-video playsinline preload="none" width="720" height="1280" aria-label="Vídeo de apresentação do Zero Baixa Family: uma psicóloga fala sobre o corte de cabelo infantil e o consultório de psicologia, com imagens do salão colorido e da sala de atendimento">
-        <source src="assets/video/family-conceito.mp4" type="video/mp4">
-      </video>
-      <button class="fcuidado__capa" type="button" data-fcuidado-capa aria-label="Assistir ao vídeo com som: Cyntia Barreto, psicóloga">
-        <span class="fcuidado__capa-nome">Cyntia Barreto<small>psicóloga</small></span>
-        <span class="fcuidado__capa-play" aria-hidden="true"><i><svg><use href="#i-play"/></svg></i></span>
-      </button>
-      <button class="fcuidado__play" type="button" data-fcuidado-play aria-label="Assistir ao vídeo com som"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Assistir · 38 s</span></button>
-    </div>
-  </figure>
+  <div class="fcuidado__fundo" aria-hidden="true">
+    <img class="fcuidado__parede" src="assets/img/family-parede-sensorial-1376.webp" width="1376" height="768" alt="" loading="lazy" decoding="async">
+    <svg class="fcuidado__onda-topo" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#ffdb55" d="M0 0H1440V60C1200 100 980 30 720 60S240 110 0 70Z"/><path class="fcuidado__led" pathLength="1" fill="none" d="M1440 60C1200 100 980 30 720 60S240 110 0 70"/></svg>
+    <svg class="fcuidado__onda-base" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#c8965a" d="M0 40C300 0 600 70 900 40S1300 10 1440 30V120H0Z"/><path fill="#3f5b49" d="M0 82C320 62 640 102 960 82S1300 72 1440 86V120H0Z"/></svg>
+  </div>
+  <div class="fcuidado__midia">
+    <figure class="fcuidado__video">
+      <div class="fcuidado__tela">
+        <video data-fcuidado-video playsinline preload="none" width="720" height="1280" aria-label="Vídeo de apresentação do Zero Baixa Family: uma psicóloga fala sobre o corte de cabelo infantil e o consultório de psicologia, com imagens do salão colorido e da sala de atendimento">
+          <source src="assets/video/family-conceito.mp4" type="video/mp4">
+        </video>
+        <button class="fcuidado__capa" type="button" data-fcuidado-capa aria-label="Assistir ao vídeo com som: Cyntia Barreto, psicóloga">
+          <span class="fcuidado__capa-nome">Cyntia Barreto<small>psicóloga</small></span>
+          <span class="fcuidado__capa-play" aria-hidden="true"><i><svg><use href="#i-play"/></svg></i></span>
+        </button>
+        <button class="fcuidado__play" type="button" data-fcuidado-play aria-label="Assistir ao vídeo com som"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Assistir · 38 s</span></button>
+      </div>
+    </figure>
+  </div>
   <div class="fcuidado__texto">
     <img class="fcuidado__tea" src="assets/img/fita-autismo.webp" width="400" height="467" alt="Fita de quebra-cabeça colorida, símbolo do autismo" loading="lazy" decoding="async">
     <span class="fcuidado__tag">Novo conceito</span>
@@ -291,7 +297,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
         <p>Atendimento clínico com a psicóloga <a href="https://www.instagram.com/psicyntiabarreto/" target="_blank" rel="noopener">@psicyntiabarreto</a>: suporte emocional, desenvolvimento e orientação familiar.</p>
       </li>
     </ul>
-    <p class="fcuidado__fecho">Para renovar o visual, fazer o acompanhamento psicológico da criança ou os dois: o espaço foi pensado para a tranquilidade dos pais e o conforto dos filhos.</p>
     <a class="selo" href="https://sites.appbarber.com.br/zerobaixafamily-ejgn" target="_blank" rel="noopener">Agendar corte na Family</a>
   </div>
 </section>
@@ -690,7 +695,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('abe
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/main.js?v=20261203e" defer></script>
-<script src="assets/js/modo-family.js?v=20261206a" defer></script>
+<script src="assets/js/modo-family.js?v=20261207b" defer></script>
 <script src="assets/js/abertura.js?v=20261203e" defer></script>
 </body>
 </html>
